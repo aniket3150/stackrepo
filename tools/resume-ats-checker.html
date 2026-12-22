@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free ATS Resume Keyword Checker for CSE, MERN &amp; AI Engineers | STACK.REPO</title>
+  <meta name="description" content="Check your tech resume ATS score instantly against top SDE, MERN Full-Stack, and AI Engineer hiring keywords. 100% private in-browser analysis.">
+  <meta name="keywords" content="ATS resume checker free, CSE placement resume score, MERN developer resume keywords, AI engineer resume ATS, BTech resume checker, StackRepo">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://stackrepo.netlify.app/tools/resume-ats-checker.html">
+  <link rel="icon" type="image/png" href="../images/fevicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .t-wrap{max-width:1080px;margin:0 auto;padding:120px 20px 64px}
+    .t-wrap h1{font-size:clamp(1.8rem,3.6vw,2.6rem);margin:8px 0}
+    .t-controls{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+    .t-controls select,.t-controls button{padding:10px 14px;border-radius:10px;font-weight:700;font-size:.88rem}
+    .t-controls select{border:1px solid #cbd5e1;background:#fff}
+    .t-controls button{border:0;background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff;cursor:pointer}
+    .t-area{width:100%;min-height:200px;padding:14px;border-radius:14px;border:1px solid #cbd5e1;font-family:inherit;font-size:.94rem;line-height:1.6}
+    .res-box{margin-top:18px;background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px}
+    .score-num{font-size:2.6rem;font-weight:800;color:#0284c7}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .chip{padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:700}
+    .chip.hit{background:#dcfce7;color:#166534}.chip.miss{background:#fee2e2;color:#991b1b}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"StackRepo ATS Resume Keyword Checker","url":"https://stackrepo.netlify.app/tools/resume-ats-checker.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6FKLLHEF8E');</script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo-container" onclick="window.location.href='../index.html'" style="cursor:pointer"><i class="fa-brands fa-app-store logo-icon"></i><span class="logo-text">STACK<span class="highlight">.REPO</span></span></div>
+    <ul class="nav-menu">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../tools.html">All Tools</a></li>
+      <li><a href="../Roadmap/sde.html">SDE Roadmap</a></li>
+      <li><a href="../Cheatsheets/dsa-vault.html">DSA Vault</a></li>
+    </ul>
+    <div class="nav-actions"></div>
+  </nav>
+
+  <main class="t-wrap">
+    <a href="../tools.html" style="color:#0284c7;font-weight:700;text-decoration:none;font-size:.86rem">&larr; Back to All Free Tools</a>
+    <h1>ATS Resume Keyword Checker (SDE / MERN / AI)</h1>
+    <p style="color:#475569">Paste your resume text below and pick your target role to check ATS keyword match, action metrics, and missing high-impact skills.</p>
+
+    <div class="t-controls">
+      <select id="roleSelect">
+        <option value="mern">MERN Full-Stack Developer</option>
+        <option value="ai">AI / LLM Engineer</option>
+        <option value="sde">SDE / BTech Placement</option>
+      </select>
+      <button onclick="analyze()">Analyze ATS Score</button>
+    </div>
+
+    <textarea id="resumeText" class="t-area" placeholder="Paste your resume text here...">Built a MERN stack e-commerce web app using React, Node.js, Express, MongoDB, JWT authentication, and REST APIs. Improved page load speed by 40% and deployed on Netlify with Git and Docker.</textarea>
+
+    <div id="result" class="res-box"></div>
+  </main>
+
+  <script>
+    const KEYWORDS = {
+      mern: ['react', 'node', 'express', 'mongodb', 'javascript', 'typescript', 'rest', 'jwt', 'git', 'docker', 'sql', 'tailwind', 'next.js', 'redis', 'ci/cd'],
+      ai: ['python', 'llm', 'rag', 'embeddings', 'vector', 'fastapi', 'prompt', 'agents', 'langchain', 'openai', 'gemini', 'docker', 'api', 'evaluation', 'typescript'],
+      sde: ['data structures', 'algorithms', 'dsa', 'system design', 'sql', 'oop', 'dbms', 'git', 'rest', 'docker', 'linux', 'javascript', 'java', 'python', 'testing']
+    };
+
+    function analyze() {
+      const role = document.getElementById('roleSelect').value;
+      const text = (document.getElementById('resumeText').value || '').toLowerCase();
+      const list = KEYWORDS[role];
+      const hits = list.filter(k => text.includes(k));
+      const misses = list.filter(k => !text.includes(k));
+      const hasMetrics = /\d+%|\d+\+|\d+x/i.test(text);
+      const rawScore = Math.round((hits.length / list.length) * 85) + (hasMetrics ? 15 : 0);
+      const score = Math.min(100, rawScore);
+
+      document.getElementById('result').innerHTML = `
+        <div class="score-num">${score}/100 <span style="font-size:1rem;color:#475569">ATS Readiness</span></div>
+        <p style="color:#475569;margin:6px 0 14px">${hasMetrics ? 'Great: Quantified impact metrics detected (e.g. %, +).' : 'Tip: Add quantified impact metrics (e.g. "reduced latency by 35%", "served 500+ users") for +15 ATS points.'}</p>
+        <strong>Matched Keywords (${hits.length}/${list.length}):</strong>
+        <div class="chips">${hits.map(k => `<span class="chip hit">${k}</span>`).join('') || '<span style="color:#64748b">None yet</span>'}</div>
+        <div style="margin-top:14px"><strong>Missing High-Impact Keywords:</strong></div>
+        <div class="chips">${misses.map(k => `<span class="chip miss">${k}</span>`).join('') || '<span style="color:#059669">All target keywords covered!</span>'}</div>
+      `;
+    }
+    analyze();
+  </script>
+  <script src="../javascript/Script.js" defer></script>
+  <script src="../javascript/global-search.js" defer></script>
+</body>
+</html>

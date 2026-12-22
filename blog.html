@@ -1,0 +1,632 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engineering Vault | StackRepo</title>
+    <link rel="icon" type="image/png" href="images/fevicon.png">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://stackrepo.netlify.app/blog.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="STACK.REPO">
+    <meta property="og:title" content="Engineering Vault | StackRepo">
+    <meta property="og:description" content="Learn how to use Google Sheets as a database for your website. Step-by-step tutorial with Apps Script and JavaScript for engineering students.">
+    <meta property="og:url" content="https://stackrepo.netlify.app/blog.html">
+    <meta property="og:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Engineering Vault | StackRepo">
+    <meta name="twitter:description" content="Learn how to use Google Sheets as a database for your website. Step-by-step tutorial with Apps Script and JavaScript for engineering students.">
+    <meta name="twitter:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/blog-style.css">
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <meta name="description" content="Learn how to use Google Sheets as a database for your website. Step-by-step tutorial with Apps Script and JavaScript for engineering students.">
+    <meta name="keywords" content="HTML to Google Sheets, JavaScript Contact Form, Apps Script Tutorial, StackRepo, Serverless Database">
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TechArticle",
+      "headline": "How to Connect HTML Form to Google Sheets",
+      "description": "A complete guide for students to sync website data to Google Sheets using Apps Script.",
+      "author": { "@type": "Person", "name": "Aniket Kumar" },
+      "publisher": { "@type": "Organization", "name": "StackRepo" }
+    }
+    </script>
+<style id="global-transition-style">
+  .global-transition-footer {
+    margin-top: 48px;
+    background: linear-gradient(145deg, #0f172a 0%, #111827 55%, #1e293b 100%);
+    color: #e2e8f0;
+    border-top: 1px solid rgba(148,163,184,0.25);
+  }
+  .gtf-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 42px 20px 22px;
+  }
+  .gtf-top {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 20px;
+  }
+  .gtf-brand h3 {
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+    color: #f8fafc;
+    letter-spacing: 0.5px;
+  }
+  .gtf-brand p {
+    margin: 0 0 12px;
+    color: #94a3b8;
+    line-height: 1.65;
+    font-size: 0.92rem;
+  }
+  .gtf-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gtf-pill {
+    font-size: 0.72rem;
+    background: rgba(14,165,233,0.18);
+    color: #bae6fd;
+    border: 1px solid rgba(56,189,248,0.35);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-weight: 700;
+  }
+  .gtf-col h4 {
+    margin: 0 0 10px;
+    font-size: 0.98rem;
+    color: #f8fafc;
+  }
+  .gtf-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .gtf-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    transition: 0.18s ease;
+  }
+  .gtf-links a:hover {
+    color: #67e8f9;
+    transform: translateX(3px);
+    display: inline-block;
+  }
+  .gtf-bottom {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(148,163,184,0.35);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .gtf-bottom p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.82rem;
+  }
+  .gtf-mini a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.82rem;
+    margin-right: 14px;
+  }
+  .gtf-mini a:hover { color: #67e8f9; }
+  @media (max-width: 980px) {
+    .gtf-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 620px) {
+    .gtf-top { grid-template-columns: 1fr; }
+    .gtf-wrap { padding: 34px 16px 20px; }
+  }
+</style>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-6FKLLHEF8E');
+    </script>
+</head>
+<body>
+    
+    <div class="scroll-progress-container">
+        <div class="scroll-progress-bar" id="progressBar"></div>
+    </div>
+
+    <nav class="nav">
+            <div class="logo-container" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <i class="fa-brands fa-app-store logo-icon"></i>
+                <span class="logo-text">STACK<span class="highlight">.REPO</span></span>
+            </div>
+
+            <div class="mobile-controls">
+                <a href="blog.html" class="mobile-vault-btn">
+                    <i class="fa-solid fa-fire"></i> <span class="btn-text">Vault</span>
+                </a>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="index.html#Home">Home</a></li>
+                                <li><a href="index.html#start-here-roadmap">Start Here</a></li>
+                                
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">
+                        Cheatsheets <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-content roadmap-grid">
+                        <div class="roadmap-col">
+                            <a href="Cheatsheets/html-vault.html" class="drop-item small-item"><i class="fa-brands fa-html5 roadmap-icon" style="color: #e34c26;"></i> HTML5</a>
+                            <a href="Cheatsheets/css-vault.html" class="drop-item small-item"><i class="fa-brands fa-css3-alt roadmap-icon" style="color: #264de4;"></i> CSS3</a>
+                            <a href="Cheatsheets/js-vault.html" class="drop-item small-item"><i class="fa-brands fa-js roadmap-icon" style="color: #f7df1e;"></i> JavaScript</a>
+                            <a href="Cheatsheets/react-vault.html" class="drop-item small-item"><i class="fa-brands fa-react roadmap-icon" style="color: #61dbfb;"></i> React JS</a>
+                            <a href="Cheatsheets/typescript-vault.html" class="drop-item small-item"><i class="fa-solid fa-code roadmap-icon" style="color: #3178c6;"></i> TypeScript</a>
+                            <a href="Cheatsheets/nextjs-vault.html" class="drop-item small-item"><i class="fa-solid fa-layer-group roadmap-icon" style="color: #0f172a;"></i> Next.js</a>
+                        </div>
+                        <div class="roadmap-col">
+                            <a href="Cheatsheets/node-vault.html" class="drop-item small-item"><i class="fa-brands fa-node-js roadmap-icon" style="color: #68a063;"></i> Node.js</a>
+                            <a href="Cheatsheets/express-vault.html" class="drop-item small-item"><i class="fa-solid fa-server roadmap-icon" style="color: #0f172a;"></i> Express.js</a>
+                            <a href="Cheatsheets/mongodb-vault.html" class="drop-item small-item"><i class="fa-solid fa-database roadmap-icon" style="color: #47a248;"></i> MongoDB</a>
+                            <a href="Cheatsheets/git-vault.html" class="drop-item small-item"><i class="fa-brands fa-git-alt roadmap-icon" style="color: #f1502f;"></i> Git & GitHub</a>
+                            <a href="Cheatsheets/sql-vault.html" class="drop-item small-item"><i class="fa-solid fa-table roadmap-icon" style="color: #00758f;"></i> SQL Queries</a>
+                            <a href="Cheatsheets/docker-vault.html" class="drop-item small-item"><i class="fa-brands fa-docker roadmap-icon" style="color: #0284c7;"></i> Docker</a>
+                            <a href="Cheatsheets/dsa-vault.html" class="drop-item small-item"><i class="fa-solid fa-diagram-project roadmap-icon" style="color: #7c3aed;"></i> DSA Patterns</a>
+                            <a href="Cheatsheets/ai-llm-vault.html" class="drop-item small-item"><i class="fa-solid fa-brain roadmap-icon" style="color: #06b6d4;"></i> AI &amp; LLMs</a>
+                            <a href="Cheatsheets/python-ai-vault.html" class="drop-item small-item"><i class="fa-brands fa-python roadmap-icon" style="color: #2563eb;"></i> Python AI</a>
+                            <a href="Cheatsheets/system-design-vault.html" class="drop-item small-item"><i class="fa-solid fa-sitemap roadmap-icon" style="color: #059669;"></i> System Design</a>
+                        </div>
+                    </div>
+                </li>        
+                
+                <li class="dropdown">
+                    <a href="#dropbtn" class="dropbtn">
+                        Career Roadmap <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-content roadmap-grid">
+                        <div class="roadmap-col">
+                            <a href="Roadmap/data-scientist.html" class="drop-item small-item"><i class="fa-solid fa-chart-pie roadmap-icon"></i> Data Scientist</a>
+                            <a href="Roadmap/ai-engineer.html" class="drop-item small-item"><i class="fa-solid fa-brain roadmap-icon"></i> AI Engineer</a>
+                            <a href="Roadmap/data-analyst.html" class="drop-item small-item"><i class="fa-solid fa-magnifying-glass-chart roadmap-icon"></i> Data Analyst</a>
+                            <a href="Roadmap/frontend.html" class="drop-item small-item"><i class="fa-solid fa-code roadmap-icon"></i> Front End Dev</a>
+                            <a href="Roadmap/mern.html" class="drop-item small-item"><i class="fa-brands fa-react roadmap-icon"></i> MERN Stack</a>
+                        </div>
+                        <div class="roadmap-col">
+                            <a href="Roadmap/java-fullstack.html" class="drop-item small-item"><i class="fa-brands fa-java roadmap-icon"></i> Java Full Stack</a>
+                            <a href="Roadmap/devops.html" class="drop-item small-item"><i class="fa-solid fa-infinity roadmap-icon"></i> DevOps</a>
+                            <a href="Roadmap/software-architect.html" class="drop-item small-item"><i class="fa-solid fa-sitemap roadmap-icon"></i> Software Architect</a>
+                            <a href="Roadmap/sde.html" class="drop-item small-item"><i class="fa-solid fa-laptop-code roadmap-icon"></i> SDE</a>
+                            <a href="Roadmap/cyber-security.html" class="drop-item small-item"><i class="fa-solid fa-shield-halved roadmap-icon"></i> Cyber Security</a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="dropdown">
+                    <a href="index.html#projects-section" class="dropbtn">
+                        Projects <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="index.html#mini-projects" class="drop-item">
+                            <div class="icon-box paid"><i class="fa-solid fa-crown"></i></div>
+                            <div class="text-box"><span class="title">Premium Projects</span><span class="desc">Buy Source Code</span></div>
+                        </a>
+                        <a href="index.html#projects-section" class="drop-item">
+                            <div class="icon-box free"><i class="fa-solid fa-gift"></i></div>
+                            <div class="text-box"><span class="title">Free Resources</span><span class="desc">Get for Free</span></div>
+                        </a>
+                    </div>
+                </li>
+
+                                                <li><a href="index.html#contact-section">Contact</a></li>
+
+                <li class="nav-item desktop-vault-only">
+                    <a href="blog.html" class="nav-link blog-link">
+                        <span class="trending-badge">
+                            <i class="fa-solid fa-fire"></i> Trending
+                        </span>
+                        Engineering Vault
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-actions"></div>
+        </nav>
+
+    <header id="blog-page-header">
+        <span class="sr-tag">Stack.Repo Knowledge Base</span>
+        <h1>Engineering Vault</h1>
+        <p>Solving real-world student queries with efficient code snippets.</p>
+
+        <div class="sr-search-container">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="blogSearch" placeholder="Search topics (e.g. MERN, Google Sheets, CSS)..." onkeyup="filterBlogs()">
+        </div>
+    </header>
+
+    <main class="sr-blog-layout">
+        <section class="sr-blog-feed">
+    <div style="background:linear-gradient(135deg,#0b1329 0%,#172554 100%);color:#f8fafc;border-radius:16px;padding:20px;margin-bottom:20px;border:1px solid rgba(56,189,248,0.3);">
+        <div style="font-size:0.75rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:#38bdf8;margin-bottom:8px;"><i class="fa-solid fa-fire"></i> Featured 2026 AI &amp; Interview Deep-Dives</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;">
+            <a href="blog/best-ai-prompts-coding-students-2026.html" style="color:#e2e8f0;text-decoration:none;background:rgba(56,189,248,0.14);padding:10px 12px;border-radius:10px;font-size:0.86rem;font-weight:700;border:1px solid rgba(56,189,248,0.35);">50 Best AI Prompts (2026) &rarr;</a>
+            <a href="blog/free-ai-tools-for-students-developers-2026.html" style="color:#e2e8f0;text-decoration:none;background:rgba(56,189,248,0.14);padding:10px 12px;border-radius:10px;font-size:0.86rem;font-weight:700;border:1px solid rgba(56,189,248,0.35);">25 Best Free AI Tools (2026) &rarr;</a>
+            <a href="blog/top-50-dsa-interview-questions-2026.html" style="color:#e2e8f0;text-decoration:none;background:rgba(56,189,248,0.14);padding:10px 12px;border-radius:10px;font-size:0.86rem;font-weight:700;border:1px solid rgba(56,189,248,0.35);">Top 50 DSA Placement Sheet &rarr;</a>
+            <a href="blog/top-30-sql-interview-queries-2026.html" style="color:#e2e8f0;text-decoration:none;background:rgba(56,189,248,0.14);padding:10px 12px;border-radius:10px;font-size:0.86rem;font-weight:700;border:1px solid rgba(56,189,248,0.35);">Top 30 SQL Interview Queries &rarr;</a>
+            <a href="blog/python-for-ai-engineering-complete-guide-2026.html" style="color:#e2e8f0;text-decoration:none;background:rgba(56,189,248,0.14);padding:10px 12px;border-radius:10px;font-size:0.86rem;font-weight:700;border:1px solid rgba(56,189,248,0.35);">Python for AI Complete Guide &rarr;</a>
+            <a href="blog/cursor-claude-code-ai-coding-workflow.html" style="color:#e2e8f0;text-decoration:none;background:rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;font-size:0.86rem;font-weight:700;border:1px solid rgba(148,163,184,0.2);">AI Coding Workflow (5x Faster) &rarr;</a>
+            <a href="blog/n8n-ai-automation-workflows-guide.html" style="color:#e2e8f0;text-decoration:none;background:rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;font-size:0.86rem;font-weight:700;border:1px solid rgba(148,163,184,0.2);">AI Automation (n8n + Node) &rarr;</a>
+            <a href="blog/rag-architecture-guide-2026.html" style="color:#e2e8f0;text-decoration:none;background:rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;font-size:0.86rem;font-weight:700;border:1px solid rgba(148,163,184,0.2);">RAG Architecture (2026) &rarr;</a>
+            <a href="blog/ai-agents-roadmap-guide.html" style="color:#e2e8f0;text-decoration:none;background:rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;font-size:0.86rem;font-weight:700;border:1px solid rgba(148,163,184,0.2);">Build AI Agents from Scratch &rarr;</a>
+            <a href="blog/langgraph-vs-crewai-2026.html" style="color:#e2e8f0;text-decoration:none;background:rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;font-size:0.86rem;font-weight:700;border:1px solid rgba(148,163,184,0.2);">LangGraph vs CrewAI (2026) &rarr;</a>
+            <a href="blog/mcp-server-tutorial-2026.html" style="color:#e2e8f0;text-decoration:none;background:rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;font-size:0.86rem;font-weight:700;border:1px solid rgba(148,163,184,0.2);">MCP Server Tutorial (TS) &rarr;</a>
+            <a href="blog/system-design-interview-playbook.html" style="color:#e2e8f0;text-decoration:none;background:rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;font-size:0.86rem;font-weight:700;border:1px solid rgba(148,163,184,0.2);">System Design 1K &rarr; 10M Users &rarr;</a>
+            <a href="blog/top-react-interview-questions-2026.html" style="color:#e2e8f0;text-decoration:none;background:rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;font-size:0.86rem;font-weight:700;border:1px solid rgba(148,163,184,0.2);">Top React Interview Q&amp;A (2026) &rarr;</a>
+            <a href="blog/nextjs-vs-react-vite-2026.html" style="color:#e2e8f0;text-decoration:none;background:rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;font-size:0.86rem;font-weight:700;border:1px solid rgba(148,163,184,0.2);">Next.js vs React + Vite (2026) &rarr;</a>
+            <a href="blog/nodejs-express-interview-questions-2026.html" style="color:#e2e8f0;text-decoration:none;background:rgba(255,255,255,0.06);padding:10px 12px;border-radius:10px;font-size:0.86rem;font-weight:700;border:1px solid rgba(148,163,184,0.2);">Node.js &amp; Express Interview Q&amp;A &rarr;</a>
+        </div>
+    </div>
+    <div class="blog-list-item" onclick="toggleBlog('blog1')">
+        <div class="item-info">
+            <span class="post-date">Jan 31, 2026</span>
+            <h3>Serverless Webhooks: Syncing Form Data to Sheets</h3>
+        </div>
+        <i class="fa-solid fa-chevron-down nav-arrow"></i>
+    </div>
+    <article id="blog1" class="blog-content-panel">
+        <div class="sr-blog-card">
+            <span class="sr-tag">System Design</span>
+            <div class="sr-story-intro">"Standard form submissions are boring. I wanted a system that triggers an instant email notification every time a student submits a query, using Google Apps Script as a microservice."</div>
+            <div class="sr-code-container">
+                <div class="sr-code-header"><span>Apps Script Webhook</span><button class="sr-copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                <pre><code>function doPost(e) {
+  const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  const data = e.parameter;
+  sheet.appendRow([new Date(), data.name, data.email, data.msg]);
+  MailApp.sendEmail(data.email, "StackRepo Confirmation", "We received your data.");
+  return ContentService.createTextOutput("200 OK").setMimeType(ContentService.MimeType.TEXT);
+}</code></pre>
+            </div>
+        <p style="margin-top:12px;"><a href="blog/html-form-to-google-sheets.html" style="color:#0284c7;font-weight:700;text-decoration:none;">Read Full Deep-Dive Guide &rarr;</a></p>
+        </div>
+    </article>
+
+    <div class="blog-list-item" onclick="toggleBlog('blog2')">
+        <div class="item-info">
+            <span class="post-date">Feb 01, 2026</span>
+            <h3>Infinite Scroll & Dynamic Asset Loading</h3>
+        </div>
+        <i class="fa-solid fa-chevron-down nav-arrow"></i>
+    </div>
+    <article id="blog2" class="blog-content-panel">
+        <div class="sr-blog-card">
+            <span class="sr-tag">Performance</span>
+            <div class="sr-story-intro">"Loading 100 projects at once kills the LCP score. I implemented a sentinel-based Intersection Observer to fetch data only when the user reaches the footer."</div>
+            <div class="sr-code-container">
+                <div class="sr-code-header"><span>Intersection Logic</span><button class="sr-copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                <pre><code>const observer = new IntersectionObserver((entries) => {
+  if (entries[0].isIntersecting) {
+    loadMoreContent(); // Custom fetch function
+  }
+}, { threshold: 1.0 });
+observer.observe(document.querySelector('#sentinel'));</code></pre>
+            </div>
+        <p style="margin-top:12px;"><a href="blog/infinite-scroll-intersection-observer.html" style="color:#0284c7;font-weight:700;text-decoration:none;">Read Full Deep-Dive Guide &rarr;</a></p>
+        </div>
+    </article>
+
+    <div class="blog-list-item" onclick="toggleBlog('blog3')">
+        <div class="item-info">
+            <span class="post-date">Feb 02, 2026</span>
+            <h3>Building a Custom State Manager in Vanilla JS</h3>
+        </div>
+        <i class="fa-solid fa-chevron-down nav-arrow"></i>
+    </div>
+    <article id="blog3" class="blog-content-panel">
+        <div class="sr-blog-card">
+            <span class="sr-tag">Architecture</span>
+            <div class="sr-code-container">
+                <div class="sr-code-header"><span>State Management Logic</span><button class="sr-copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                <pre><code>const createStore = (initialState) => {
+  let state = initialState;
+  const listeners = [];
+  return {
+    getState: () => state,
+    dispatch: (action) => { state = reducer(state, action); listeners.forEach(l => l()); },
+    subscribe: (l) => listeners.push(l)
+  };
+};</code></pre>
+            </div>
+        <p style="margin-top:12px;"><a href="blog/custom-state-manager-vanilla-js.html" style="color:#0284c7;font-weight:700;text-decoration:none;">Read Full Deep-Dive Guide &rarr;</a></p>
+        </div>
+    </article>
+
+    <div class="blog-list-item" onclick="toggleBlog('blog4')">
+        <div class="item-info">
+            <span class="post-date">Feb 03, 2026</span>
+            <h3>Securing Routes with JWT & LocalStorage</h3>
+        </div>
+        <i class="fa-solid fa-chevron-down nav-arrow"></i>
+    </div>
+    <article id="blog4" class="blog-content-panel">
+        <div class="sr-blog-card">
+            <span class="sr-tag">Security</span>
+            <div class="sr-code-container">
+                <div class="sr-code-header"><span>Auth Guard</span><button class="sr-copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                <pre><code>const checkAuth = () => {
+  const token = localStorage.getItem('token');
+  if (!token) window.location.href = '/login';
+  const payload = JSON.parse(atob(token.split('.')[1]));
+  if (payload.exp < Date.now() / 1000) logout();
+};</code></pre>
+            </div>
+        <p style="margin-top:12px;"><a href="blog/jwt-authentication-security-guide.html" style="color:#0284c7;font-weight:700;text-decoration:none;">Read Full Deep-Dive Guide &rarr;</a></p>
+        </div>
+    </article>
+
+    <div class="blog-list-item" onclick="toggleBlog('blog5')">
+        <div class="item-info">
+            <span class="post-date">Feb 05, 2026</span>
+            <h3>Optimizing Search with Debounce Logic</h3>
+        </div>
+        <i class="fa-solid fa-chevron-down nav-arrow"></i>
+    </div>
+    <article id="blog5" class="blog-content-panel">
+        <div class="sr-blog-card">
+            <span class="sr-tag">Algorithms</span>
+            <p>Prevent API spam by waiting for the user to stop typing before firing the request.</p>
+            <div class="sr-code-container">
+                <div class="sr-code-header"><span>Debounce Function</span><button class="sr-copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                <pre><code>function debounce(func, timeout = 300) {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { func.apply(this, args); }, timeout);
+  };
+}</code></pre>
+            </div>
+        <p style="margin-top:12px;"><a href="blog/javascript-debounce-throttle-guide.html" style="color:#0284c7;font-weight:700;text-decoration:none;">Read Full Deep-Dive Guide &rarr;</a></p>
+        </div>
+    </article>
+
+    <div class="blog-list-item" onclick="toggleBlog('blog6')">
+        <div class="item-info">
+            <span class="post-date">Feb 07, 2026</span>
+            <h3>Writing a Custom Fetch Wrapper for APIs</h3>
+        </div>
+        <i class="fa-solid fa-chevron-down nav-arrow"></i>
+    </div>
+    <article id="blog6" class="blog-content-panel">
+        <div class="sr-blog-card">
+            <span class="sr-tag">Clean Code</span>
+            <div class="sr-code-container">
+                <div class="sr-code-header"><span>API Wrapper</span><button class="sr-copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                <pre><code>const api = async (url, options = {}) => {
+  const headers = { 'Content-Type': 'application/json' };
+  const response = await fetch(url, { ...options, headers });
+  if (!response.ok) throw new Error(response.statusText);
+  return response.json();
+};</code></pre>
+            </div>
+        </div>
+    </article>
+
+    <div class="blog-list-item" onclick="toggleBlog('blog7')">
+        <div class="item-info">
+            <span class="post-date">Feb 10, 2026</span>
+            <h3>Real-time Multi-tab State Sync</h3>
+        </div>
+        <i class="fa-solid fa-chevron-down nav-arrow"></i>
+    </div>
+    <article id="blog7" class="blog-content-panel">
+        <div class="sr-blog-card">
+            <span class="sr-tag">Advanced Browser APIs</span>
+            <p>Use the 'storage' event listener to sync data between two open browser tabs instantly.</p>
+            <div class="sr-code-container">
+                <div class="sr-code-header"><span>Storage Listener</span><button class="sr-copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                <pre><code>window.addEventListener('storage', (event) => {
+  if (event.key === 'theme') {
+    applyNewTheme(event.newValue);
+  }
+});</code></pre>
+            </div>
+        </div>
+    </article>
+
+    <div class="blog-list-item" onclick="toggleBlog('blog8')">
+        <div class="item-info">
+            <span class="post-date">Feb 12, 2026</span>
+            <h3>Beyond Media Queries: Container Queries</h3>
+        </div>
+        <i class="fa-solid fa-chevron-down nav-arrow"></i>
+    </div>
+    <article id="blog8" class="blog-content-panel">
+        <div class="sr-blog-card">
+            <span class="sr-tag">Modern CSS</span>
+            <div class="sr-code-container">
+                <div class="sr-code-header"><span>Container Logic</span><button class="sr-copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                <pre><code>.card-parent { container-type: inline-size; }
+@container (min-width: 400px) {
+  .card-child { display: grid; grid-template-columns: 1fr 1fr; }
+}</code></pre>
+            </div>
+        </div>
+    </article>
+
+    <div class="blog-list-item" onclick="toggleBlog('blog9')">
+        <div class="item-info">
+            <span class="post-date">Feb 15, 2026</span>
+            <h3>Graceful Degradation: Global Error Catching</h3>
+        </div>
+        <i class="fa-solid fa-chevron-down nav-arrow"></i>
+    </div>
+    <article id="blog9" class="blog-content-panel">
+        <div class="sr-blog-card">
+            <span class="sr-tag">Reliability</span>
+            <div class="sr-code-container">
+                <div class="sr-code-header"><span>Error Handler</span><button class="sr-copy-btn" onclick="copyCode(this)"><i class="fa-regular fa-copy"></i> Copy</button></div>
+                <pre><code>window.onerror = function(msg, url, line) {
+  console.error(`Error in ${url} at line ${line}: ${msg}`);
+  showUserFriendlyError(); // Custom UI
+  return true; // Prevents browser console log
+};</code></pre>
+            </div>
+        </div>
+    </article>
+
+    <div class="blog-list-item" onclick="toggleBlog('blog10')">
+        <div class="item-info">
+            <span class="post-date">Feb 18, 2026</span>
+            <h3>Dynamic XML Sitemap Generation</h3>
+        </div>
+        <i class="fa-solid fa-chevron-down nav-arrow"></i>
+    </div>
+    <article id="blog10" class="blog-content-panel">
+        <div class="sr-blog-card">
+            <span class="sr-tag">SEO Engineering</span>
+            <p>Automatically generate a robots-friendly sitemap using Node.js or a Python script.</p>
+        </div>
+    </article>
+
+    <div class="view-more-area">
+        <button id="viewMoreBtn" class="sr-btn-outline" onclick="showAllBlogs()">View More Engineering Insights <i class="fa-solid fa-plus"></i></button>
+    </div>
+</section>
+
+        <aside class="sr-sidebar">
+            <div class="sr-widget tech-status">
+                <div class="widget-header"><i class="fa-solid fa-microchip"></i> SYSTEM_STATUS</div>
+                <div id="user-info" class="terminal-text">Fetching data...</div>
+            </div>
+
+            <div class="sr-widget coffee-meter">
+                <div class="widget-header"><i class="fa-solid fa-mug-hot"></i> 2 AM COFFEE METER</div>
+                <div class="coffee-content">
+                    <span id="coffee-count">128</span> Cups brewed tonight
+                    <button class="coffee-btn" onclick="brewCoffee()"><i class="fa-solid fa-plus"></i> Brew One</button>
+
+                </div>
+
+            </div>
+<div class="sr-widget newsletter-box">
+    <div class="widget-header"><i class="fa-solid fa-paper-plane"></i> 2 AM CLUB</div>
+    <p style="font-size: 0.8rem; color: #64748b; margin-bottom: 15px;">Get high-end code snippets delivered to your inbox.</p>
+    <form id="newsletter-form">
+        <input type="email" name="email" placeholder="your-email@edu.com" required 
+               style="width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #e2e8f0; margin-bottom: 10px; font-size: 0.85rem;">
+        <button type="submit" class="sr-nav-btn" style="width: 100%; border: none; cursor: pointer;">
+            Join the Vault
+        </button>
+    </form>
+    <div id="newsletter-msg" style="display:none; font-size: 0.75rem; margin-top: 10px; color: #10b981; text-align: center;">
+        <i class="fa-solid fa-circle-check"></i> You're in! Check your inbox soon.
+    </div>
+</div>
+           <div class="sr-widget tech-news">
+    <div class="widget-header">
+        <i class="fa-solid fa-rss-square"></i> LIVE TECH PULSE
+    </div>
+    <div id="news-feed" class="news-list">
+        <div class="news-loading">
+            <i class="fa-solid fa-circle-notch fa-spin"></i> Syncing with global feed...
+        </div>
+    </div>
+    <div class="news-footer">
+        <small>Updated in real-time via NewsAPI</small>
+    </div>
+</div>
+        </aside>
+    </main>
+
+    <script src="javascript/blog-logic.js"></script>
+    <script src="javascript/Script.js"></script>
+<footer id="global-transition-footer" class="global-transition-footer">
+  <div class="gtf-wrap">
+    <div class="gtf-top">
+      <div class="gtf-brand">
+        <h3>STACK.REPO</h3>
+        <p>Learn faster with practical development resources. Use quick transitions below to move one-to-one across projects, cheatsheets, and roadmap tracks.</p>
+        <div class="gtf-pills">
+          <span class="gtf-pill">MERN Projects</span>
+          <span class="gtf-pill">Cheatsheets</span>
+          <span class="gtf-pill">Career Roadmaps</span>
+        </div>
+      </div>
+
+      <div class="gtf-col">
+        <h4>Core Pages</h4>
+        <ul class="gtf-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="free-projects.html">Free Projects</a></li>
+          <li><a href="blog.html">Engineering Vault</a></li>
+          <li><a href="index.html#projects-section">Project Store</a></li>
+          <li><a href="index.html#contact-section">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="gtf-col">
+        <h4>Cheatsheets</h4>
+        <ul class="gtf-links">
+          <li><a href="Cheatsheets/html-vault.html">HTML</a></li>
+          <li><a href="Cheatsheets/css-vault.html">CSS</a></li>
+          <li><a href="Cheatsheets/js-vault.html">JavaScript</a></li>
+          <li><a href="Cheatsheets/react-vault.html">React</a></li>
+          <li><a href="Cheatsheets/node-vault.html">Node.js</a></li>
+          <li><a href="Cheatsheets/express-vault.html">Express.js</a></li>
+          <li><a href="Cheatsheets/mongodb-vault.html">MongoDB</a></li>
+          <li><a href="Cheatsheets/git-vault.html">Git & GitHub</a></li>
+          <li><a href="Cheatsheets/sql-vault.html">SQL</a></li>
+        </ul>
+      </div>
+
+      <div class="gtf-col">
+        <h4>Career Roadmaps</h4>
+        <ul class="gtf-links">
+          <li><a href="Roadmap/frontend.html">Frontend Developer</a></li>
+          <li><a href="Roadmap/mern.html">MERN Stack</a></li>
+          <li><a href="Roadmap/java-fullstack.html">Java Full Stack</a></li>
+          <li><a href="Roadmap/devops.html">DevOps</a></li>
+          <li><a href="Roadmap/data-analyst.html">Data Analyst</a></li>
+          <li><a href="Roadmap/data-scientist.html">Data Scientist</a></li>
+          <li><a href="Roadmap/ai-engineer.html">AI Engineer</a></li>
+          <li><a href="Roadmap/sde.html">SDE</a></li>
+          <li><a href="Roadmap/software-architect.html">Software Architect</a></li>
+          <li><a href="Roadmap/cyber-security.html">Cyber Security</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gtf-bottom">
+      <p>&copy; 2026 STACK.REPO. Built for developer growth with practical, transition-friendly learning pages.</p>
+      <div class="gtf-mini">
+        <a href="sitemap.xml">Sitemap</a>
+        <a href="robots.txt">Robots</a>
+        <a href="index.html#about-section">About</a>
+      </div>
+    </div>
+  </div>
+</footer>
+    <script src="javascript/global-search.js?v=7" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

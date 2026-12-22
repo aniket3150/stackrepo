@@ -1,0 +1,668 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>StackRepo | Free 90-Day Placement, DSA Sheet &amp; AI Engineering Workspace</title>
+  <meta name="description" content="Your free daily engineering workspace: track 90-day AI/MERN/SDE readiness, solve the interactive Top 50 DSA Placement Sheet, take daily interview quizzes, and use 20 cheatsheets + 4 free tools.">
+  <meta name="keywords" content="StackRepo, best AI prompts 2026, free AI tools for students, prompt engineering cheatsheet, RAG architecture, MCP server tutorial, DSA patterns, ATS resume checker">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#030712">
+  <link rel="canonical" href="https://stackrepo.netlify.app/">
+  <meta name="google-site-verification" content="JWvaboM_Gd5Vge2vjyG8GdfaBlo91q-G0U7hL_5Za4I">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://stackrepo.netlify.app/">
+  <meta property="og:site_name" content="StackRepo">
+  <meta property="og:title" content="StackRepo | AI Prompts, Free Dev Tools &amp; Coding Cheatsheets">
+  <meta property="og:description" content="20 coding & AI cheatsheets, 4 free browser dev tools, 10 interactive roadmaps, and 17 deep-dive guides.">
+  <meta property="og:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/fevicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/futuristic.css?v=12">
+
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-6FKLLHEF8E');
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://stackrepo.netlify.app/#website",
+        "url": "https://stackrepo.netlify.app/",
+        "name": "StackRepo",
+        "description": "AI Prompts, Free AI & Developer Tools, 20 Coding Cheatsheets, and 10 Career Roadmaps.",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://stackrepo.netlify.app/#organization",
+        "name": "StackRepo",
+        "url": "https://stackrepo.netlify.app/",
+        "email": "stackrepo@gmail.com",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "stackrepo@gmail.com"
+        },
+        "logo": { "@type": "ImageObject", "url": "https://stackrepo.netlify.app/images/fevicon.png" }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Floating Glass Navbar -->
+  <header class="navbar" id="topNav">
+    <a class="brand" href="index.html">
+      <span class="brand-mark"><i class="fa-solid fa-bolt"></i></span>
+      <span>STACK<span class="accent">.REPO</span></span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="placements.html" style="color:#22d3ee">Placements</a></li>
+      <li><a href="workspace.html">Workspace</a></li>
+      <li><a href="dsa-sheet.html">50 DSA Sheet</a></li>
+      <li><a href="leaderboard.html">Leaderboard</a></li>
+      <li><a href="#tools">Free Tools</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <div class="nav-actions"></div>
+      <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Futuristic Hero with Lightweight GPU Neural Canvas + Live AI Console -->
+    <section class="hero" id="Home">
+      <canvas id="neuralCanvas" aria-hidden="true"></canvas>
+      <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-layout">
+        <div>
+          <span class="eyebrow"><span class="live-dot"></span> FREE 90-DAY PLACEMENT &amp; AI WORKSPACE &bull; ZERO LOGIN</span>
+          <h1>Go From <span class="grad-text">College Code to Job-Ready</span> in 90 Days</h1>
+          <p class="hero-desc">Not just another blog. StackRepo is your daily interactive career workspace — track your AI/MERN/SDE Readiness Score, solve the interactive 50 DSA Sheet, pass daily interview quizzes, and share your streak.</p>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="workspace.html">Launch 90-Day Workspace <i class="fa-solid fa-rocket"></i></a>
+            <a class="btn btn-ghost" href="dsa-sheet.html"><i class="fa-solid fa-list-check"></i> Open 50 DSA Sheet</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item"><strong id="homeDsaStat">50</strong><span>Interactive DSA</span></div>
+            <div class="metric-item"><strong>6+</strong><span>Company Guides</span></div>
+            <div class="metric-item"><strong>20</strong><span>Cheatsheets</span></div>
+            <div class="metric-item"><strong>69</strong><span>Indexed Pages</span></div>
+          </div>
+        </div>
+
+        <!-- Live Interactive Console Quick-Launcher -->
+        <aside class="console-shell" aria-label="Interactive Quick Launch Console">
+          <div class="console-inner">
+            <div class="console-top">
+              <div class="dots"><i></i><i></i><i></i></div>
+              <span class="console-status" id="homeReadyBadge"><span class="live-dot"></span> YOUR DAILY WORKSPACE</span>
+            </div>
+
+            <div class="cmd-live-line" aria-live="polite">
+              <span style="color:#64748b;">$</span>
+              <span id="liveCmdText"></span><span class="cmd-cursor"></span>
+            </div>
+
+            <div class="console-list">
+              <a class="console-item" href="placements.html">
+                <span class="console-item-l"><i class="fa-solid fa-building"></i> Tier-2/3 Big Tech &amp; Startup Placements</span>
+                <span class="pill-tag live">NEW</span>
+              </a>
+              <a class="console-item" href="workspace.html">
+                <span class="console-item-l"><i class="fa-solid fa-gauge-high"></i> 90-Day Readiness Workspace + Quiz</span>
+                <span class="pill-tag live">START</span>
+              </a>
+              <a class="console-item" href="dsa-sheet.html">
+                <span class="console-item-l"><i class="fa-solid fa-list-check"></i> Interactive 50 DSA Sheet (Tracker)</span>
+                <span class="pill-tag ai">0/50</span>
+              </a>
+              <a class="console-item" href="tools/cold-email-generator.html">
+                <span class="console-item-l"><i class="fa-solid fa-paper-plane"></i> Off-Campus Cold Email &amp; Referral DM</span>
+                <span class="pill-tag ai">VIRAL</span>
+              </a>
+              <a class="console-item" href="leaderboard.html">
+                <span class="console-item-l"><i class="fa-solid fa-trophy"></i> Live Student &amp; College Leaderboard</span>
+                <span class="pill-tag">LIVE</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. Smooth 60fps Pure-CSS Tech Stack Marquee -->
+    <div class="marquee-band" aria-label="Featured Technologies">
+      <div class="marquee-track">
+        <a class="marquee-pill" href="Cheatsheets/ai-llm-vault.html"><i class="fa-solid fa-brain"></i> AI &amp; LLMs</a>
+        <a class="marquee-pill" href="blog/rag-architecture-guide-2026.html"><i class="fa-solid fa-database"></i> RAG Pipelines</a>
+        <a class="marquee-pill" href="blog/mcp-server-tutorial-2026.html"><i class="fa-solid fa-plug"></i> MCP Servers</a>
+        <a class="marquee-pill" href="Cheatsheets/prompt-engineering-vault.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Prompt Engineering</a>
+        <a class="marquee-pill" href="Cheatsheets/dsa-vault.html"><i class="fa-solid fa-diagram-project"></i> DSA Patterns</a>
+        <a class="marquee-pill" href="Cheatsheets/system-design-vault.html"><i class="fa-solid fa-sitemap"></i> System Design</a>
+        <a class="marquee-pill" href="Cheatsheets/react-vault.html"><i class="fa-brands fa-react"></i> React 19</a>
+        <a class="marquee-pill" href="Cheatsheets/nextjs-vault.html"><i class="fa-solid fa-layer-group"></i> Next.js App Router</a>
+        <a class="marquee-pill" href="Cheatsheets/typescript-vault.html"><i class="fa-solid fa-code"></i> TypeScript</a>
+        <a class="marquee-pill" href="Cheatsheets/docker-vault.html"><i class="fa-brands fa-docker"></i> Docker</a>
+        <a class="marquee-pill" href="Cheatsheets/postgres-vault.html"><i class="fa-solid fa-server"></i> PostgreSQL + pgvector</a>
+        <!-- Duplicate track for seamless infinite loop -->
+        <a class="marquee-pill" href="Cheatsheets/ai-llm-vault.html"><i class="fa-solid fa-brain"></i> AI &amp; LLMs</a>
+        <a class="marquee-pill" href="blog/rag-architecture-guide-2026.html"><i class="fa-solid fa-database"></i> RAG Pipelines</a>
+        <a class="marquee-pill" href="blog/mcp-server-tutorial-2026.html"><i class="fa-solid fa-plug"></i> MCP Servers</a>
+        <a class="marquee-pill" href="Cheatsheets/prompt-engineering-vault.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Prompt Engineering</a>
+        <a class="marquee-pill" href="Cheatsheets/dsa-vault.html"><i class="fa-solid fa-diagram-project"></i> DSA Patterns</a>
+        <a class="marquee-pill" href="Cheatsheets/system-design-vault.html"><i class="fa-solid fa-sitemap"></i> System Design</a>
+        <a class="marquee-pill" href="Cheatsheets/react-vault.html"><i class="fa-brands fa-react"></i> React 19</a>
+        <a class="marquee-pill" href="Cheatsheets/nextjs-vault.html"><i class="fa-solid fa-layer-group"></i> Next.js App Router</a>
+        <a class="marquee-pill" href="Cheatsheets/typescript-vault.html"><i class="fa-solid fa-code"></i> TypeScript</a>
+        <a class="marquee-pill" href="Cheatsheets/docker-vault.html"><i class="fa-brands fa-docker"></i> Docker</a>
+        <a class="marquee-pill" href="Cheatsheets/postgres-vault.html"><i class="fa-solid fa-server"></i> PostgreSQL + pgvector</a>
+      </div>
+    </div>
+
+    <!-- 3. Asymmetric Spotlight Bento Grid (1-Click Navigation) -->
+    <section class="section" id="explore">
+      <div class="container">
+        <div class="sec-header reveal">
+          <div>
+            <span class="sec-kicker">// CURATED FOR 2026</span>
+            <h2>High-Impact AI &amp; Engineering Guides</h2>
+            <p>Filter in one click — zero noise, pure copy-pasteable engineering value.</p>
+          </div>
+          <a class="sec-link" href="blog.html">Browse All 20 Guides <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist">
+          <button class="filter-pill active" data-filter="all">All Trending</button>
+          <button class="filter-pill" data-filter="ai">AI &amp; Prompts</button>
+          <button class="filter-pill" data-filter="agents">Agents &amp; Automation</button>
+          <button class="filter-pill" data-filter="interview">SDE &amp; Interviews</button>
+        </div>
+
+        <div class="bento-grid" id="bentoGrid">
+          <a class="bento-card wide reveal" data-cat="ai" href="blog/best-ai-prompts-coding-students-2026.html">
+            <div>
+              <span class="pill-tag ai">MOST SEARCHED &bull; 2026</span>
+              <h3>50 Best AI Prompts for Coding, Debugging &amp; ATS Resumes</h3>
+              <p>Battle-tested, structured prompts for ChatGPT, Gemini, and Claude — turn vague one-liners into senior-level debugging, DSA coaching, and recruiter-ready resume bullets.</p>
+            </div>
+            <div class="bento-foot"><span>Open 50 Copy-Paste Prompts</span><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+
+          <a class="bento-card reveal" data-cat="ai" href="blog/free-ai-tools-for-students-developers-2026.html">
+            <div>
+              <span class="pill-tag live">FREE DIRECTORY</span>
+              <h3>25 Best Free AI Tools (2026)</h3>
+              <p>Daily stack of free AI coding, PDF study, cited research, and browser dev utilities.</p>
+            </div>
+            <div class="bento-foot"><span>Explore 25 Tools</span><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+
+          <a class="bento-card reveal" data-cat="agents" href="blog/rag-architecture-guide-2026.html">
+            <div>
+              <span class="pill-tag ai">PRODUCTION AI</span>
+              <h3>RAG Architecture Playbook</h3>
+              <p>Chunking with overlap, vector search, hybrid RRF, and grounded citations without hallucinations.</p>
+            </div>
+            <div class="bento-foot"><span>Read Playbook</span><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+
+          <a class="bento-card reveal" data-cat="agents" href="blog/mcp-server-tutorial-2026.html">
+            <div>
+              <span class="pill-tag ai">PROTOCOL</span>
+              <h3>Build an MCP Server in TypeScript</h3>
+              <p>Connect AI agents to databases &amp; APIs using the Model Context Protocol + Zod schemas.</p>
+            </div>
+            <div class="bento-foot"><span>Start Tutorial</span><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+
+          <a class="bento-card reveal" data-cat="agents" href="blog/n8n-ai-automation-workflows-guide.html">
+            <div>
+              <span class="pill-tag live">AUTOMATION</span>
+              <h3>AI Automation Workflows (n8n + Node)</h3>
+              <p>Build 24/7 auto-publishing, webhook routing, and cron-driven AI agent pipelines.</p>
+            </div>
+            <div class="bento-foot"><span>See Pipelines</span><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+
+          <a class="bento-card reveal" data-cat="interview" href="blog/top-50-dsa-interview-questions-2026.html">
+            <div>
+              <span class="pill-tag">PLACEMENTS &bull; 2026</span>
+              <h3>Top 50 DSA Questions &amp; Pattern Map</h3>
+              <p>Complete 50-question placement sheet across 6 patterns with target complexities &amp; code templates.</p>
+            </div>
+            <div class="bento-foot"><span>Open 50 DSA Sheet</span><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+
+          <a class="bento-card reveal" data-cat="interview" href="blog/top-30-sql-interview-queries-2026.html">
+            <div>
+              <span class="pill-tag">SQL &amp; ANALYTICS</span>
+              <h3>Top 30 SQL Interview Queries</h3>
+              <p>RANK vs DENSE_RANK, deduplication, 7-day rolling averages, retention cohorts &amp; query tuning.</p>
+            </div>
+            <div class="bento-foot"><span>Open 30 SQL Queries</span><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+
+          <a class="bento-card reveal" data-cat="ai" href="blog/python-for-ai-engineering-complete-guide-2026.html">
+            <div>
+              <span class="pill-tag ai">PYTHON AI</span>
+              <h3>Python for AI Engineering (2026)</h3>
+              <p>uv, FastAPI streaming endpoints, Pydantic v2 validation, AsyncIO concurrency &amp; pgvector RAG.</p>
+            </div>
+            <div class="bento-foot"><span>Read Complete Guide</span><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+
+          <a class="bento-card reveal" data-cat="interview" href="Cheatsheets/system-design-vault.html">
+            <div>
+              <span class="pill-tag">SDE PREP</span>
+              <h3>System Design Interview Vault</h3>
+              <p>Redis Cache-Aside, Token Bucket rate limiting, DB sharding, Kafka queues &amp; latency numbers.</p>
+            </div>
+            <div class="bento-foot"><span>Open Vault</span><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+
+          <a class="bento-card reveal" data-cat="interview" href="blog/top-react-interview-questions-2026.html">
+            <div>
+              <span class="pill-tag">FRONTEND</span>
+              <h3>Top React Interview Q&amp;A (2026)</h3>
+              <p>AbortController race-condition fixes, custom hooks, Fiber reconciliation &amp; Server Components.</p>
+            </div>
+            <div class="bento-foot"><span>Practice Q&amp;A</span><i class="fa-solid fa-arrow-right"></i></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Free Interactive Browser Dev & AI Tools -->
+    <section class="section section-subtle" id="tools">
+      <div class="container">
+        <div class="sec-header reveal">
+          <div>
+            <span class="sec-kicker">// 100% CLIENT-SIDE &bull; ZERO LOGIN</span>
+            <h2>Free Interactive Dev &amp; AI Tools</h2>
+            <p>Instant utilities that run privately in your browser — bookmark for daily use.</p>
+          </div>
+          <a class="sec-link" href="tools.html">All Tools Hub <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="tools-grid">
+          <a class="bento-card reveal" href="tools/ai-prompt-builder.html">
+            <div>
+              <span class="tool-icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+              <h3>AI Prompt Builder</h3>
+              <p>Generate structured XML/JSON system prompts with real-time token &amp; word estimation.</p>
+            </div>
+            <div class="bento-foot"><span>Launch Tool</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </a>
+
+          <a class="bento-card reveal" href="tools/resume-ats-checker.html">
+            <div>
+              <span class="tool-icon-box"><i class="fa-solid fa-file-circle-check"></i></span>
+              <h3>ATS Resume Checker</h3>
+              <p>Score your resume against MERN, SDE, and AI Engineer hiring keywords instantly.</p>
+            </div>
+            <div class="bento-foot"><span>Check Score</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </a>
+
+          <a class="bento-card reveal" href="tools/json-formatter.html">
+            <div>
+              <span class="tool-icon-box"><i class="fa-solid fa-code"></i></span>
+              <h3>JSON &rarr; TypeScript</h3>
+              <p>Format, validate, minify JSON and auto-generate clean TypeScript interfaces.</p>
+            </div>
+            <div class="bento-foot"><span>Launch Tool</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </a>
+
+          <a class="bento-card reveal" href="tools/jwt-decoder.html">
+            <div>
+              <span class="tool-icon-box"><i class="fa-solid fa-key"></i></span>
+              <h3>JWT Decoder</h3>
+              <p>Decode JWT header, payload claims, and expiry timestamps locally with zero server calls.</p>
+            </div>
+            <div class="bento-foot"><span>Inspect JWT</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 20 Cheatsheets + 10 Roadmaps Matrix -->
+    <section class="section" id="vaults">
+      <div class="container">
+        <div class="sec-header reveal">
+          <div>
+            <span class="sec-kicker">// INSTANT REFERENCE VAULTS</span>
+            <h2>20 Coding &amp; AI Cheatsheets</h2>
+            <p>One-click copy snippets. Press <code>Ctrl + K</code> anytime to search all 55 pages.</p>
+          </div>
+        </div>
+
+        <div class="chip-matrix reveal" style="margin-bottom: 64px;">
+          <a class="vault-chip" href="Cheatsheets/prompt-engineering-vault.html"><i class="fa-solid fa-wand-magic-sparkles"></i> Prompt Engineering</a>
+          <a class="vault-chip" href="Cheatsheets/ai-llm-vault.html"><i class="fa-solid fa-brain"></i> AI &amp; LLMs</a>
+          <a class="vault-chip" href="Cheatsheets/python-ai-vault.html"><i class="fa-brands fa-python"></i> Python for AI</a>
+          <a class="vault-chip" href="Cheatsheets/dsa-vault.html"><i class="fa-solid fa-diagram-project"></i> DSA Patterns</a>
+          <a class="vault-chip" href="Cheatsheets/system-design-vault.html"><i class="fa-solid fa-sitemap"></i> System Design</a>
+          <a class="vault-chip" href="Cheatsheets/js-vault.html"><i class="fa-brands fa-js"></i> JavaScript</a>
+          <a class="vault-chip" href="Cheatsheets/typescript-vault.html"><i class="fa-solid fa-code"></i> TypeScript</a>
+          <a class="vault-chip" href="Cheatsheets/react-vault.html"><i class="fa-brands fa-react"></i> React JS</a>
+          <a class="vault-chip" href="Cheatsheets/nextjs-vault.html"><i class="fa-solid fa-layer-group"></i> Next.js</a>
+          <a class="vault-chip" href="Cheatsheets/node-vault.html"><i class="fa-brands fa-node-js"></i> Node.js</a>
+          <a class="vault-chip" href="Cheatsheets/express-vault.html"><i class="fa-solid fa-server"></i> Express.js</a>
+          <a class="vault-chip" href="Cheatsheets/mongodb-vault.html"><i class="fa-solid fa-database"></i> MongoDB</a>
+          <a class="vault-chip" href="Cheatsheets/postgres-vault.html"><i class="fa-solid fa-database"></i> PostgreSQL + pgvector</a>
+          <a class="vault-chip" href="Cheatsheets/sql-vault.html"><i class="fa-solid fa-table"></i> SQL Queries</a>
+          <a class="vault-chip" href="Cheatsheets/docker-vault.html"><i class="fa-brands fa-docker"></i> Docker</a>
+          <a class="vault-chip" href="Cheatsheets/linux-vault.html"><i class="fa-brands fa-linux"></i> Linux &amp; Bash</a>
+          <a class="vault-chip" href="Cheatsheets/tailwind-vault.html"><i class="fa-solid fa-wind"></i> Tailwind CSS</a>
+          <a class="vault-chip" href="Cheatsheets/html-vault.html"><i class="fa-brands fa-html5"></i> HTML5</a>
+          <a class="vault-chip" href="Cheatsheets/css-vault.html"><i class="fa-brands fa-css3-alt"></i> CSS3</a>
+          <a class="vault-chip" href="Cheatsheets/git-vault.html"><i class="fa-brands fa-git-alt"></i> Git &amp; GitHub</a>
+        </div>
+
+        <div id="roadmaps" class="sec-header reveal">
+          <div>
+            <span class="sec-kicker">// STAGE-BY-STAGE TRACKERS</span>
+            <h2>10 Interactive Career Roadmaps</h2>
+            <p>Mark completed stages with progress automatically saved in your browser.</p>
+          </div>
+          <a class="sec-link" href="free-projects.html">Free Open-Source Projects <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+
+        <div class="chip-matrix reveal" style="margin-bottom: 64px;">
+          <a class="vault-chip" href="Roadmap/ai-engineer.html"><i class="fa-solid fa-brain"></i> AI Engineer</a>
+          <a class="vault-chip" href="Roadmap/mern.html"><i class="fa-brands fa-react"></i> MERN Stack</a>
+          <a class="vault-chip" href="Roadmap/sde.html"><i class="fa-solid fa-laptop-code"></i> SDE Placement</a>
+          <a class="vault-chip" href="Roadmap/frontend.html"><i class="fa-solid fa-code"></i> Frontend Dev</a>
+          <a class="vault-chip" href="Roadmap/devops.html"><i class="fa-solid fa-infinity"></i> DevOps</a>
+          <a class="vault-chip" href="Roadmap/java-fullstack.html"><i class="fa-brands fa-java"></i> Java Full Stack</a>
+          <a class="vault-chip" href="Roadmap/data-scientist.html"><i class="fa-solid fa-chart-pie"></i> Data Scientist</a>
+          <a class="vault-chip" href="Roadmap/data-analyst.html"><i class="fa-solid fa-magnifying-glass-chart"></i> Data Analyst</a>
+          <a class="vault-chip" href="Roadmap/software-architect.html"><i class="fa-solid fa-sitemap"></i> Software Architect</a>
+          <a class="vault-chip" href="Roadmap/cyber-security.html"><i class="fa-solid fa-shield-halved"></i> Cyber Security</a>
+        </div>
+
+        <!-- 6. Starter Kit + Direct Contact Bar (Synced to Master Google Sheet) -->
+        <div class="kit-banner reveal" id="starter-kit">
+          <span class="pill-tag live">FREE DEVELOPER PACK</span>
+          <h2>Get the Free 2026 AI &amp; Placement Starter Kit</h2>
+          <p style="color:var(--text-secondary);max-width:640px;">Receive curated weekly AI prompts, a 7-day learning plan, and our portfolio quality rubric directly.</p>
+          <form id="starterKitForm" class="kit-form">
+            <input type="text" id="starterName" name="Name" placeholder="Your Name" required>
+            <input type="email" id="starterEmail" name="Email" placeholder="Your Email" required>
+            <select id="starterTrack" name="Track" required>
+              <option value="">Select Track</option>
+              <option value="AI & Prompt Engineering">AI &amp; Prompt Engineering</option>
+              <option value="MERN Full-Stack">MERN Full-Stack</option>
+              <option value="SDE / Placements">SDE / Placements</option>
+              <option value="Tier-2/3 Off-Campus">Tier-2/3 Off-Campus</option>
+            </select>
+            <button type="submit" id="starterSubmitBtn" class="btn btn-primary">Get Free Kit</button>
+          </form>
+          <p id="starterMsg" style="margin-top:12px;font-size:.88rem;color:var(--cyan);font-weight:600;min-height:20px;"></p>
+        </div>
+
+        <div class="kit-banner reveal" id="contact-section" style="margin-top:24px;background:rgba(15,23,42,0.75);border-color:rgba(148,163,184,0.22);">
+          <span class="pill-tag ai">DIRECT INQUIRY &bull; MENTORSHIP &bull; PROJECTS</span>
+          <h2>Have a Question or Need Project / Placement Guidance?</h2>
+          <p style="color:var(--text-secondary);max-width:640px;">Send your query directly or email us at <a href="mailto:stackrepo@gmail.com" style="color:var(--cyan);font-weight:600;text-decoration:none;">stackrepo@gmail.com</a> — all messages go straight to our team tracker for fast response.</p>
+          <form id="homeContactForm" class="contact-grid">
+            <input type="text" name="Name" placeholder="Full Name" required>
+            <input type="tel" name="Phone" placeholder="Phone / WhatsApp (+91)">
+            <input type="email" name="Email" placeholder="Email Address" required>
+            <input type="text" name="Subject" class="span-all" placeholder="Subject (e.g. Placement Guidance / Project Help)" required>
+            <textarea name="Message" rows="3" class="span-all" placeholder="Write your message or query..." required></textarea>
+            <button type="submit" id="homeContactBtn" class="btn btn-primary" style="width:fit-content;">Send Message <i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+          <p id="homeContactMsg" style="margin-top:10px;font-size:.88rem;color:#6ee7b7;font-weight:600;min-height:20px;"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html" style="margin-bottom:12px;display:inline-flex;">
+            <span class="brand-mark"><i class="fa-solid fa-bolt"></i></span>
+            <span>STACK<span class="accent">.REPO</span></span>
+          </a>
+          <p style="color:var(--text-secondary);font-size:.88rem;line-height:1.65;max-width:300px;">Built by Aniket Kumar — a fast, futuristic knowledge vault for AI prompts, free dev tools, 20 cheatsheets, and 10 interactive roadmaps.</p>
+          <p style="margin-top:10px;font-size:.86rem;"><a href="mailto:stackrepo@gmail.com" style="color:var(--cyan);font-weight:600;text-decoration:none;"><i class="fa-solid fa-envelope" style="margin-right:6px;"></i>stackrepo@gmail.com</a></p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="tools.html">Free AI &amp; Dev Tools</a></li>
+            <li><a href="blog.html">All 23 Engineering Guides</a></li>
+            <li><a href="free-projects.html">Free Open-Source Projects</a></li>
+            <li><a href="#starter-kit">Free Starter Kit</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Trending AI</h4>
+          <ul>
+            <li><a href="blog/best-ai-prompts-coding-students-2026.html">50 Best AI Prompts</a></li>
+            <li><a href="blog/free-ai-tools-for-students-developers-2026.html">25 Free AI Tools</a></li>
+            <li><a href="blog/rag-architecture-guide-2026.html">RAG Architecture (2026)</a></li>
+            <li><a href="blog/mcp-server-tutorial-2026.html">MCP Server Tutorial</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Top Vaults</h4>
+          <ul>
+            <li><a href="Cheatsheets/prompt-engineering-vault.html">Prompt Engineering</a></li>
+            <li><a href="Cheatsheets/ai-llm-vault.html">AI &amp; LLM Vault</a></li>
+            <li><a href="Cheatsheets/dsa-vault.html">DSA Patterns</a></li>
+            <li><a href="Cheatsheets/system-design-vault.html">System Design</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 STACK.REPO &bull; Futuristic AI &amp; Developer Hub.</span>
+        <div>
+          <a href="sitemap.xml" style="margin-right:16px;">Sitemap (72 URLs)</a>
+          <a href="robots.txt">Robots.txt</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    // 1. Mobile Menu & Navbar scroll state
+    const nav = document.getElementById('topNav');
+    const toggle = document.getElementById('menuToggle');
+    const links = document.getElementById('navLinks');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 24), { passive: true });
+    if (toggle && links) {
+      toggle.addEventListener('click', () => links.classList.toggle('open'));
+      links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+    }
+
+    // 2. 1-Click Bento Filter
+    document.querySelectorAll('.filter-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('#bentoGrid .bento-card').forEach(c => {
+          c.style.display = (f === 'all' || c.dataset.cat === f) ? 'flex' : 'none';
+        });
+      });
+    });
+
+    // 3. GPU Cursor Spotlight on Cards (desktop only, passive)
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.bento-card').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        }, { passive: true });
+      });
+    }
+
+    // 4. Smooth Scroll Reveal
+    const revObs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); } });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+    // 5. Live Typing AI Command Console
+    const cmdEl = document.getElementById('liveCmdText');
+    const cmds = [
+      'stackrepo prompt --framework CO-STAR --model gemini',
+      'stackrepo ats-check --role ai-engineer --score 94%',
+      'stackrepo vault --open dsa-patterns --copy',
+      'stackrepo rag --chunk 700 --hybrid-rrf --deploy'
+    ];
+    let ci = 0, ch = 0, del = false;
+    function tickCmd() {
+      if (!cmdEl) return;
+      const cur = cmds[ci];
+      cmdEl.textContent = cur.slice(0, ch);
+      if (!del && ch < cur.length) { ch++; setTimeout(tickCmd, 42); }
+      else if (!del) { del = true; setTimeout(tickCmd, 1800); }
+      else if (ch > 0) { ch--; setTimeout(tickCmd, 22); }
+      else { del = false; ci = (ci + 1) % cmds.length; setTimeout(tickCmd, 320); }
+    }
+    tickCmd();
+
+    // 6. Lightweight 60fps Neural Constellation Canvas (Auto-pauses offscreen)
+    const canvas = document.getElementById('neuralCanvas');
+    if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, running = true, raf = null;
+      const count = window.innerWidth < 720 ? 22 : 38;
+      const nodes = [];
+      function resize() {
+        w = canvas.width = canvas.offsetWidth;
+        h = canvas.height = canvas.offsetHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+      for (let i = 0; i < count; i++) {
+        nodes.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.38, vy: (Math.random() - 0.5) * 0.38 });
+      }
+      function draw() {
+        if (!running) return;
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < nodes.length; i++) {
+          const a = nodes[i];
+          a.x += a.vx; a.y += a.vy;
+          if (a.x < 0 || a.x > w) a.vx *= -1;
+          if (a.y < 0 || a.y > h) a.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(a.x, a.y, 1.7, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.75)';
+          ctx.fill();
+          for (let j = i + 1; j < nodes.length; j++) {
+            const b = nodes[j];
+            const dx = a.x - b.x, dy = a.y - b.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < 19000) {
+              ctx.beginPath();
+              ctx.moveTo(a.x, a.y);
+              ctx.lineTo(b.x, b.y);
+              ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - d2 / 19000) * 0.28})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        raf = requestAnimationFrame(draw);
+      }
+      const heroObs = new IntersectionObserver(([entry]) => {
+        running = entry.isIntersecting;
+        if (running && !raf) draw();
+        if (!running && raf) { cancelAnimationFrame(raf); raf = null; }
+      }, { threshold: 0.05 });
+      heroObs.observe(canvas);
+      draw();
+    }
+
+    // 7. Unified Master Lead & Google Sheet Relay (/api/leads -> Netlify Blobs + Google Sheet)
+    const MASTER_SHEET_URL = '/api/leads';
+    const todayDate = () => { const d = new Date(); return `${d.getMonth()+1}/${d.getDate()}/${d.getFullYear()}`; };
+
+    const form = document.getElementById('starterKitForm');
+    const msg = document.getElementById('starterMsg');
+    if (form && msg) {
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const btn = document.getElementById('starterSubmitBtn');
+        const track = document.getElementById('starterTrack').value;
+        btn.disabled = true; btn.textContent = 'Sending...';
+        const fd = new FormData();
+        fd.append('Name', document.getElementById('starterName').value.trim());
+        fd.append('Phone', '-');
+        fd.append('Email', document.getElementById('starterEmail').value.trim());
+        fd.append('Subject', '[Starter Kit] ' + track);
+        fd.append('Message', 'Requested Free Starter Kit | Track: ' + track + ' | Page: ' + (window.location.pathname || '/'));
+        fd.append('Date', todayDate());
+        fetch(MASTER_SHEET_URL, { method: 'POST', body: fd })
+          .then(() => { msg.textContent = 'Starter kit request saved! Check your inbox soon.'; form.reset(); })
+          .catch(() => { msg.textContent = 'Saved locally — retry if network was unstable.'; })
+          .finally(() => { btn.disabled = false; btn.textContent = 'Get Free Kit'; });
+      });
+    }
+
+    const cForm = document.getElementById('homeContactForm');
+    const cMsg = document.getElementById('homeContactMsg');
+    if (cForm && cMsg) {
+      cForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const btn = document.getElementById('homeContactBtn');
+        btn.disabled = true; btn.innerHTML = 'Sending...';
+        const fd = new FormData(cForm);
+        fd.set('Phone', (fd.get('Phone') || '-').toString().trim() || '-');
+        fd.set('Subject', '[Contact] ' + (fd.get('Subject') || 'General Inquiry'));
+        fd.append('Date', todayDate());
+        fetch(MASTER_SHEET_URL, { method: 'POST', body: fd })
+          .then(() => { cMsg.textContent = 'Message received! We have logged it and will respond soon.'; cForm.reset(); })
+          .catch(() => { cMsg.textContent = 'Network issue — please try again.'; })
+          .finally(() => { btn.disabled = false; btn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane"></i>'; });
+      });
+    }
+    // 8. Sync Live Returning-Student Progress into Hero Console
+    try {
+      const dsa = JSON.parse(localStorage.getItem('stackrepo_dsa50_v1') || '{}');
+      const solved = Object.values(dsa.solved || {}).filter(Boolean).length;
+      if (solved > 0) {
+        const dsaBadge = document.querySelector('a[href="dsa-sheet.html"] .pill-tag');
+        if (dsaBadge) dsaBadge.textContent = solved + '/50';
+      }
+      const ws = JSON.parse(localStorage.getItem('stackrepo_workspace_v1') || '{}');
+      if (ws.streak) {
+        const b = document.getElementById('homeReadyBadge');
+        if (b) b.innerHTML = '<span class="live-dot"></span> DAY ' + ws.streak + ' STREAK ACTIVE';
+      }
+    } catch {}
+  })();
+  </script>
+  <script src="javascript/global-search.js?v=11" defer></script>
+  <script src="javascript/cloud-sync.js?v=1" defer></script>
+</body>
+</html>

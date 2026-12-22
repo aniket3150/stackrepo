@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free AI Prompt Builder &amp; LLM Token Estimator (2026) | STACK.REPO</title>
+  <meta name="description" content="Build production-grade system prompts for Gemini, GPT, and Claude with Role, Constraints, and JSON output format + instant token count estimator.">
+  <meta name="keywords" content="AI prompt builder, LLM token counter, prompt engineering tool, system prompt generator, Gemini OpenAI prompt template, StackRepo">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://stackrepo.netlify.app/tools/ai-prompt-builder.html">
+  <link rel="icon" type="image/png" href="../images/fevicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .t-wrap{max-width:1120px;margin:0 auto;padding:120px 20px 64px}
+    .t-wrap h1{font-size:clamp(1.8rem,3.6vw,2.6rem);margin:8px 0}
+    .t-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+    .t-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px}
+    .t-card label{font-weight:700;font-size:.85rem;color:#334155}
+    .t-card input,.t-card select,.t-card textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #cbd5e1;font-family:inherit;font-size:.9rem}
+    .t-out{min-height:300px;background:#0b1120;color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-size:.85rem;padding:14px;border-radius:12px;white-space:pre-wrap}
+    .stats{display:flex;gap:14px;flex-wrap:wrap;font-size:.84rem;font-weight:700;color:#0369a1}
+    .t-btn{border:0;background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer;width:fit-content}
+    @media(max-width:820px){.t-grid{grid-template-columns:1fr}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"StackRepo AI Prompt Builder & Token Estimator","url":"https://stackrepo.netlify.app/tools/ai-prompt-builder.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6FKLLHEF8E');</script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo-container" onclick="window.location.href='../index.html'" style="cursor:pointer"><i class="fa-brands fa-app-store logo-icon"></i><span class="logo-text">STACK<span class="highlight">.REPO</span></span></div>
+    <ul class="nav-menu">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../tools.html">All Tools</a></li>
+      <li><a href="../Cheatsheets/ai-llm-vault.html">AI &amp; LLM Vault</a></li>
+      <li><a href="../blog/rag-architecture-guide-2026.html">RAG Guide</a></li>
+    </ul>
+    <div class="nav-actions"></div>
+  </nav>
+
+  <main class="t-wrap">
+    <a href="../tools.html" style="color:#0284c7;font-weight:700;text-decoration:none;font-size:.86rem">&larr; Back to All Free Tools</a>
+    <h1>AI Prompt Builder &amp; LLM Token Estimator</h1>
+    <p style="color:#475569">Structure high-accuracy system prompts with Role, Guardrails, and Output Format — plus real-time token &amp; word estimation.</p>
+
+    <div class="t-grid">
+      <div class="t-card">
+        <label>Role / Persona</label>
+        <input id="pRole" value="Senior AI & Full-Stack Software Architect">
+        <label>Task Objective</label>
+        <textarea id="pTask" rows="3">Review the provided API code for security flaws, N+1 database queries, and error-handling gaps.</textarea>
+        <label>Constraints / Guardrails</label>
+        <textarea id="pRules" rows="3">- Only cite issues directly visible in the snippet.
+- Do not invent libraries or hallucinate APIs.
+- Keep fixes concise and production-ready.</textarea>
+        <label>Output Format</label>
+        <select id="pFormat">
+          <option value="Valid JSON with keys: { severity, issue, fix }[]">Strict JSON Schema</option>
+          <option value="Markdown table with columns: Issue | Risk | Fixed Code">Markdown Table</option>
+          <option value="Concise bullet points with copy-pasteable code blocks">Concise Bullets + Code</option>
+        </select>
+      </div>
+      <div class="t-card">
+        <div class="stats">
+          <span id="tokCount">~0 tokens</span>
+          <span id="wordCount">0 words</span>
+          <span id="charCount">0 chars</span>
+        </div>
+        <div id="promptOut" class="t-out"></div>
+        <button class="t-btn" onclick="copyPrompt()"><i class="fa-regular fa-copy"></i> Copy Production Prompt</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const els = ['pRole', 'pTask', 'pRules', 'pFormat'].map(id => document.getElementById(id));
+    const out = document.getElementById('promptOut');
+    function build() {
+      const txt = `<role>\nYou are a ${els[0].value.trim()}.\n</role>\n\n<objective>\n${els[1].value.trim()}\n</objective>\n\n<rules>\n${els[2].value.trim()}\n</rules>\n\n<output_format>\nReturn ${els[3].value}.\n</output_format>`;
+      out.textContent = txt;
+      const chars = txt.length;
+      const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+      const tokens = Math.ceil(chars / 4);
+      document.getElementById('tokCount').textContent = `~${tokens} tokens`;
+      document.getElementById('wordCount').textContent = `${words} words`;
+      document.getElementById('charCount').textContent = `${chars} chars`;
+    }
+    function copyPrompt() { navigator.clipboard.writeText(out.textContent); }
+    els.forEach(e => e.addEventListener('input', build));
+    build();
+  </script>
+  <script src="../javascript/Script.js" defer></script>
+  <script src="../javascript/global-search.js" defer></script>
+</body>
+</html>

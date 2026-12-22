@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /downloads/
+Disallow: /FreeProjects/
+Sitemap: https://stackrepo.netlify.app/sitemap.xml

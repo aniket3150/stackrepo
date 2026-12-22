@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeScript Cheatsheet | STACK.REPO</title>
+  <meta name="description" content="Essential TypeScript cheatsheet covering interfaces, generics, utility types, type narrowing, React TypeScript patterns, and interview snippets.">
+  <meta name="keywords" content="TypeScript cheatsheet, TypeScript generics, TypeScript utility types, React TypeScript patterns, TypeScript interview questions, StackRepo">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://stackrepo.netlify.app/Cheatsheets/typescript-vault.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="StackRepo">
+  <meta property="og:title" content="TypeScript Cheatsheet | STACK.REPO">
+  <meta property="og:description" content="Essential TypeScript cheatsheet covering interfaces, generics, utility types, type narrowing, React TypeScript patterns, and interview snippets.">
+  <meta property="og:url" content="https://stackrepo.netlify.app/Cheatsheets/typescript-vault.html">
+  <meta property="og:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../images/fevicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    
+  :root{--bg:#030712;--surface:rgba(15,23,42,.72);--card:#0b1224;--border:rgba(148,163,184,.15);--cyan:#22d3ee;--blue:#3b82f6;--violet:#8b5cf6;--emerald:#10b981;--ink:#f8fafc;--muted:#94a3b8;--grad:linear-gradient(135deg,#22d3ee 0%,#3b82f6 52%,#8b5cf6 100%);--font-d:'Space Grotesk',system-ui,sans-serif;--font-b:'Inter',system-ui,sans-serif;--font-m:'JetBrains Mono',ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:var(--bg);color-scheme:dark}
+  body{font-family:var(--font-b);background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(56,189,248,.13),transparent 65%),var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  code,pre{font-family:var(--font-m)}
+  .read-bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:2000;transition:width .08s linear}
+  .navbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1140px,calc(100% - 24px));height:60px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;z-index:1000;border-radius:15px;background:rgba(7,13,27,.84);backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:0 12px 36px rgba(0,0,0,.45)}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-d);font-weight:700;font-size:1.08rem}
+  .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;color:#030712;font-size:.9rem}
+  .brand .accent{background:linear-gradient(110deg,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+  .nav-links a{padding:7px 12px;border-radius:8px;font-size:.86rem;font-weight:500;color:#cbd5e1;transition:.16s ease}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .nav-right{display:flex;align-items:center;gap:8px}
+  .mobile-menu-btn{display:none;width:36px;height:36px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#f8fafc;align-items:center;justify-content:center;cursor:pointer}
+  .sr-cmd-trigger{display:inline-flex!important;align-items:center;gap:7px;padding:6px 11px!important;border-radius:9px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(148,163,184,.22)!important;color:#e2e8f0!important;font-size:.78rem!important;font-weight:600!important;cursor:pointer}
+  .sr-cmd-trigger:hover{border-color:var(--cyan)!important;color:#fff!important}
+  .sr-cmd-kbd{background:#030712!important;color:#94a3b8!important;border:1px solid var(--border);padding:1px 5px!important;border-radius:5px!important;font-size:.66rem!important}
+  .site-footer{margin-top:64px;background:#02050d;border-top:1px solid var(--border);padding:46px 24px 28px}
+  .f-wrap{max-width:1120px;margin:0 auto}
+  .f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px}
+  .f-grid h4{font-family:var(--font-d);font-size:.92rem;color:#f8fafc;margin-bottom:10px}
+  .f-grid ul{list-style:none;display:grid;gap:8px}
+  .f-grid a{font-size:.86rem;color:var(--muted)}
+  .f-grid a:hover{color:var(--cyan)}
+  .f-bot{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.8rem;color:#64748b}
+  @media(max-width:780px){
+    .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px;border-radius:14px;background:rgba(7,13,27,.97);border:1px solid var(--border)}
+    .nav-links.open{display:flex}
+    .mobile-menu-btn{display:inline-flex}
+    .f-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:520px){.f-grid{grid-template-columns:1fr}}
+
+    .v-shell{max-width:1160px;margin:0 auto;padding:110px 20px 40px}
+    .v-hero{text-align:center;margin-bottom:26px}
+    .v-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);color:#67e8f9;font-size:.76rem;font-weight:700;margin-bottom:14px}
+    .v-hero h1{font-family:var(--font-d);font-size:clamp(2rem,4.2vw,3.1rem);margin-bottom:10px}
+    .v-hero p{max-width:700px;margin:0 auto;color:var(--muted)}
+    .v-tools{display:flex;gap:12px;align-items:center;margin:22px 0 18px}
+    .v-tools input{flex:1;padding:13px 16px;border-radius:12px;border:1px solid var(--border);background:rgba(15,23,42,.85);color:#f8fafc;font-size:.94rem;outline:none}
+    .v-tools input:focus{border-color:var(--cyan)}
+    .v-count{font-family:var(--font-m);font-size:.8rem;color:#67e8f9;white-space:nowrap}
+    .v-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+    .snippet-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;flex-direction:column;transition:.2s ease}
+    .snippet-card:hover{border-color:rgba(56,189,248,.45);transform:translateY(-2px)}
+    .snippet-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+    .snippet-head h3{font-family:var(--font-d);font-size:1.02rem;color:#f8fafc}
+    .n{color:var(--cyan);font-family:var(--font-m);margin-right:6px}
+    .snippet-desc{font-size:.88rem;color:var(--muted);margin-bottom:12px;line-height:1.55}
+    .snippet-card pre{margin:auto 0 0;padding:13px;border-radius:11px;background:#030712;border:1px solid rgba(148,163,184,.15);color:#e2e8f0;overflow:auto;font-size:.8rem;line-height:1.55}
+    .copy-btn{border:1px solid rgba(148,163,184,.25);background:rgba(255,255,255,.05);color:#e2e8f0;border-radius:8px;padding:5px 10px;font-size:.74rem;font-weight:700;cursor:pointer;white-space:nowrap}
+    .copy-btn:hover{border-color:var(--cyan);color:#fff}
+    .copy-btn.ok{background:#059669;border-color:#10b981;color:#fff}
+    .faq-box,.rel-box{margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px}
+    .faq-box h2,.rel-box h2{font-family:var(--font-d);font-size:1.25rem;margin-bottom:12px}
+    .faq-box details{border-top:1px solid var(--border);padding:12px 0}
+    .faq-box details:first-of-type{border-top:0}
+    .faq-box summary{font-weight:600;cursor:pointer;color:#f1f5f9}
+    .faq-box p{color:var(--muted);margin-top:8px;font-size:.92rem}
+    .rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+    .rel-grid a{padding:10px 14px;border-radius:10px;background:rgba(3,7,18,.65);border:1px solid var(--border);color:#7dd3fc;font-weight:600;font-size:.88rem}
+    .rel-grid a:hover{border-color:var(--cyan);color:#fff}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"TechArticle","headline":"TypeScript Cheatsheet","description":"Essential TypeScript cheatsheet covering interfaces, generics, utility types, type narrowing, React TypeScript patterns, and interview snippets.","dateModified":"2026-12-22","author":{"@type":"Organization","name":"StackRepo"},"publisher":{"@type":"Organization","name":"StackRepo","url":"https://stackrepo.netlify.app"},"url":"https://stackrepo.netlify.app/Cheatsheets/typescript-vault.html"},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://stackrepo.netlify.app/"},{"@type":"ListItem","position":2,"name":"Cheatsheets","item":"https://stackrepo.netlify.app/#vaults"},{"@type":"ListItem","position":3,"name":"TypeScript Cheatsheet","item":"https://stackrepo.netlify.app/Cheatsheets/typescript-vault.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I use this TypeScript cheatsheet for interviews and real projects?","acceptedAnswer":{"@type":"Answer","text":"Use the instant filter bar to locate patterns, copy snippets directly into your editor, and review edge cases before technical rounds."}},{"@type":"Question","name":"Is this TypeScript cheatsheet updated for 2026?","acceptedAnswer":{"@type":"Answer","text":"Yes — all patterns reflect modern 2026 production best practices and are maintained continuously on StackRepo."}}]}
+  ]}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6FKLLHEF8E');</script>
+</head>
+<body>
+<div class="read-bar" id="readBar"></div>
+<header class="navbar">
+  <a class="brand" href="../index.html"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html#explore">AI &amp; Guides</a></li>
+    <li><a href="../tools.html">Free Tools</a></li>
+    <li><a href="../index.html#vaults">Cheatsheets</a></li>
+    <li><a href="../index.html#roadmaps">Roadmaps</a></li>
+    <li><a href="../free-projects.html">Projects</a></li>
+    <li><a href="../blog.html">All Articles</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-actions"></div>
+    <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+<main class="v-shell">
+  <header class="v-hero">
+    <span class="v-chip"><i class="fa-solid fa-code"></i> STACK.REPO CHEATSHEET &bull; UPDATED 2026</span>
+    <h1>TypeScript Cheatsheet</h1>
+    <p>Production TypeScript patterns for type-safe React, Node.js, and technical interviews.</p>
+  </header>
+  <div class="v-tools">
+    <input type="search" id="vaultFilter" placeholder="Instant filter TypeScript snippets (type any keyword)..." oninput="filterVault()">
+    <span class="v-count" id="vCount">18 / 18 shown</span>
+  </div>
+  <section class="v-grid" id="vaultGrid">
+      <article class="snippet-card" data-search="primitive &amp; array types annotate strings, numbers, booleans, arrays, and tuples cleanly. const username: string = 'aniket';
+const score: number = 98;
+const isready: boolean = true;
+const tags: string[] = ['mern', 'ts'];
+const pair: [string, number] = ['rank', 1];">
+        <div class="snippet-head">
+          <h3><span class="n">#01</span> Primitive &amp; Array Types</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Annotate strings, numbers, booleans, arrays, and tuples cleanly.</p>
+        <pre><code>const userName: string = 'Aniket';
+const score: number = 98;
+const isReady: boolean = true;
+const tags: string[] = ['mern', 'ts'];
+const pair: [string, number] = ['rank', 1];</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="interface vs type alias use interfaces for extensible object shapes and types for unions/intersections. interface user {
+  id: string;
+  name: string;
+  email?: string;
+}
+
+type status = 'idle' | 'loading' | 'success' | 'error';">
+        <div class="snippet-head">
+          <h3><span class="n">#02</span> Interface vs Type Alias</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Use interfaces for extensible object shapes and types for unions/intersections.</p>
+        <pre><code>interface User {
+  id: string;
+  name: string;
+  email?: string;
+}
+
+type Status = 'idle' | 'loading' | 'success' | 'error';</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="union &amp; literal types restrict values to exact allowed literals to prevent invalid states. type role = 'student' | 'mentor' | 'admin';
+function canedit(role: role): boolean {
+  return role === 'mentor' || role === 'admin';
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#03</span> Union &amp; Literal Types</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Restrict values to exact allowed literals to prevent invalid states.</p>
+        <pre><code>type Role = 'student' | 'mentor' | 'admin';
+function canEdit(role: Role): boolean {
+  return role === 'mentor' || role === 'admin';
+}</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="generic functions write reusable functions that preserve input and output types. function firstitem&lt;t&gt;(items: t[]): t | undefined {
+  return items[0];
+}
+const top = firstitem&lt;number&gt;([10, 20, 30]);">
+        <div class="snippet-head">
+          <h3><span class="n">#04</span> Generic Functions</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Write reusable functions that preserve input and output types.</p>
+        <pre><code>function firstItem&lt;T&gt;(items: T[]): T | undefined {
+  return items[0];
+}
+const top = firstItem&lt;number&gt;([10, 20, 30]);</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="generic constraints (extends) constrain generic type parameters to shapes with required properties. function getlength&lt;t extends { length: number }&gt;(val: t): number {
+  return val.length;
+}
+getlength('stackrepo');
+getlength([1, 2, 3]);">
+        <div class="snippet-head">
+          <h3><span class="n">#05</span> Generic Constraints (extends)</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Constrain generic type parameters to shapes with required properties.</p>
+        <pre><code>function getLength&lt;T extends { length: number }&gt;(val: T): number {
+  return val.length;
+}
+getLength('StackRepo');
+getLength([1, 2, 3]);</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="api response generic wrapper standardize typed rest api responses across frontend and backend. interface apiresponse&lt;t&gt; {
+  ok: boolean;
+  data: t;
+  error?: string;
+}
+type userres = apiresponse&lt;{ id: string; name: string }&gt;;">
+        <div class="snippet-head">
+          <h3><span class="n">#06</span> API Response Generic Wrapper</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Standardize typed REST API responses across frontend and backend.</p>
+        <pre><code>interface ApiResponse&lt;T&gt; {
+  ok: boolean;
+  data: T;
+  error?: string;
+}
+type UserRes = ApiResponse&lt;{ id: string; name: string }&gt;;</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="partial &amp; required utilities make all fields optional for patch updates or strictly required. interface profile { name: string; bio: string; age: number; }
+function updateprofile(id: string, patch: partial&lt;profile&gt;) {
+  return { id, ...patch };
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#07</span> Partial &amp; Required Utilities</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Make all fields optional for PATCH updates or strictly required.</p>
+        <pre><code>interface Profile { name: string; bio: string; age: number; }
+function updateProfile(id: string, patch: Partial&lt;Profile&gt;) {
+  return { id, ...patch };
+}</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="pick &amp; omit utilities create dtos by selecting or excluding specific fields from a model. interface account { id: string; email: string; passwordhash: string; }
+type publicuser = omit&lt;account, 'passwordhash'&gt;;
+type logininput = pick&lt;account, 'email'&gt;;">
+        <div class="snippet-head">
+          <h3><span class="n">#08</span> Pick &amp; Omit Utilities</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Create DTOs by selecting or excluding specific fields from a model.</p>
+        <pre><code>interface Account { id: string; email: string; passwordHash: string; }
+type PublicUser = Omit&lt;Account, 'passwordHash'&gt;;
+type LoginInput = Pick&lt;Account, 'email'&gt;;</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="record&lt;k, v&gt; map type type dictionary objects with known keys and consistent value types. type track = 'frontend' | 'mern' | 'devops';
+const hours: record&lt;track, number&gt; = {
+  frontend: 60,
+  mern: 120,
+  devops: 80
+};">
+        <div class="snippet-head">
+          <h3><span class="n">#09</span> Record&lt;K, V&gt; Map Type</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Type dictionary objects with known keys and consistent value types.</p>
+        <pre><code>type Track = 'frontend' | 'mern' | 'devops';
+const hours: Record&lt;Track, number&gt; = {
+  frontend: 60,
+  mern: 120,
+  devops: 80
+};</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="discriminated unions model async ui states cleanly with exhaustive switch checks. type fetchstate&lt;t&gt; =
+  | { status: 'loading' }
+  | { status: 'error'; message: string }
+  | { status: 'done'; data: t };">
+        <div class="snippet-head">
+          <h3><span class="n">#10</span> Discriminated Unions</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Model async UI states cleanly with exhaustive switch checks.</p>
+        <pre><code>type FetchState&lt;T&gt; =
+  | { status: 'loading' }
+  | { status: 'error'; message: string }
+  | { status: 'done'; data: T };</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="type narrowing (typeof &amp; in) safely narrow union types at runtime before accessing properties. function formatid(id: string | number): string {
+  return typeof id === 'string' ? id.touppercase() : `#${id}`;
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#11</span> Type Narrowing (typeof &amp; in)</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Safely narrow union types at runtime before accessing properties.</p>
+        <pre><code>function formatId(id: string | number): string {
+  return typeof id === 'string' ? id.toUpperCase() : `#${id}`;
+}</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="custom type guard (is) create reusable runtime validators that narrow unknown data. function iserror(val: unknown): val is error {
+  return val instanceof error;
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#12</span> Custom Type Guard (is)</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Create reusable runtime validators that narrow unknown data.</p>
+        <pre><code>function isError(val: unknown): val is Error {
+  return val instanceof Error;
+}</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="keyof &amp; indexed access access object properties safely without string typos. function getprop&lt;t, k extends keyof t&gt;(obj: t, key: k): t[k] {
+  return obj[key];
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#13</span> keyof &amp; Indexed Access</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Access object properties safely without string typos.</p>
+        <pre><code>function getProp&lt;T, K extends keyof T&gt;(obj: T, key: K): T[K] {
+  return obj[key];
+}</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="as const (readonly literals) freeze config objects and derive union types from array values. const roles = ['guest', 'user', 'admin'] as const;
+type roletype = typeof roles[number];">
+        <div class="snippet-head">
+          <h3><span class="n">#14</span> as const (Readonly Literals)</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Freeze config objects and derive union types from array values.</p>
+        <pre><code>const ROLES = ['guest', 'user', 'admin'] as const;
+type RoleType = typeof ROLES[number];</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="async function return type explicitly type promises and unwrap with awaited&lt;t&gt;. async function fetchuser(id: string): promise&lt;user&gt; {
+  const res = await fetch(`/api/users/${id}`);
+  return res.json();
+}
+type resolveduser = awaited&lt;returntype&lt;typeof fetchuser&gt;&gt;;">
+        <div class="snippet-head">
+          <h3><span class="n">#15</span> Async Function Return Type</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Explicitly type Promises and unwrap with Awaited&lt;T&gt;.</p>
+        <pre><code>async function fetchUser(id: string): Promise&lt;User&gt; {
+  const res = await fetch(`/api/users/${id}`);
+  return res.json();
+}
+type ResolvedUser = Awaited&lt;ReturnType&lt;typeof fetchUser&gt;&gt;;</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="react props &amp; children typing type reusable react components with optional props and reactnode. interface cardprops {
+  title: string;
+  highlight?: boolean;
+  children: react.reactnode;
+}
+export function card({ title, children }: cardprops) {
+  return &lt;section&gt;&lt;h3&gt;{title}&lt;/h3&gt;{children}&lt;/section&gt;;
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#16</span> React Props &amp; Children Typing</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Type reusable React components with optional props and ReactNode.</p>
+        <pre><code>interface CardProps {
+  title: string;
+  highlight?: boolean;
+  children: React.ReactNode;
+}
+export function Card({ title, children }: CardProps) {
+  return &lt;section&gt;&lt;h3&gt;{title}&lt;/h3&gt;{children}&lt;/section&gt;;
+}</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="react event &amp; state typing type usestate unions and form/input change handlers cleanly. const [query, setquery] = usestate&lt;string&gt;('');
+const onchange = (e: react.changeevent&lt;htmlinputelement&gt;) =&gt; {
+  setquery(e.target.value);
+};">
+        <div class="snippet-head">
+          <h3><span class="n">#17</span> React Event &amp; State Typing</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Type useState unions and form/input change handlers cleanly.</p>
+        <pre><code>const [query, setQuery] = useState&lt;string&gt;('');
+const onChange = (e: React.ChangeEvent&lt;HTMLInputElement&gt;) =&gt; {
+  setQuery(e.target.value);
+};</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="exhaustive check with never catch missing union cases at compile time using never. function assertnever(x: never): never {
+  throw new error('unhandled case: ' + string(x));
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#18</span> Exhaustive Check with never</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Catch missing union cases at compile time using never.</p>
+        <pre><code>function assertNever(x: never): never {
+  throw new Error('Unhandled case: ' + String(x));
+}</code></pre>
+      </article></section>
+  <section class="faq-box"><h2>TypeScript Frequently Asked Questions</h2><details><summary>How do I use this TypeScript cheatsheet for interviews and real projects?</summary><p>Use the instant filter bar to locate patterns, copy snippets directly into your editor, and review edge cases before technical rounds.</p></details><details><summary>Is this TypeScript cheatsheet updated for 2026?</summary><p>Yes — all patterns reflect modern 2026 production best practices and are maintained continuously on StackRepo.</p></details></section>
+  <section class="rel-box">
+    <h2>Continue Mastering on StackRepo</h2>
+    <div class="rel-grid">
+      <a href="ai-llm-vault.html">AI &amp; LLM Engineering Vault &rarr;</a>
+      <a href="prompt-engineering-vault.html">Prompt Engineering Vault &rarr;</a>
+      <a href="dsa-vault.html">DSA Interview Patterns &rarr;</a>
+      <a href="../tools/ai-prompt-builder.html">Live AI Prompt Builder &rarr;</a>
+      <a href="../Roadmap/mern.html">MERN Stack Roadmap &rarr;</a>
+      <a href="../blog.html">All 17 Engineering Guides &rarr;</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="f-wrap"><div class="f-grid">
+    <div><a class="brand" href="../index.html" style="margin-bottom:10px;display:inline-flex"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a><p style="color:#94a3b8;font-size:.86rem;line-height:1.6">High-depth AI prompts, 20 coding cheatsheets, 4 free browser dev tools, and 10 interactive roadmaps.</p></div>
+    <div><h4>Top AI Guides</h4><ul>
+      <li><a href="../blog/best-ai-prompts-coding-students-2026.html">50 Best AI Prompts (2026)</a></li>
+      <li><a href="../blog/free-ai-tools-for-students-developers-2026.html">25 Free AI Tools (2026)</a></li>
+      <li><a href="../blog/rag-architecture-guide-2026.html">RAG Architecture Playbook</a></li>
+      <li><a href="../blog/mcp-server-tutorial-2026.html">MCP Server Tutorial</a></li>
+    </ul></div>
+    <div><h4>Top Cheatsheets</h4><ul>
+      <li><a href="../Cheatsheets/prompt-engineering-vault.html">Prompt Engineering</a></li>
+      <li><a href="../Cheatsheets/ai-llm-vault.html">AI &amp; LLM Vault</a></li>
+      <li><a href="../Cheatsheets/dsa-vault.html">DSA Patterns</a></li>
+      <li><a href="../Cheatsheets/system-design-vault.html">System Design</a></li>
+    </ul></div>
+    <div><h4>Free Live Tools</h4><ul>
+      <li><a href="../tools/ai-prompt-builder.html">AI Prompt Builder</a></li>
+      <li><a href="../tools/resume-ats-checker.html">ATS Resume Checker</a></li>
+      <li><a href="../tools/json-formatter.html">JSON &rarr; TypeScript</a></li>
+      <li><a href="../tools/jwt-decoder.html">JWT Decoder</a></li>
+    </ul></div>
+  </div><div class="f-bot"><span>&copy; 2026 STACK.REPO &bull; Built for Developers &amp; AI Engineers.</span><div><a href="../sitemap.xml" style="margin-right:14px">Sitemap</a><a href="../robots.txt">Robots</a></div></div></div></footer>
+<script>
+(function(){
+  const t=document.getElementById('menuToggle'),l=document.getElementById('navLinks');
+  if(t&&l){t.addEventListener('click',()=>l.classList.toggle('open'));l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>l.classList.remove('open')));}
+  const bar=document.getElementById('readBar');
+  if(bar){window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(h>0?(window.scrollY/h)*100:0)+'%';},{passive:true});}
+})();
+function copyBlock(btn){
+  const box=btn.closest('.code-box,.snippet-card,.prompt-item');
+  const el=box&&box.querySelector('code,pre,.prompt-body');
+  if(!el)return;
+  navigator.clipboard.writeText(el.innerText).then(()=>{
+    const old=btn.innerHTML;btn.innerHTML='<i class="fa-solid fa-check"></i> Copied';btn.classList.add('ok');
+    setTimeout(()=>{btn.innerHTML=old;btn.classList.remove('ok');},1500);
+  });
+}
+</script>
+<script>
+function filterVault(){
+  const q=(document.getElementById('vaultFilter').value||'').toLowerCase().trim();
+  const cards=document.querySelectorAll('#vaultGrid .snippet-card');
+  let shown=0;
+  cards.forEach(c=>{const ok=!q||c.dataset.search.includes(q);c.style.display=ok?'flex':'none';if(ok)shown++;});
+  document.getElementById('vCount').textContent=shown+' / '+cards.length+' shown';
+}
+</script>
+<script src="../javascript/global-search.js?v=7" defer></script>
+</body>
+</html>

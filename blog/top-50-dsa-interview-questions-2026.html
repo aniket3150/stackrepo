@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top 50 DSA Interview Questions &amp; Pattern Map (2026 Placement Sheet with Templates) | STACK.REPO</title>
+  <meta name="description" content="Complete 2026 Top 50 DSA interview sheet grouped by 6 core patterns (Arrays, Sliding Window, Binary Search, Stacks/Trees, Graphs, DP) with complexity table and code templates.">
+  <meta name="keywords" content="top 50 DSA interview questions 2026, DSA placement sheet, blind 75 alternative, coding interview patterns, BTech CSE placement DSA, StackRepo">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://stackrepo.netlify.app/blog/top-50-dsa-interview-questions-2026.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="StackRepo">
+  <meta property="og:title" content="Top 50 DSA Interview Questions &amp; Pattern Map (2026 Placement Sheet with Templates)">
+  <meta property="og:description" content="Complete 2026 Top 50 DSA interview sheet grouped by 6 core patterns (Arrays, Sliding Window, Binary Search, Stacks/Trees, Graphs, DP) with complexity table and code templates.">
+  <meta property="og:url" content="https://stackrepo.netlify.app/blog/top-50-dsa-interview-questions-2026.html">
+  <meta property="og:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Top 50 DSA Interview Questions &amp; Pattern Map (2026 Placement Sheet with Templates)">
+  <meta name="twitter:description" content="Complete 2026 Top 50 DSA interview sheet grouped by 6 core patterns (Arrays, Sliding Window, Binary Search, Stacks/Trees, Graphs, DP) with complexity table and code templates.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../images/fevicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    
+  :root{--bg:#030712;--surface:rgba(15,23,42,.72);--card:#0b1224;--border:rgba(148,163,184,.15);--cyan:#22d3ee;--blue:#3b82f6;--violet:#8b5cf6;--emerald:#10b981;--ink:#f8fafc;--muted:#94a3b8;--grad:linear-gradient(135deg,#22d3ee 0%,#3b82f6 52%,#8b5cf6 100%);--font-d:'Space Grotesk',system-ui,sans-serif;--font-b:'Inter',system-ui,sans-serif;--font-m:'JetBrains Mono',ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:var(--bg);color-scheme:dark}
+  body{font-family:var(--font-b);background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(56,189,248,.13),transparent 65%),var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  code,pre{font-family:var(--font-m)}
+  .read-bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:2000;transition:width .08s linear}
+  .navbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1140px,calc(100% - 24px));height:60px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;z-index:1000;border-radius:15px;background:rgba(7,13,27,.84);backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:0 12px 36px rgba(0,0,0,.45)}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-d);font-weight:700;font-size:1.08rem}
+  .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;color:#030712;font-size:.9rem}
+  .brand .accent{background:linear-gradient(110deg,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+  .nav-links a{padding:7px 12px;border-radius:8px;font-size:.86rem;font-weight:500;color:#cbd5e1;transition:.16s ease}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .nav-right{display:flex;align-items:center;gap:8px}
+  .mobile-menu-btn{display:none;width:36px;height:36px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#f8fafc;align-items:center;justify-content:center;cursor:pointer}
+  .sr-cmd-trigger{display:inline-flex!important;align-items:center;gap:7px;padding:6px 11px!important;border-radius:9px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(148,163,184,.22)!important;color:#e2e8f0!important;font-size:.78rem!important;font-weight:600!important;cursor:pointer}
+  .sr-cmd-trigger:hover{border-color:var(--cyan)!important;color:#fff!important}
+  .sr-cmd-kbd{background:#030712!important;color:#94a3b8!important;border:1px solid var(--border);padding:1px 5px!important;border-radius:5px!important;font-size:.66rem!important}
+  .site-footer{margin-top:64px;background:#02050d;border-top:1px solid var(--border);padding:46px 24px 28px}
+  .f-wrap{max-width:1120px;margin:0 auto}
+  .f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px}
+  .f-grid h4{font-family:var(--font-d);font-size:.92rem;color:#f8fafc;margin-bottom:10px}
+  .f-grid ul{list-style:none;display:grid;gap:8px}
+  .f-grid a{font-size:.86rem;color:var(--muted)}
+  .f-grid a:hover{color:var(--cyan)}
+  .f-bot{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.8rem;color:#64748b}
+  @media(max-width:780px){
+    .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px;border-radius:14px;background:rgba(7,13,27,.97);border:1px solid var(--border)}
+    .nav-links.open{display:flex}
+    .mobile-menu-btn{display:inline-flex}
+    .f-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:520px){.f-grid{grid-template-columns:1fr}}
+
+    .art-wrap{max-width:920px;margin:0 auto;padding:106px 20px 40px}
+    .crumb{font-size:.84rem;color:var(--muted);margin-bottom:14px}
+    .crumb a{color:var(--cyan);font-weight:600}
+    .art-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+    .art-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;font-size:.82rem;color:var(--muted)}
+    .art-tag{background:rgba(139,92,246,.2);color:#c4b5fd;border:1px solid rgba(139,92,246,.35);padding:4px 11px;border-radius:999px;font-weight:700}
+    .art-card h1{font-family:var(--font-d);font-size:clamp(1.75rem,3.4vw,2.55rem);line-height:1.18;margin-bottom:16px;color:#f8fafc}
+    .art-intro{font-size:1.05rem;line-height:1.75;color:#cbd5e1;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+    .takeaways{background:linear-gradient(135deg,rgba(6,182,212,.12),rgba(59,130,246,.1));border:1px solid rgba(56,189,248,.3);border-radius:14px;padding:20px 22px;margin-bottom:24px}
+    .takeaways strong{color:#67e8f9;display:block;margin-bottom:10px;font-size:.95rem}
+    .takeaways ul{margin-left:18px;color:#e2e8f0;display:grid;gap:6px;font-size:.94rem}
+    .art-toc{background:rgba(3,7,18,.65);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:28px}
+    .art-toc-title{font-family:var(--font-m);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan);margin-bottom:10px;display:block}
+    .art-toc-links{display:flex;flex-wrap:wrap;gap:8px}
+    .art-toc-links a{font-size:.82rem;background:rgba(15,23,42,.9);color:#cbd5e1;padding:6px 11px;border-radius:8px;border:1px solid var(--border);font-weight:600}
+    .art-toc-links a:hover{border-color:var(--cyan);color:#fff}
+    .art-sec{margin-bottom:34px;scroll-margin-top:90px}
+    .art-sec h2{font-family:var(--font-d);font-size:1.42rem;color:#f8fafc;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(148,163,184,.12)}
+    .art-sec p{color:#cbd5e1;margin-bottom:14px;font-size:.98rem}
+    .analysis-box{background:rgba(139,92,246,.1);border-left:3px solid var(--violet);border-radius:0 12px 12px 0;padding:16px 18px;margin:16px 0}
+    .analysis-box strong{color:#c4b5fd;display:block;margin-bottom:6px;font-size:.9rem}
+    .analysis-box p{margin:0;color:#e2e8f0;font-size:.93rem}
+    .mistake-box{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);border-radius:12px;padding:16px 18px;margin:16px 0}
+    .mistake-box strong{color:#fcd34d;display:block;margin-bottom:8px;font-size:.9rem}
+    .mistake-box ul{margin-left:18px;color:#fde68a;font-size:.9rem;display:grid;gap:6px}
+    .tbl-wrap{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--border)}
+    .seo-tbl{width:100%;border-collapse:collapse;font-size:.88rem;background:#070d1b}
+    .seo-tbl th{text-align:left;padding:12px 14px;background:rgba(34,211,238,.12);color:#67e8f9;font-weight:700;border-bottom:1px solid var(--border)}
+    .seo-tbl td{padding:11px 14px;border-bottom:1px solid rgba(148,163,184,.1);color:#e2e8f0;vertical-align:top}
+    .seo-tbl tr:last-child td{border-bottom:0}
+    .prompt-grid{display:grid;gap:12px;margin:16px 0}
+    .prompt-item{background:#050b18;border:1px solid var(--border);border-radius:13px;padding:15px 16px}
+    .prompt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+    .prompt-title{font-family:var(--font-d);font-weight:700;font-size:.96rem;color:#f8fafc}
+    .p-num{color:var(--cyan);font-family:var(--font-m);margin-right:6px}
+    .prompt-body{font-family:var(--font-m);font-size:.82rem;color:#e2e8f0;background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.14);border-radius:9px;padding:12px;white-space:pre-wrap;line-height:1.58}
+    .prompt-why{margin-top:8px;font-size:.84rem;color:#94a3b8}
+    .prompt-why strong{color:#34d399}
+    .code-box{border-radius:13px;overflow:hidden;border:1px solid rgba(148,163,184,.18);background:#030712;margin:16px 0}
+    .code-head{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#0f172a;color:#94a3b8;font-size:.78rem;font-weight:700;font-family:var(--font-m)}
+    .code-box pre{margin:0;padding:16px;overflow:auto;color:#e2e8f0;font-size:.84rem;line-height:1.6}
+    .copy-btn{border:1px solid rgba(148,163,184,.28);background:rgba(255,255,255,.05);color:#e2e8f0;padding:4px 10px;border-radius:7px;cursor:pointer;font-size:.74rem;font-weight:700}
+    .copy-btn:hover{border-color:var(--cyan);color:#fff}
+    .copy-btn.ok{background:#059669;border-color:#10b981;color:#fff}
+    .tool-cta{margin:28px 0;padding:22px;border-radius:16px;background:linear-gradient(135deg,rgba(6,182,212,.16),rgba(139,92,246,.16));border:1px solid rgba(56,189,248,.35);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+    .tool-cta h3{font-family:var(--font-d);font-size:1.12rem;margin-bottom:4px}
+    .tool-cta p{margin:0;font-size:.88rem;color:#cbd5e1}
+    .cta-btn{padding:10px 18px;border-radius:10px;background:var(--grad);color:#fff;font-weight:700;font-size:.88rem;white-space:nowrap}
+    .faq-box{margin-top:28px;padding-top:22px;border-top:1px solid var(--border)}
+    .faq-box h2{font-family:var(--font-d);font-size:1.32rem;margin-bottom:14px}
+    .faq-box details{border:1px solid var(--border);border-radius:12px;padding:13px 16px;margin-bottom:10px;background:rgba(3,7,18,.6)}
+    .faq-box summary{font-weight:700;color:#f8fafc;cursor:pointer}
+    .faq-box p{margin:9px 0 0;color:#cbd5e1;font-size:.93rem}
+    .art-related{margin-top:28px;padding-top:20px;border-top:1px solid var(--border)}
+    .art-related h3{font-family:var(--font-d);font-size:1.05rem;margin-bottom:12px}
+    .rel-row{display:flex;flex-wrap:wrap;gap:10px}
+    .rel-pill{background:rgba(34,211,238,.1);color:#67e8f9;border:1px solid rgba(34,211,238,.28);padding:8px 14px;border-radius:10px;font-weight:600;font-size:.86rem}
+    .rel-pill:hover{background:rgba(34,211,238,.2);color:#fff}
+    .pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+    .pager a{padding:14px 16px;border-radius:13px;background:rgba(15,23,42,.7);border:1px solid var(--border);font-size:.86rem}
+    .pager a:hover{border-color:var(--cyan)}
+    .pager span{display:block;font-size:.72rem;color:var(--cyan);font-family:var(--font-m);margin-bottom:4px}
+    @media(max-width:640px){.art-card{padding:20px}.pager{grid-template-columns:1fr}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"TechArticle","headline":"Top 50 DSA Interview Questions &amp; Pattern Map (2026 Placement Sheet with Templates)","description":"Complete 2026 Top 50 DSA interview sheet grouped by 6 core patterns (Arrays, Sliding Window, Binary Search, Stacks/Trees, Graphs, DP) with complexity table and code templates.","datePublished":"2026-12-21","dateModified":"2026-12-22","wordCount":1382,"image":"https://stackrepo.netlify.app/images/project-1-1.png","author":{"@type":"Person","name":"Aniket Kumar"},"publisher":{"@type":"Organization","name":"StackRepo","url":"https://stackrepo.netlify.app","logo":{"@type":"ImageObject","url":"https://stackrepo.netlify.app/images/fevicon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://stackrepo.netlify.app/blog/top-50-dsa-interview-questions-2026.html"}},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://stackrepo.netlify.app/"},{"@type":"ListItem","position":2,"name":"Engineering Guides","item":"https://stackrepo.netlify.app/blog.html"},{"@type":"ListItem","position":3,"name":"Top 50 DSA Interview Questions &amp; Pattern Map (2026 Placement Sheet with Templates)","item":"https://stackrepo.netlify.app/blog/top-50-dsa-interview-questions-2026.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are 50 DSA questions enough to crack campus placements and SDE-1 roles?","acceptedAnswer":{"@type":"Answer","text":"Yes, if you truly master the underlying patterns and solve 2-3 variations of each. Most interviews re-skin these exact 50 archetypes."}},{"@type":"Question","name":"Which language is best for DSA interviews in 2026: C++, Java, Python, or JavaScript?","acceptedAnswer":{"@type":"Answer","text":"Pick the language you write fastest with fewest bugs. Python & Java/C++ have built-in PriorityQueue/heapq; in JavaScript, know how to write a 20-line MinHeap if asked."}},{"@type":"Question","name":"How long does it take to complete this Top 50 DSA sheet?","acceptedAnswer":{"@type":"Answer","text":"At 2 problems per day plus weekend revision, you can finish all 50 problems with deep retention in 30 days."}}]}
+  ]}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6FKLLHEF8E');</script>
+</head>
+<body>
+<div class="read-bar" id="readBar"></div>
+<header class="navbar">
+  <a class="brand" href="../index.html"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html#explore">AI &amp; Guides</a></li>
+    <li><a href="../tools.html">Free Tools</a></li>
+    <li><a href="../index.html#vaults">Cheatsheets</a></li>
+    <li><a href="../index.html#roadmaps">Roadmaps</a></li>
+    <li><a href="../free-projects.html">Projects</a></li>
+    <li><a href="../blog.html">All Articles</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-actions"></div>
+    <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+<main class="art-wrap">
+  <div class="crumb"><a href="../index.html">Home</a> / <a href="../blog.html">Engineering Guides</a> / DSA &amp; Placements</div>
+  <article class="art-card">
+    <div class="art-meta"><span class="art-tag">DSA &amp; Placements</span><span>Updated: 2026-12-22</span><span>&bull;</span><span>15 min read</span><span>&bull;</span><span>By Aniket Kumar</span></div>
+    <h1>Top 50 DSA Interview Questions &amp; Pattern Map (2026 Placement Sheet with Templates)</h1>
+    <p class="art-intro">You do not have time to grind 800 problems before campus placements or product-company interviews. Every recurring coding round question maps back to a small set of structural patterns. Below is the complete Top 50 DSA Pattern Map for 2026 — complete with exact time/space targets, core decision tricks, and copyable optimal templates.</p>
+    <div class="takeaways"><strong><i class="fa-solid fa-bolt"></i> Executive Summary &amp; Key Takeaways</strong><ul><li>Memorizing 500 random LeetCode problems fails under pressure — mastering these 50 high-yield problems across 6 core patterns covers 85%+ of real SDE-1 and internship coding rounds.</li><li>Always inspect input constraint N first: N &lt;= 10^5 demands O(N log N) or O(N); N &lt;= 20 signals Backtracking/Bitmask.</li><li>Follow the 3-step explanation flow in rounds: Brute Force -&gt; Bottleneck Identified -&gt; Optimal Pattern + Edge Cases.</li></ul></div>
+    <nav class="art-toc" aria-label="Table of Contents"><span class="art-toc-title">// Table of Contents</span><div class="art-toc-links"><a href="#sec-1">1. Arrays, Hashing &amp; Prefix Sum (#01 – #10)</a><a href="#sec-2">2. Two Pointers &amp; Sliding Window (#11 – #18)</a><a href="#sec-3">3. Binary Search &amp; Search on Answer (#19 – #25)</a><a href="#sec-4">4. Linked Lists, Stacks &amp; Heaps (#26 – #34)</a><a href="#sec-5">5. Binary Trees, BST &amp; Graphs (#35 – #43)</a><a href="#sec-6">6. Dynamic Programming &amp; Backtracking (#44 – #50)</a><a href="#faq">FAQs</a></div></nav>
+    <section class="art-sec" id="sec-1"><h2>1. Arrays, Hashing &amp; Prefix Sum (#01 – #10)</h2><p>HashMaps eliminate nested O(N^2) lookups into O(N) single-pass scans. Prefix sums turn range-sum queries from O(N) into O(1).</p><div class="analysis-box"><strong><i class="fa-solid fa-microscope"></i> Deep Engineering Analysis</strong><p>Whenever a problem asks for &quot;pair summing to K&quot;, &quot;longest consecutive&quot;, &quot;group by&quot;, or &quot;subarrays with sum = K&quot;, reach immediately for a HashMap or Prefix-Sum + Frequency Map before sorting.</p></div><div class="tbl-wrap"><table class="seo-tbl"><thead><tr><th>#</th><th>Problem</th><th>Pattern</th><th>Target Time / Space</th><th>Key Interview Trick</th></tr></thead><tbody><tr><td>01</td><td>Two Sum</td><td>HashMap Lookup</td><td>O(N) / O(N)</td><td>Store value -&gt; index as you scan; check target - x</td></tr><tr><td>02</td><td>Group Anagrams</td><td>HashMap Keying</td><td>O(N·K) / O(N·K)</td><td>Use 26-char count tuple instead of sorting each string</td></tr><tr><td>03</td><td>Top K Frequent Elements</td><td>Bucket Sort / Heap</td><td>O(N) / O(N)</td><td>Bucket index = frequency; walk buckets right-to-left</td></tr><tr><td>04</td><td>Product of Array Except Self</td><td>Prefix &amp; Suffix</td><td>O(N) / O(1) extra</td><td>Left pass stores prefix product, right pass multiplies suffix</td></tr><tr><td>05</td><td>Longest Consecutive Sequence</td><td>HashSet Start Check</td><td>O(N) / O(N)</td><td>Only expand sequence if (num - 1) is NOT in Set</td></tr><tr><td>06</td><td>Subarray Sum Equals K</td><td>Prefix Sum + Map</td><td>O(N) / O(N)</td><td>Seed map with {0: 1}; count freq[currSum - k]</td></tr><tr><td>07</td><td>Maximum Subarray (Kadane)</td><td>Greedy / 1D DP</td><td>O(N) / O(1)</td><td>Reset running sum when cur + x &lt; x</td></tr><tr><td>08</td><td>Merge Intervals</td><td>Sort + Sweep</td><td>O(N log N) / O(N)</td><td>Sort by start; merge if next.start &lt;= last.end</td></tr><tr><td>09</td><td>Next Permutation</td><td>In-Place Pivot</td><td>O(N) / O(1)</td><td>Find rightmost drop, swap next greater, reverse suffix</td></tr><tr><td>10</td><td>Trapping Rain Water</td><td>Two Pointers / Max</td><td>O(N) / O(1)</td><td>Move pointer with smaller max boundary inward</td></tr></tbody></table></div><div class="code-box"><div class="code-head"><span>Prefix Sum + HashMap Template (Subarray Sum = K)</span><button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button></div><pre><code>function subarraySum(nums, k) {
+  const freq = new Map([[0, 1]]);
+  let sum = 0, ans = 0;
+  for (const x of nums) {
+    sum += x;
+    ans += freq.get(sum - k) || 0;
+    freq.set(sum, (freq.get(sum) || 0) + 1);
+  }
+  return ans;
+}</code></pre></div></section>
+<section class="art-sec" id="sec-2"><h2>2. Two Pointers &amp; Sliding Window (#11 – #18)</h2><p>Use Two Pointers on sorted data and Sliding Window for contiguous subarrays/substrings with a monotonic validity condition.</p><div class="tbl-wrap"><table class="seo-tbl"><thead><tr><th>#</th><th>Problem</th><th>Pattern</th><th>Target Time / Space</th><th>Key Interview Trick</th></tr></thead><tbody><tr><td>11</td><td>3Sum</td><td>Sort + Two Pointers</td><td>O(N^2) / O(1)</td><td>Fix i, two-pointer j/k, skip adjacent duplicates</td></tr><tr><td>12</td><td>Container With Most Water</td><td>Shrinking Window</td><td>O(N) / O(1)</td><td>Always advance the shorter wall inward</td></tr><tr><td>13</td><td>Longest Substring Without Repeating Chars</td><td>Variable Window</td><td>O(N) / O(min(N,Σ))</td><td>Jump left = Math.max(left, lastSeen[ch] + 1)</td></tr><tr><td>14</td><td>Minimum Window Substring</td><td>Freq Match Window</td><td>O(N + M) / O(Σ)</td><td>Track &quot;have&quot; vs &quot;need&quot; matched char counts</td></tr><tr><td>15</td><td>Longest Repeating Character Replacement</td><td>Max-Freq Window</td><td>O(N) / O(26)</td><td>Valid while (windowLen - maxFreq &lt;= k)</td></tr><tr><td>16</td><td>Best Time to Buy &amp; Sell Stock</td><td>Running Minimum</td><td>O(N) / O(1)</td><td>Track minPrice so far, maximize price - minPrice</td></tr><tr><td>17</td><td>Sliding Window Maximum</td><td>Monotonic Deque</td><td>O(N) / O(K)</td><td>Keep decreasing deque of indices; drop expired front</td></tr><tr><td>18</td><td>Move Zeroes / Sort Colors (Dutch Flag)</td><td>3-Way Partition</td><td>O(N) / O(1)</td><td>Maintain low, mid, high boundaries in one pass</td></tr></tbody></table></div></section>
+<section class="art-sec" id="sec-3"><h2>3. Binary Search &amp; Search on Answer (#19 – #25)</h2><p>Binary Search applies to ANY monotonic boolean predicate (&quot;can we finish in X hours?&quot;), not just sorted arrays.</p><div class="analysis-box"><strong><i class="fa-solid fa-microscope"></i> Deep Engineering Analysis</strong><p>Interviewers love &quot;Binary Search on Answer&quot; (Koko Eating Bananas, Ship Packages, Aggressive Cows). Whenever the question asks for &quot;minimum possible maximum&quot; or &quot;maximum possible minimum&quot;, write an O(N) feasibility helper canDo(mid) and binary search the answer space.</p></div><div class="tbl-wrap"><table class="seo-tbl"><thead><tr><th>#</th><th>Problem</th><th>Pattern</th><th>Target Time / Space</th><th>Key Interview Trick</th></tr></thead><tbody><tr><td>19</td><td>Search in Rotated Sorted Array</td><td>Half-Sorted Check</td><td>O(log N) / O(1)</td><td>Check which half [l..mid] or [mid..r] is sorted</td></tr><tr><td>20</td><td>Find Minimum in Rotated Sorted Array</td><td>Boundary BS</td><td>O(log N) / O(1)</td><td>Compare nums[mid] with nums[r]</td></tr><tr><td>21</td><td>Koko Eating Bananas</td><td>BS on Answer</td><td>O(N log Max) / O(1)</td><td>Feasibility check sums Math.ceil(pile / speed)</td></tr><tr><td>22</td><td>Capacity to Ship Packages in D Days</td><td>BS on Answer</td><td>O(N log Sum) / O(1)</td><td>Search range [max(w), sum(w)]</td></tr><tr><td>23</td><td>Search a 2D Matrix</td><td>Virtual 1D Index</td><td>O(log(M·N)) / O(1)</td><td>row = Math.floor(mid / cols), col = mid % cols</td></tr><tr><td>24</td><td>Find Peak Element</td><td>Slope BS</td><td>O(log N) / O(1)</td><td>Move toward the rising neighbor nums[mid] &lt; nums[mid+1]</td></tr><tr><td>25</td><td>Median of Two Sorted Arrays</td><td>Partition BS</td><td>O(log min(M,N)) / O(1)</td><td>Binary search cut on smaller array so leftMax &lt;= rightMin</td></tr></tbody></table></div></section>
+<section class="art-sec" id="sec-4"><h2>4. Linked Lists, Stacks &amp; Heaps (#26 – #34)</h2><p>Pointer hygiene (dummy head nodes) prevents 90% of null-pointer bugs in Linked List rounds, while Monotonic Stacks solve range-span problems in O(N).</p><div class="tbl-wrap"><table class="seo-tbl"><thead><tr><th>#</th><th>Problem</th><th>Pattern</th><th>Target Time / Space</th><th>Key Interview Trick</th></tr></thead><tbody><tr><td>26</td><td>Reverse Linked List</td><td>3-Pointer Iterative</td><td>O(N) / O(1)</td><td>Save next, flip curr.next = prev, advance both</td></tr><tr><td>27</td><td>Linked List Cycle II (Entry Node)</td><td>Floyd Fast/Slow</td><td>O(N) / O(1)</td><td>After meeting, reset one pointer to head; step 1x</td></tr><tr><td>28</td><td>Merge K Sorted Lists</td><td>Min-Heap / D&amp;C</td><td>O(N log K) / O(K)</td><td>Pairwise merge in log K rounds or push K heads to heap</td></tr><tr><td>29</td><td>LRU Cache</td><td>HashMap + Doubly LL</td><td>O(1) get/put / O(C)</td><td>JS Map preserves insertion order for clean O(1) LRU</td></tr><tr><td>30</td><td>Valid Parentheses</td><td>Matching Stack</td><td>O(N) / O(N)</td><td>Push expected closing bracket on each open</td></tr><tr><td>31</td><td>Daily Temperatures / Next Greater</td><td>Monotonic Stack</td><td>O(N) / O(N)</td><td>Store unresolved indices; pop when warmer day arrives</td></tr><tr><td>32</td><td>Largest Rectangle in Histogram</td><td>Monotonic Stack</td><td>O(N) / O(N)</td><td>Append sentinel 0 bar to flush remaining stack cleanly</td></tr><tr><td>33</td><td>Kth Largest Element in Array</td><td>Min-Heap / Quickselect</td><td>O(N log K) / O(K)</td><td>Maintain size-K min-heap; top is Kth largest</td></tr><tr><td>34</td><td>Find Median from Data Stream</td><td>Two Heaps</td><td>O(log N) / O(N)</td><td>Max-heap for lower half, min-heap for upper half</td></tr></tbody></table></div></section>
+<section class="art-sec" id="sec-5"><h2>5. Binary Trees, BST &amp; Graphs (#35 – #43)</h2><p>Tree problems boil down to DFS recursion returning info upward or BFS level queues. Graph problems boil down to BFS shortest path, DFS components, Topo Sort, and Dijkstra.</p><div class="tbl-wrap"><table class="seo-tbl"><thead><tr><th>#</th><th>Problem</th><th>Pattern</th><th>Target Time / Space</th><th>Key Interview Trick</th></tr></thead><tbody><tr><td>35</td><td>Binary Tree Level Order Traversal</td><td>BFS Queue</td><td>O(N) / O(W)</td><td>Snapshot q.length at start of each level</td></tr><tr><td>36</td><td>Diameter of Binary Tree</td><td>Post-order DFS</td><td>O(N) / O(H)</td><td>Update global max(leftH + rightH), return 1 + max(l, r)</td></tr><tr><td>37</td><td>Lowest Common Ancestor (LCA)</td><td>Post-order DFS</td><td>O(N) / O(H)</td><td>If both left &amp; right return non-null, current node is LCA</td></tr><tr><td>38</td><td>Validate Binary Search Tree</td><td>Range DFS</td><td>O(N) / O(H)</td><td>Pass strict (min, max) bounds down recursion</td></tr><tr><td>39</td><td>Number of Islands</td><td>Grid DFS / BFS</td><td>O(R·C) / O(R·C)</td><td>Mark visited cells in-place to avoid extra Set</td></tr><tr><td>40</td><td>Rotting Oranges</td><td>Multi-Source BFS</td><td>O(R·C) / O(R·C)</td><td>Enqueue ALL initial rotten oranges at t = 0</td></tr><tr><td>41</td><td>Course Schedule I &amp; II</td><td>Kahn Topo Sort</td><td>O(V+E) / O(V+E)</td><td>Count popped 0-indegree nodes; cycle if count &lt; V</td></tr><tr><td>42</td><td>Network Delay Time</td><td>Dijkstra Min-Heap</td><td>O(E log V) / O(V+E)</td><td>Skip stale heap entries with dist &gt; best[u]</td></tr><tr><td>43</td><td>Clone Graph / Union-Find Components</td><td>DFS Map / DSU</td><td>O(V+E) / O(V)</td><td>Path compression + union by rank gives near O(1) DSU</td></tr></tbody></table></div></section>
+<section class="art-sec" id="sec-6"><h2>6. Dynamic Programming &amp; Backtracking (#44 – #50)</h2><p>Every DP problem is just Recursion + Memoization over a small state tuple (index, remainingCapacity) -&gt; then converted to bottom-up tabulation.</p><div class="tbl-wrap"><table class="seo-tbl"><thead><tr><th>#</th><th>Problem</th><th>Pattern</th><th>Target Time / Space</th><th>Key Interview Trick</th></tr></thead><tbody><tr><td>44</td><td>Climbing Stairs / House Robber</td><td>1D Linear DP</td><td>O(N) / O(1)</td><td>Track only prev1 and prev2 variables</td></tr><tr><td>45</td><td>Coin Change (Minimum Coins)</td><td>Unbounded Knapsack</td><td>O(N·Amt) / O(Amt)</td><td>dp[a] = min(dp[a], 1 + dp[a - coin])</td></tr><tr><td>46</td><td>Longest Increasing Subsequence (LIS)</td><td>DP / Patience BS</td><td>O(N log N) / O(N)</td><td>Maintain tails[] array via lower_bound binary search</td></tr><tr><td>47</td><td>Longest Common Subsequence (LCS)</td><td>2D Grid DP</td><td>O(M·N) / O(min(M,N))</td><td>Match -&gt; 1 + diag; else max(top, left)</td></tr><tr><td>48</td><td>Edit Distance (Levenshtein)</td><td>2D String DP</td><td>O(M·N) / O(N)</td><td>1 + min(insert, delete, replace)</td></tr><tr><td>49</td><td>Word Break</td><td>Prefix DP + Set</td><td>O(N^2) / O(N)</td><td>dp[i] true if any dp[j] &amp;&amp; dict.has(s.slice(j, i))</td></tr><tr><td>50</td><td>Subsets / Combination Sum / N-Queens</td><td>Backtracking</td><td>O(2^N) / O(N)</td><td>Choose -&gt; Recurse -&gt; Unchoose (pop)</td></tr></tbody></table></div><div class="code-box"><div class="code-head"><span>Coin Change Bottom-Up DP Template</span><button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button></div><pre><code>function coinChange(coins, amount) {
+  const dp = Array(amount + 1).fill(Infinity);
+  dp[0] = 0;
+  for (const c of coins) {
+    for (let a = c; a &lt;= amount; a++) {
+      dp[a] = Math.min(dp[a], dp[a - c] + 1);
+    }
+  }
+  return dp[amount] === Infinity ? -1 : dp[amount];
+}</code></pre></div><div class="mistake-box"><strong><i class="fa-solid fa-triangle-exclamation"></i> Common Mistakes to Avoid</strong><ul><li>Jumping straight into coding before verifying edge cases (empty array, negative numbers, single node, disconnected graph).</li><li>Ignoring space complexity of recursion call stacks (O(H) for skewed trees = O(N)).</li><li>Memorizing code syntax instead of the state transition &amp; invariant.</li></ul></div></section>
+    <div class="tool-cta">
+      <div><h3>Try StackRepo's Free Interactive AI &amp; Dev Tools</h3><p>Test prompts with live token counting, check your ATS resume score, or format JSON to TypeScript — 100% free.</p></div>
+      <a class="cta-btn" href="../tools.html">Open Free Tools &rarr;</a>
+    </div>
+    <section class="faq-box" id="faq"><h2>Frequently Asked Questions</h2><details><summary>Are 50 DSA questions enough to crack campus placements and SDE-1 roles?</summary><p>Yes, if you truly master the underlying patterns and solve 2-3 variations of each. Most interviews re-skin these exact 50 archetypes.</p></details><details><summary>Which language is best for DSA interviews in 2026: C++, Java, Python, or JavaScript?</summary><p>Pick the language you write fastest with fewest bugs. Python &amp; Java/C++ have built-in PriorityQueue/heapq; in JavaScript, know how to write a 20-line MinHeap if asked.</p></details><details><summary>How long does it take to complete this Top 50 DSA sheet?</summary><p>At 2 problems per day plus weekend revision, you can finish all 50 problems with deep retention in 30 days.</p></details></section>
+    <div class="art-related"><h3>Related Deep-Dives &amp; Cheatsheets</h3><div class="rel-row"><a class="rel-pill" href="../Cheatsheets/dsa-vault.html">DSA Interview Patterns Vault &rarr;</a><a class="rel-pill" href="../Roadmap/sde.html">SDE Placement Roadmap &rarr;</a><a class="rel-pill" href="system-design-interview-playbook.html">System Design Playbook &rarr;</a><a class="rel-pill" href="../tools/resume-ats-checker.html">Free ATS Resume Checker &rarr;</a></div></div>
+  </article>
+  <nav class="pager" aria-label="Article Navigation">
+    <a href="n8n-ai-automation-workflows-guide.html"><span>&larr; PREVIOUS GUIDE</span>AI Automation Workflows (2026): Build Auto-Posting &amp; Agent Pipelines with n8n &amp; Node.js</a>
+    <a href="top-30-sql-interview-queries-2026.html" style="text-align:right"><span>NEXT GUIDE &rarr;</span>Top 30 SQL Interview Queries &amp; Window Functions (2026 SDE &amp; Data Analyst Guide)</a>
+  </nav>
+</main>
+<footer class="site-footer"><div class="f-wrap"><div class="f-grid">
+    <div><a class="brand" href="../index.html" style="margin-bottom:10px;display:inline-flex"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a><p style="color:#94a3b8;font-size:.86rem;line-height:1.6">High-depth AI prompts, 20 coding cheatsheets, 4 free browser dev tools, and 10 interactive roadmaps.</p></div>
+    <div><h4>Top AI Guides</h4><ul>
+      <li><a href="../blog/best-ai-prompts-coding-students-2026.html">50 Best AI Prompts (2026)</a></li>
+      <li><a href="../blog/free-ai-tools-for-students-developers-2026.html">25 Free AI Tools (2026)</a></li>
+      <li><a href="../blog/rag-architecture-guide-2026.html">RAG Architecture Playbook</a></li>
+      <li><a href="../blog/mcp-server-tutorial-2026.html">MCP Server Tutorial</a></li>
+    </ul></div>
+    <div><h4>Top Cheatsheets</h4><ul>
+      <li><a href="../Cheatsheets/prompt-engineering-vault.html">Prompt Engineering</a></li>
+      <li><a href="../Cheatsheets/ai-llm-vault.html">AI &amp; LLM Vault</a></li>
+      <li><a href="../Cheatsheets/dsa-vault.html">DSA Patterns</a></li>
+      <li><a href="../Cheatsheets/system-design-vault.html">System Design</a></li>
+    </ul></div>
+    <div><h4>Free Live Tools</h4><ul>
+      <li><a href="../tools/ai-prompt-builder.html">AI Prompt Builder</a></li>
+      <li><a href="../tools/resume-ats-checker.html">ATS Resume Checker</a></li>
+      <li><a href="../tools/json-formatter.html">JSON &rarr; TypeScript</a></li>
+      <li><a href="../tools/jwt-decoder.html">JWT Decoder</a></li>
+    </ul></div>
+  </div><div class="f-bot"><span>&copy; 2026 STACK.REPO &bull; Built for Developers &amp; AI Engineers.</span><div><a href="../sitemap.xml" style="margin-right:14px">Sitemap</a><a href="../robots.txt">Robots</a></div></div></div></footer>
+<script>
+(function(){
+  const t=document.getElementById('menuToggle'),l=document.getElementById('navLinks');
+  if(t&&l){t.addEventListener('click',()=>l.classList.toggle('open'));l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>l.classList.remove('open')));}
+  const bar=document.getElementById('readBar');
+  if(bar){window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(h>0?(window.scrollY/h)*100:0)+'%';},{passive:true});}
+})();
+function copyBlock(btn){
+  const box=btn.closest('.code-box,.snippet-card,.prompt-item');
+  const el=box&&box.querySelector('code,pre,.prompt-body');
+  if(!el)return;
+  navigator.clipboard.writeText(el.innerText).then(()=>{
+    const old=btn.innerHTML;btn.innerHTML='<i class="fa-solid fa-check"></i> Copied';btn.classList.add('ok');
+    setTimeout(()=>{btn.innerHTML=old;btn.classList.remove('ok');},1500);
+  });
+}
+</script>
+<script src="../javascript/global-search.js?v=7" defer></script>
+</body>
+</html>

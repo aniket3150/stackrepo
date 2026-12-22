@@ -1,0 +1,14 @@
+{
+  "name": "stackrepo-platform",
+  "version": "2.0.0",
+  "private": true,
+  "description": "StackRepo — MERN Stack Projects, Developer Cheatsheets, Career Roadmaps & Engineering Vault",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "audit": "node scripts/audit-seo.mjs",
+    "auto-publish": "node scripts/auto-publish.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.2"
+  }
+}

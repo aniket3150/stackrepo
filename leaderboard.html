@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Student &amp; Developer Leaderboard | STACK.REPO</title>
+  <meta name="description" content="Live StackRepo global & college leaderboard: track top BTech CSE students & developers solving the 50 DSA Sheet, building daily streaks, and reaching 100% AI/SDE readiness.">
+  <meta name="keywords" content="coding leaderboard India, BTech CSE placement leaderboard, 50 DSA tracker leaderboard, AI engineer study streak, StackRepo">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://stackrepo.netlify.app/leaderboard.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Live Student & Developer Leaderboard | STACK.REPO">
+  <meta property="og:description" content="Compete with students across colleges — solve the 50 DSA Sheet, pass daily quizzes, and climb the live StackRepo Leaderboard.">
+  <meta property="og:url" content="https://stackrepo.netlify.app/leaderboard.html">
+  <meta property="og:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/fevicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/futuristic.css?v=10">
+  <style>
+    .lb-wrap{max-width:1140px;margin:0 auto;padding:106px 24px 72px}
+    .lb-hero{background:linear-gradient(135deg,rgba(6,182,212,.14),rgba(15,23,42,.88),rgba(139,92,246,.16));border:1px solid rgba(56,189,248,.28);border-radius:20px;padding:28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-bottom:22px}
+    .lb-hero h1{font-family:var(--font-display);font-size:clamp(1.8rem,3.6vw,2.65rem);margin:8px 0}
+    .lb-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+    .lb-stat{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:16px;padding:18px;text-align:center}
+    .lb-stat strong{display:block;font-family:var(--font-display);font-size:1.85rem;color:var(--cyan)}
+    .lb-stat span{font-size:.82rem;color:#94a3b8}
+    .lb-controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:center}
+    .lb-controls input{flex:1;min-width:220px;padding:10px 14px;border-radius:11px;border:1px solid var(--border-subtle);background:rgba(15,23,42,.85);color:#f8fafc;font-size:.88rem;outline:none}
+    .lb-controls input:focus{border-color:var(--cyan)}
+    .lb-tbl{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:18px;overflow:hidden}
+    .lb-row{display:grid;grid-template-columns:68px 1.8fr 120px 110px 100px 95px 105px;gap:10px;align-items:center;padding:14px 18px;border-bottom:1px solid rgba(148,163,184,.1);font-size:.88rem}
+    .lb-row.head{background:rgba(34,211,238,.1);color:#67e8f9;font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.05em}
+    .rank-badge{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;font-family:var(--font-mono);font-weight:700;font-size:.84rem;background:rgba(148,163,184,.12);color:#cbd5e1}
+    .rank-1{background:linear-gradient(135deg,#fbbf24,#f59e0b);color:#030712;box-shadow:0 0 18px rgba(245,158,11,.4)}
+    .rank-2{background:linear-gradient(135deg,#e2e8f0,#94a3b8);color:#030712}
+    .rank-3{background:linear-gradient(135deg,#fb923c,#c2410c);color:#fff}
+    .u-name{font-weight:700;color:#f8fafc}
+    .u-col{font-size:.76rem;color:#94a3b8;margin-top:2px}
+    .pts{font-family:var(--font-mono);font-weight:700;color:var(--cyan)}
+    @media(max-width:860px){
+      .lb-stats{grid-template-columns:1fr}
+      .lb-row.head{display:none}
+      .lb-row{grid-template-columns:46px 1fr auto;gap:8px}
+      .c-hide{display:none}
+    }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6FKLLHEF8E');</script>
+</head>
+<body>
+  <header class="navbar" id="topNav">
+    <a class="brand" href="index.html"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="workspace.html">Workspace</a></li>
+      <li><a href="dsa-sheet.html">50 DSA Sheet</a></li>
+      <li><a href="leaderboard.html" style="color:#22d3ee">Leaderboard</a></li>
+      <li><a href="tools.html">Free Tools</a></li>
+      <li><a href="blog.html">Guides</a></li>
+    </ul>
+    <div class="nav-right"><div class="nav-actions"></div><button class="mobile-menu-btn" id="menuToggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button></div>
+  </header>
+
+  <main class="lb-wrap">
+    <section class="lb-hero">
+      <div style="max-width:660px">
+        <span class="eyebrow" style="margin-bottom:8px"><span class="live-dot"></span> LIVE CLOUD RANKINGS &bull; UPDATED IN REAL TIME</span>
+        <h1>Global &amp; College <span class="grad-text">Leaderboard</span></h1>
+        <p style="color:var(--text-secondary);font-size:.95rem">Earn points by solving the 50 DSA Sheet (+15 pts/problem), completing 90-Day milestones, answering Daily Quizzes (+20 pts), and keeping your study streak alive!</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="window.StackRepoCloud && window.StackRepoCloud.openAuth('register')"><i class="fa-solid fa-cloud-arrow-up"></i> Join Leaderboard Free</button>
+        <a class="btn btn-ghost" href="workspace.html">Open Workspace &rarr;</a>
+      </div>
+    </section>
+
+    <div class="lb-stats">
+      <div class="lb-stat"><strong id="stLearners">--</strong><span>Synced Learners</span></div>
+      <div class="lb-stat"><strong id="stDsa">--</strong><span>Total DSA Solved</span></div>
+      <div class="lb-stat"><strong id="stReady">--%</strong><span>Avg Readiness Score</span></div>
+    </div>
+
+    <div class="lb-controls">
+      <input type="search" id="lbSearch" placeholder="Search by student name or college...">
+      <div class="filter-bar" style="margin:0">
+        <button class="filter-pill active" data-track="all">All Tracks</button>
+        <button class="filter-pill" data-track="ai">AI Engineer</button>
+        <button class="filter-pill" data-track="sde">SDE Placement</button>
+        <button class="filter-pill" data-track="mern">MERN Stack</button>
+      </div>
+    </div>
+
+    <div class="lb-tbl">
+      <div class="lb-row head"><div>Rank</div><div>Learner &amp; College</div><div>Track</div><div>DSA / 50</div><div>Readiness</div><div>Streak</div><div>Points</div></div>
+      <div id="lbRows"><div style="padding:36px;text-align:center;color:#94a3b8"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading live cloud leaderboard...</div></div>
+    </div>
+  </main>
+
+  <script>
+  let allLeaders = [];
+  let activeTrack = 'all';
+
+  async function loadLeaderboard() {
+    try {
+      const res = await fetch('/api/leaderboard?track=' + encodeURIComponent(activeTrack));
+      const data = await res.json();
+      if (!data.ok) throw new Error();
+      document.getElementById('stLearners').textContent = data.stats.totalLearners;
+      document.getElementById('stDsa').textContent = data.stats.totalDsaSolved;
+      document.getElementById('stReady').textContent = data.stats.avgReadiness + '%';
+      allLeaders = data.leaders || [];
+      renderRows();
+    } catch {
+      document.getElementById('lbRows').innerHTML = '<div style="padding:32px;text-align:center;color:#94a3b8">Cloud Leaderboard ready — create a free account above to claim Rank #1!</div>';
+    }
+  }
+
+  function renderRows() {
+    const q = (document.getElementById('lbSearch').value || '').toLowerCase().trim();
+    const list = allLeaders.filter(u => !q || (u.name + ' ' + u.college).toLowerCase().includes(q));
+    if (!list.length) {
+      document.getElementById('lbRows').innerHTML = '<div style="padding:36px;text-align:center;color:#94a3b8">No ranked learners in this filter yet — sign up with Cloud Sync to claim <strong>Rank #1</strong>!</div>';
+      return;
+    }
+    const trackNames = { ai: 'AI Engineer', sde: 'SDE Prep', mern: 'MERN Stack' };
+    document.getElementById('lbRows').innerHTML = list.map((u, i) => {
+      const r = i + 1;
+      const rc = r <= 3 ? `rank-${r}` : '';
+      return `<div class="lb-row">
+        <div><span class="rank-badge ${rc}">#${r}</span></div>
+        <div><div class="u-name">${u.name}</div><div class="u-col">${u.college || 'Developer'}</div></div>
+        <div class="c-hide"><span class="pill-tag ai">${trackNames[u.track] || 'AI'}</span></div>
+        <div class="c-hide" style="font-family:var(--font-mono);color:#e2e8f0">${u.dsaSolved || 0} / 50</div>
+        <div class="c-hide" style="color:#6ee7b7;font-weight:700">${u.readinessPct || 0}%</div>
+        <div class="c-hide" style="color:#fcd34d;font-weight:700"><i class="fa-solid fa-fire"></i> ${u.streak || 1}d</div>
+        <div class="pts">${u.points || 0} pts</div>
+      </div>`;
+    }).join('');
+  }
+
+  document.querySelectorAll('.filter-pill').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filter-pill').forEach(x => x.classList.remove('active'));
+    b.classList.add('active');
+    activeTrack = b.dataset.track;
+    loadLeaderboard();
+  }));
+  document.getElementById('lbSearch').addEventListener('input', renderRows);
+  const t = document.getElementById('menuToggle'), l = document.getElementById('navLinks');
+  if (t && l) t.addEventListener('click', () => l.classList.toggle('open'));
+
+  loadLeaderboard();
+  </script>
+  <script src="javascript/global-search.js?v=10" defer></script>
+  <script src="javascript/cloud-sync.js?v=1" defer></script>
+</body>
+</html>

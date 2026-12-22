@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top 30 SQL Interview Queries &amp; Window Functions (2026 SDE &amp; Data Analyst Guide) | STACK.REPO</title>
+  <meta name="description" content="Master all 30 most-asked SQL interview queries: Nth highest salary, RANK vs DENSE_RANK, deduplication, running totals, 7-day rolling averages, cohorts, and query tuning.">
+  <meta name="keywords" content="top 30 SQL interview queries 2026, SQL window functions interview, Nth highest salary SQL, remove duplicates SQL, Data Analyst SQL interview, StackRepo">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://stackrepo.netlify.app/blog/top-30-sql-interview-queries-2026.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="StackRepo">
+  <meta property="og:title" content="Top 30 SQL Interview Queries &amp; Window Functions (2026 SDE &amp; Data Analyst Guide)">
+  <meta property="og:description" content="Master all 30 most-asked SQL interview queries: Nth highest salary, RANK vs DENSE_RANK, deduplication, running totals, 7-day rolling averages, cohorts, and query tuning.">
+  <meta property="og:url" content="https://stackrepo.netlify.app/blog/top-30-sql-interview-queries-2026.html">
+  <meta property="og:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Top 30 SQL Interview Queries &amp; Window Functions (2026 SDE &amp; Data Analyst Guide)">
+  <meta name="twitter:description" content="Master all 30 most-asked SQL interview queries: Nth highest salary, RANK vs DENSE_RANK, deduplication, running totals, 7-day rolling averages, cohorts, and query tuning.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../images/fevicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    
+  :root{--bg:#030712;--surface:rgba(15,23,42,.72);--card:#0b1224;--border:rgba(148,163,184,.15);--cyan:#22d3ee;--blue:#3b82f6;--violet:#8b5cf6;--emerald:#10b981;--ink:#f8fafc;--muted:#94a3b8;--grad:linear-gradient(135deg,#22d3ee 0%,#3b82f6 52%,#8b5cf6 100%);--font-d:'Space Grotesk',system-ui,sans-serif;--font-b:'Inter',system-ui,sans-serif;--font-m:'JetBrains Mono',ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:var(--bg);color-scheme:dark}
+  body{font-family:var(--font-b);background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(56,189,248,.13),transparent 65%),var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  code,pre{font-family:var(--font-m)}
+  .read-bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:2000;transition:width .08s linear}
+  .navbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1140px,calc(100% - 24px));height:60px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;z-index:1000;border-radius:15px;background:rgba(7,13,27,.84);backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:0 12px 36px rgba(0,0,0,.45)}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-d);font-weight:700;font-size:1.08rem}
+  .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;color:#030712;font-size:.9rem}
+  .brand .accent{background:linear-gradient(110deg,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+  .nav-links a{padding:7px 12px;border-radius:8px;font-size:.86rem;font-weight:500;color:#cbd5e1;transition:.16s ease}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .nav-right{display:flex;align-items:center;gap:8px}
+  .mobile-menu-btn{display:none;width:36px;height:36px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#f8fafc;align-items:center;justify-content:center;cursor:pointer}
+  .sr-cmd-trigger{display:inline-flex!important;align-items:center;gap:7px;padding:6px 11px!important;border-radius:9px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(148,163,184,.22)!important;color:#e2e8f0!important;font-size:.78rem!important;font-weight:600!important;cursor:pointer}
+  .sr-cmd-trigger:hover{border-color:var(--cyan)!important;color:#fff!important}
+  .sr-cmd-kbd{background:#030712!important;color:#94a3b8!important;border:1px solid var(--border);padding:1px 5px!important;border-radius:5px!important;font-size:.66rem!important}
+  .site-footer{margin-top:64px;background:#02050d;border-top:1px solid var(--border);padding:46px 24px 28px}
+  .f-wrap{max-width:1120px;margin:0 auto}
+  .f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px}
+  .f-grid h4{font-family:var(--font-d);font-size:.92rem;color:#f8fafc;margin-bottom:10px}
+  .f-grid ul{list-style:none;display:grid;gap:8px}
+  .f-grid a{font-size:.86rem;color:var(--muted)}
+  .f-grid a:hover{color:var(--cyan)}
+  .f-bot{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.8rem;color:#64748b}
+  @media(max-width:780px){
+    .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px;border-radius:14px;background:rgba(7,13,27,.97);border:1px solid var(--border)}
+    .nav-links.open{display:flex}
+    .mobile-menu-btn{display:inline-flex}
+    .f-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:520px){.f-grid{grid-template-columns:1fr}}
+
+    .art-wrap{max-width:920px;margin:0 auto;padding:106px 20px 40px}
+    .crumb{font-size:.84rem;color:var(--muted);margin-bottom:14px}
+    .crumb a{color:var(--cyan);font-weight:600}
+    .art-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+    .art-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;font-size:.82rem;color:var(--muted)}
+    .art-tag{background:rgba(139,92,246,.2);color:#c4b5fd;border:1px solid rgba(139,92,246,.35);padding:4px 11px;border-radius:999px;font-weight:700}
+    .art-card h1{font-family:var(--font-d);font-size:clamp(1.75rem,3.4vw,2.55rem);line-height:1.18;margin-bottom:16px;color:#f8fafc}
+    .art-intro{font-size:1.05rem;line-height:1.75;color:#cbd5e1;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+    .takeaways{background:linear-gradient(135deg,rgba(6,182,212,.12),rgba(59,130,246,.1));border:1px solid rgba(56,189,248,.3);border-radius:14px;padding:20px 22px;margin-bottom:24px}
+    .takeaways strong{color:#67e8f9;display:block;margin-bottom:10px;font-size:.95rem}
+    .takeaways ul{margin-left:18px;color:#e2e8f0;display:grid;gap:6px;font-size:.94rem}
+    .art-toc{background:rgba(3,7,18,.65);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-bottom:28px}
+    .art-toc-title{font-family:var(--font-m);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em;color:var(--cyan);margin-bottom:10px;display:block}
+    .art-toc-links{display:flex;flex-wrap:wrap;gap:8px}
+    .art-toc-links a{font-size:.82rem;background:rgba(15,23,42,.9);color:#cbd5e1;padding:6px 11px;border-radius:8px;border:1px solid var(--border);font-weight:600}
+    .art-toc-links a:hover{border-color:var(--cyan);color:#fff}
+    .art-sec{margin-bottom:34px;scroll-margin-top:90px}
+    .art-sec h2{font-family:var(--font-d);font-size:1.42rem;color:#f8fafc;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(148,163,184,.12)}
+    .art-sec p{color:#cbd5e1;margin-bottom:14px;font-size:.98rem}
+    .analysis-box{background:rgba(139,92,246,.1);border-left:3px solid var(--violet);border-radius:0 12px 12px 0;padding:16px 18px;margin:16px 0}
+    .analysis-box strong{color:#c4b5fd;display:block;margin-bottom:6px;font-size:.9rem}
+    .analysis-box p{margin:0;color:#e2e8f0;font-size:.93rem}
+    .mistake-box{background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.3);border-radius:12px;padding:16px 18px;margin:16px 0}
+    .mistake-box strong{color:#fcd34d;display:block;margin-bottom:8px;font-size:.9rem}
+    .mistake-box ul{margin-left:18px;color:#fde68a;font-size:.9rem;display:grid;gap:6px}
+    .tbl-wrap{overflow-x:auto;margin:18px 0;border-radius:12px;border:1px solid var(--border)}
+    .seo-tbl{width:100%;border-collapse:collapse;font-size:.88rem;background:#070d1b}
+    .seo-tbl th{text-align:left;padding:12px 14px;background:rgba(34,211,238,.12);color:#67e8f9;font-weight:700;border-bottom:1px solid var(--border)}
+    .seo-tbl td{padding:11px 14px;border-bottom:1px solid rgba(148,163,184,.1);color:#e2e8f0;vertical-align:top}
+    .seo-tbl tr:last-child td{border-bottom:0}
+    .prompt-grid{display:grid;gap:12px;margin:16px 0}
+    .prompt-item{background:#050b18;border:1px solid var(--border);border-radius:13px;padding:15px 16px}
+    .prompt-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+    .prompt-title{font-family:var(--font-d);font-weight:700;font-size:.96rem;color:#f8fafc}
+    .p-num{color:var(--cyan);font-family:var(--font-m);margin-right:6px}
+    .prompt-body{font-family:var(--font-m);font-size:.82rem;color:#e2e8f0;background:rgba(15,23,42,.8);border:1px solid rgba(148,163,184,.14);border-radius:9px;padding:12px;white-space:pre-wrap;line-height:1.58}
+    .prompt-why{margin-top:8px;font-size:.84rem;color:#94a3b8}
+    .prompt-why strong{color:#34d399}
+    .code-box{border-radius:13px;overflow:hidden;border:1px solid rgba(148,163,184,.18);background:#030712;margin:16px 0}
+    .code-head{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:#0f172a;color:#94a3b8;font-size:.78rem;font-weight:700;font-family:var(--font-m)}
+    .code-box pre{margin:0;padding:16px;overflow:auto;color:#e2e8f0;font-size:.84rem;line-height:1.6}
+    .copy-btn{border:1px solid rgba(148,163,184,.28);background:rgba(255,255,255,.05);color:#e2e8f0;padding:4px 10px;border-radius:7px;cursor:pointer;font-size:.74rem;font-weight:700}
+    .copy-btn:hover{border-color:var(--cyan);color:#fff}
+    .copy-btn.ok{background:#059669;border-color:#10b981;color:#fff}
+    .tool-cta{margin:28px 0;padding:22px;border-radius:16px;background:linear-gradient(135deg,rgba(6,182,212,.16),rgba(139,92,246,.16));border:1px solid rgba(56,189,248,.35);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+    .tool-cta h3{font-family:var(--font-d);font-size:1.12rem;margin-bottom:4px}
+    .tool-cta p{margin:0;font-size:.88rem;color:#cbd5e1}
+    .cta-btn{padding:10px 18px;border-radius:10px;background:var(--grad);color:#fff;font-weight:700;font-size:.88rem;white-space:nowrap}
+    .faq-box{margin-top:28px;padding-top:22px;border-top:1px solid var(--border)}
+    .faq-box h2{font-family:var(--font-d);font-size:1.32rem;margin-bottom:14px}
+    .faq-box details{border:1px solid var(--border);border-radius:12px;padding:13px 16px;margin-bottom:10px;background:rgba(3,7,18,.6)}
+    .faq-box summary{font-weight:700;color:#f8fafc;cursor:pointer}
+    .faq-box p{margin:9px 0 0;color:#cbd5e1;font-size:.93rem}
+    .art-related{margin-top:28px;padding-top:20px;border-top:1px solid var(--border)}
+    .art-related h3{font-family:var(--font-d);font-size:1.05rem;margin-bottom:12px}
+    .rel-row{display:flex;flex-wrap:wrap;gap:10px}
+    .rel-pill{background:rgba(34,211,238,.1);color:#67e8f9;border:1px solid rgba(34,211,238,.28);padding:8px 14px;border-radius:10px;font-weight:600;font-size:.86rem}
+    .rel-pill:hover{background:rgba(34,211,238,.2);color:#fff}
+    .pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+    .pager a{padding:14px 16px;border-radius:13px;background:rgba(15,23,42,.7);border:1px solid var(--border);font-size:.86rem}
+    .pager a:hover{border-color:var(--cyan)}
+    .pager span{display:block;font-size:.72rem;color:var(--cyan);font-family:var(--font-m);margin-bottom:4px}
+    @media(max-width:640px){.art-card{padding:20px}.pager{grid-template-columns:1fr}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"TechArticle","headline":"Top 30 SQL Interview Queries &amp; Window Functions (2026 SDE &amp; Data Analyst Guide)","description":"Master all 30 most-asked SQL interview queries: Nth highest salary, RANK vs DENSE_RANK, deduplication, running totals, 7-day rolling averages, cohorts, and query tuning.","datePublished":"2026-12-21","dateModified":"2026-12-22","wordCount":1067,"image":"https://stackrepo.netlify.app/images/project-1-1.png","author":{"@type":"Person","name":"Aniket Kumar"},"publisher":{"@type":"Organization","name":"StackRepo","url":"https://stackrepo.netlify.app","logo":{"@type":"ImageObject","url":"https://stackrepo.netlify.app/images/fevicon.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://stackrepo.netlify.app/blog/top-30-sql-interview-queries-2026.html"}},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://stackrepo.netlify.app/"},{"@type":"ListItem","position":2,"name":"Engineering Guides","item":"https://stackrepo.netlify.app/blog.html"},{"@type":"ListItem","position":3,"name":"Top 30 SQL Interview Queries &amp; Window Functions (2026 SDE &amp; Data Analyst Guide)","item":"https://stackrepo.netlify.app/blog/top-30-sql-interview-queries-2026.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does NOT IN fail when a subquery returns NULL?","acceptedAnswer":{"@type":"Answer","text":"In SQL three-valued logic, x NOT IN (1, NULL) evaluates to x != 1 AND x != NULL, which yields UNKNOWN, filtering out every row. Always prefer NOT EXISTS or LEFT JOIN ... WHERE right.id IS NULL."}},{"@type":"Question","name":"What is the difference between WHERE and HAVING?","acceptedAnswer":{"@type":"Answer","text":"WHERE filters individual rows BEFORE grouping (and can use indexes); HAVING filters aggregated groups AFTER GROUP BY."}},{"@type":"Question","name":"Which SQL dialect should I practice for interviews?","acceptedAnswer":{"@type":"Answer","text":"PostgreSQL is the cleanest industry standard — its CTE, Window Function, and JSONB syntax translates effortlessly to BigQuery, Snowflake, and MySQL 8+."}}]}
+  ]}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6FKLLHEF8E');</script>
+</head>
+<body>
+<div class="read-bar" id="readBar"></div>
+<header class="navbar">
+  <a class="brand" href="../index.html"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html#explore">AI &amp; Guides</a></li>
+    <li><a href="../tools.html">Free Tools</a></li>
+    <li><a href="../index.html#vaults">Cheatsheets</a></li>
+    <li><a href="../index.html#roadmaps">Roadmaps</a></li>
+    <li><a href="../free-projects.html">Projects</a></li>
+    <li><a href="../blog.html">All Articles</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-actions"></div>
+    <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+<main class="art-wrap">
+  <div class="crumb"><a href="../index.html">Home</a> / <a href="../blog.html">Engineering Guides</a> / SQL &amp; Databases</div>
+  <article class="art-card">
+    <div class="art-meta"><span class="art-tag">SQL &amp; Databases</span><span>Updated: 2026-12-22</span><span>&bull;</span><span>13 min read</span><span>&bull;</span><span>By Aniket Kumar</span></div>
+    <h1>Top 30 SQL Interview Queries &amp; Window Functions (2026 SDE &amp; Data Analyst Guide)</h1>
+    <p class="art-intro">Whether you are interviewing for Backend Engineer, Data Analyst, or Full-Stack roles, SQL live-coding rounds test real analytical thinking — not basic SELECT *. Below are all 30 high-frequency SQL interview queries with exact SQL patterns, window-function comparisons, and query-optimization insights.</p>
+    <div class="takeaways"><strong><i class="fa-solid fa-bolt"></i> Executive Summary &amp; Key Takeaways</strong><ul><li>Window functions (ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD, SUM OVER) appear in 70%+ of medium/hard SQL interviews for SDE and Data Analyst roles.</li><li>Always understand SQL logical execution order: FROM -&gt; JOIN -&gt; WHERE -&gt; GROUP BY -&gt; HAVING -&gt; WINDOW -&gt; SELECT -&gt; ORDER BY -&gt; LIMIT.</li><li>Never wrap an indexed date column in YEAR(created_at) = 2026 — use a range predicate so the B-Tree index is actually used!</li></ul></div>
+    <nav class="art-toc" aria-label="Table of Contents"><span class="art-toc-title">// Table of Contents</span><div class="art-toc-links"><a href="#sec-1">1. Window Function Ranking Comparison (Interview Favorite)</a><a href="#sec-2">2. Essential Ranking, Deduplication &amp; Aggregation Queries (#01 – #15)</a><a href="#sec-3">3. Advanced Analytics, Joins &amp; Performance Queries (#16 – #30)</a><a href="#faq">FAQs</a></div></nav>
+    <section class="art-sec" id="sec-1"><h2>1. Window Function Ranking Comparison (Interview Favorite)</h2><p>Know the exact difference between ROW_NUMBER, RANK, and DENSE_RANK on tied salaries [100, 100, 90]:</p><div class="analysis-box"><strong><i class="fa-solid fa-microscope"></i> Deep Engineering Analysis</strong><p>Because Window Functions run AFTER WHERE and GROUP BY, you cannot filter on a window alias inside WHERE. Always wrap the window calculation inside a CTE (WITH ranked AS (...)) and filter in the outer SELECT.</p></div><div class="tbl-wrap"><table class="seo-tbl"><thead><tr><th>Function</th><th>Output on [100, 100, 90]</th><th>When to Use in Interviews</th></tr></thead><tbody><tr><td>ROW_NUMBER()</td><td>1, 2, 3</td><td>Deduplication (keep exactly 1 latest row per user)</td></tr><tr><td>RANK()</td><td>1, 1, 3 (skips 2)</td><td>Olympic leaderboard ranking where ties push next rank down</td></tr><tr><td>DENSE_RANK()</td><td>1, 1, 2 (no gap)</td><td>Nth highest salary per department (Top-3 earners per dept)</td></tr></tbody></table></div></section>
+<section class="art-sec" id="sec-2"><h2>2. Essential Ranking, Deduplication &amp; Aggregation Queries (#01 – #15)</h2><p>Copy and practice these core queries — they represent the first 20 minutes of almost every technical SQL round.</p><div class="tbl-wrap"><table class="seo-tbl"><thead><tr><th>#</th><th>High-Frequency Query Pattern (#11 – #15)</th><th>Exact SQL Approach</th></tr></thead><tbody><tr><td>11</td><td>Conditional Pivot (Status Counts in Columns)</td><td>SUM(CASE WHEN status = 'paid' THEN 1 ELSE 0 END) AS paid_cnt</td></tr><tr><td>12</td><td>Users Active 3 Consecutive Days</td><td>LAG(login_date, 2) OVER (PARTITION BY user_id ORDER BY login_date) = login_date - INTERVAL '2 days'</td></tr><tr><td>13</td><td>Median Salary Without Built-in Median</td><td>PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY salary)</td></tr><tr><td>14</td><td>Percentage Contribution of Each Dept to Total Payroll</td><td>ROUND(100.0 * SUM(salary) / SUM(SUM(salary)) OVER (), 2)</td></tr><tr><td>15</td><td>Find Missing Sequential IDs (Gaps)</td><td>Compare id with LEAD(id) OVER (ORDER BY id) where next_id - id &gt; 1</td></tr></tbody></table></div><div class="prompt-grid">
+      <div class="prompt-item">
+        <div class="prompt-top">
+          <span class="prompt-title"><span class="p-num">#01</span> 2nd / Nth Highest Salary per Department</span>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <div class="prompt-body">WITH ranked AS (
+  SELECT dept, name, salary, DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) AS rnk
+  FROM employees
+)
+SELECT dept, name, salary FROM ranked WHERE rnk = 2;</div>
+        
+      </div>
+      <div class="prompt-item">
+        <div class="prompt-top">
+          <span class="prompt-title"><span class="p-num">#02</span> Find Duplicate Emails</span>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <div class="prompt-body">SELECT email, COUNT(*) AS cnt FROM users GROUP BY email HAVING COUNT(*) &gt; 1;</div>
+        
+      </div>
+      <div class="prompt-item">
+        <div class="prompt-top">
+          <span class="prompt-title"><span class="p-num">#03</span> Delete Duplicate Rows Keeping Latest Record</span>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <div class="prompt-body">WITH dupes AS (
+  SELECT id, ROW_NUMBER() OVER (PARTITION BY email ORDER BY updated_at DESC) AS rn
+  FROM users
+)
+DELETE FROM users WHERE id IN (SELECT id FROM dupes WHERE rn &gt; 1);</div>
+        
+      </div>
+      <div class="prompt-item">
+        <div class="prompt-top">
+          <span class="prompt-title"><span class="p-num">#04</span> Employees Earning More Than Their Manager (Self Join)</span>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <div class="prompt-body">SELECT e.name AS employee, e.salary, m.name AS manager
+FROM employees e JOIN employees m ON e.manager_id = m.id
+WHERE e.salary &gt; m.salary;</div>
+        
+      </div>
+      <div class="prompt-item">
+        <div class="prompt-top">
+          <span class="prompt-title"><span class="p-num">#05</span> Customers Who Never Placed an Order (Anti-Join)</span>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <div class="prompt-body">SELECT c.id, c.name FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id
+WHERE o.id IS NULL;</div>
+        
+      </div>
+      <div class="prompt-item">
+        <div class="prompt-top">
+          <span class="prompt-title"><span class="p-num">#06</span> Running Total of Daily Revenue</span>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <div class="prompt-body">SELECT order_date, SUM(amount) AS daily_rev,
+       SUM(SUM(amount)) OVER (ORDER BY order_date) AS cumulative_rev
+FROM orders GROUP BY order_date ORDER BY order_date;</div>
+        
+      </div>
+      <div class="prompt-item">
+        <div class="prompt-top">
+          <span class="prompt-title"><span class="p-num">#07</span> 7-Day Rolling Average Revenue</span>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <div class="prompt-body">WITH daily AS (SELECT order_date, SUM(amount) AS rev FROM orders GROUP BY order_date)
+SELECT order_date, ROUND(AVG(rev) OVER (ORDER BY order_date ROWS BETWEEN 6 PRECEDING AND CURRENT ROW), 2) AS avg_7d
+FROM daily;</div>
+        
+      </div>
+      <div class="prompt-item">
+        <div class="prompt-top">
+          <span class="prompt-title"><span class="p-num">#08</span> Month-over-Month (MoM) Growth % Using LAG()</span>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <div class="prompt-body">WITH m AS (SELECT DATE_TRUNC('month', created_at) AS mon, SUM(amount) AS rev FROM orders GROUP BY 1)
+SELECT mon, rev, ROUND(100.0 * (rev - LAG(rev) OVER (ORDER BY mon)) / NULLIF(LAG(rev) OVER (ORDER BY mon), 0), 2) AS mom_pct
+FROM m;</div>
+        
+      </div>
+      <div class="prompt-item">
+        <div class="prompt-top">
+          <span class="prompt-title"><span class="p-num">#09</span> Top 3 Products by Revenue in Each Category</span>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <div class="prompt-body">WITH prod AS (SELECT category, product_id, SUM(amount) AS rev FROM sales GROUP BY 1, 2),
+r AS (SELECT *, DENSE_RANK() OVER (PARTITION BY category ORDER BY rev DESC) AS rnk FROM prod)
+SELECT category, product_id, rev FROM r WHERE rnk &lt;= 3;</div>
+        
+      </div>
+      <div class="prompt-item">
+        <div class="prompt-top">
+          <span class="prompt-title"><span class="p-num">#10</span> First &amp; Last Order Date per User</span>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <div class="prompt-body">SELECT user_id, MIN(created_at) AS first_order, MAX(created_at) AS last_order, COUNT(*) AS total_orders
+FROM orders GROUP BY user_id;</div>
+        
+      </div></div></section>
+<section class="art-sec" id="sec-3"><h2>3. Advanced Analytics, Joins &amp; Performance Queries (#16 – #30)</h2><p>Master these 15 advanced patterns to crush senior SDE, Analytics, and Product Data interviews.</p><div class="tbl-wrap"><table class="seo-tbl"><thead><tr><th>#</th><th>Interview Problem</th><th>Winning SQL Strategy</th></tr></thead><tbody><tr><td>16</td><td>Day-7 User Retention Rate</td><td>Join signup_date with events where event_date = signup_date + 7</td></tr><tr><td>17</td><td>Sessionization (Split Events After 30-Min Gap)</td><td>Flag LAG(ts) gap &gt; 30m -&gt; cumulative SUM() creates session_id</td></tr><tr><td>18</td><td>Second Most Recent Activity (Fallback to 1st)</td><td>Use ROW_NUMBER() DESC + COUNT() OVER (PARTITION BY user_id)</td></tr><tr><td>19</td><td>Swapping Adjacent Seat IDs</td><td>CASE WHEN id % 2 = 1 AND id &lt; max_id THEN id+1 WHEN id % 2 = 0 THEN id-1 ELSE id END</td></tr><tr><td>20</td><td>Department with Highest Avg Salary</td><td>GROUP BY dept ORDER BY AVG(salary) DESC LIMIT 1</td></tr><tr><td>21</td><td>Find Mutual Friends (Bidirectional Edges)</td><td>Self-join friendships on a.user_id = b.friend_id AND a.friend_id = b.user_id</td></tr><tr><td>22</td><td>Cumulative Distinct Users per Day</td><td>Compute MIN(date) per user first, then running SUM(new_users)</td></tr><tr><td>23</td><td>Detect Overlapping Bookings / Meetings</td><td>Self-join where a.id &lt; b.id AND a.start &lt; b.end AND b.start &lt; a.end</td></tr><tr><td>24</td><td>Pareto 80/20 Customers (Top Contributors)</td><td>Cumulative SUM(rev) OVER (ORDER BY rev DESC) / total &lt;= 0.80</td></tr><tr><td>25</td><td>Unpivot Columns to Rows</td><td>CROSS JOIN LATERAL (VALUES ('Q1', q1), ('Q2', q2))</td></tr><tr><td>26</td><td>Safe Division Without Zero Error</td><td>Use NULLIF(denominator, 0) + COALESCE(..., 0)</td></tr><tr><td>27</td><td>Hierarchical Org Tree (All Subordinates)</td><td>WITH RECURSIVE tree AS (base UNION ALL join employees on manager_id)</td></tr><tr><td>28</td><td>Sargable Indexed Date Filter</td><td>created_at &gt;= '2026-01-01' AND created_at &lt; '2027-01-01' (NOT YEAR(created_at))</td></tr><tr><td>29</td><td>Keyset (Cursor) Pagination vs OFFSET</td><td>WHERE (created_at, id) &lt; ($last_ts, $last_id) ORDER BY 1 DESC, 2 DESC LIMIT 20</td></tr><tr><td>30</td><td>Inspect Slow Query Bottleneck</td><td>EXPLAIN (ANALYZE, BUFFERS) -&gt; spot Seq Scan, Hash Spill, or Row Estimate mismatch</td></tr></tbody></table></div><div class="mistake-box"><strong><i class="fa-solid fa-triangle-exclamation"></i> Common Mistakes to Avoid</strong><ul><li>Using OFFSET 100000 for deep pagination (Postgres still scans and discards 100,000 rows!). Use cursor/keyset pagination.</li><li>Forgetting NULL behavior in NOT IN (SELECT ...) — if the subquery contains a single NULL, NOT IN returns 0 rows! Use NOT EXISTS or LEFT JOIN ... IS NULL.</li><li>Filtering a LEFT JOIN right-table column inside WHERE instead of ON (silently turns LEFT JOIN into INNER JOIN).</li></ul></div></section>
+    <div class="tool-cta">
+      <div><h3>Try StackRepo's Free Interactive AI &amp; Dev Tools</h3><p>Test prompts with live token counting, check your ATS resume score, or format JSON to TypeScript — 100% free.</p></div>
+      <a class="cta-btn" href="../tools.html">Open Free Tools &rarr;</a>
+    </div>
+    <section class="faq-box" id="faq"><h2>Frequently Asked Questions</h2><details><summary>Why does NOT IN fail when a subquery returns NULL?</summary><p>In SQL three-valued logic, x NOT IN (1, NULL) evaluates to x != 1 AND x != NULL, which yields UNKNOWN, filtering out every row. Always prefer NOT EXISTS or LEFT JOIN ... WHERE right.id IS NULL.</p></details><details><summary>What is the difference between WHERE and HAVING?</summary><p>WHERE filters individual rows BEFORE grouping (and can use indexes); HAVING filters aggregated groups AFTER GROUP BY.</p></details><details><summary>Which SQL dialect should I practice for interviews?</summary><p>PostgreSQL is the cleanest industry standard — its CTE, Window Function, and JSONB syntax translates effortlessly to BigQuery, Snowflake, and MySQL 8+.</p></details></section>
+    <div class="art-related"><h3>Related Deep-Dives &amp; Cheatsheets</h3><div class="rel-row"><a class="rel-pill" href="../Cheatsheets/sql-vault.html">SQL Queries Cheatsheet &rarr;</a><a class="rel-pill" href="../Cheatsheets/postgres-vault.html">PostgreSQL &amp; pgvector Vault &rarr;</a><a class="rel-pill" href="top-50-dsa-interview-questions-2026.html">Top 50 DSA Questions (2026) &rarr;</a><a class="rel-pill" href="../Roadmap/data-analyst.html">Data Analyst Roadmap &rarr;</a></div></div>
+  </article>
+  <nav class="pager" aria-label="Article Navigation">
+    <a href="top-50-dsa-interview-questions-2026.html"><span>&larr; PREVIOUS GUIDE</span>Top 50 DSA Interview Questions &amp; Pattern Map (2026 Placement Sheet with Templates)</a>
+    <a href="python-for-ai-engineering-complete-guide-2026.html" style="text-align:right"><span>NEXT GUIDE &rarr;</span>Python for AI Engineering Complete Guide (2026): FastAPI, Pydantic v2, AsyncIO &amp; RAG</a>
+  </nav>
+</main>
+<footer class="site-footer"><div class="f-wrap"><div class="f-grid">
+    <div><a class="brand" href="../index.html" style="margin-bottom:10px;display:inline-flex"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a><p style="color:#94a3b8;font-size:.86rem;line-height:1.6">High-depth AI prompts, 20 coding cheatsheets, 4 free browser dev tools, and 10 interactive roadmaps.</p></div>
+    <div><h4>Top AI Guides</h4><ul>
+      <li><a href="../blog/best-ai-prompts-coding-students-2026.html">50 Best AI Prompts (2026)</a></li>
+      <li><a href="../blog/free-ai-tools-for-students-developers-2026.html">25 Free AI Tools (2026)</a></li>
+      <li><a href="../blog/rag-architecture-guide-2026.html">RAG Architecture Playbook</a></li>
+      <li><a href="../blog/mcp-server-tutorial-2026.html">MCP Server Tutorial</a></li>
+    </ul></div>
+    <div><h4>Top Cheatsheets</h4><ul>
+      <li><a href="../Cheatsheets/prompt-engineering-vault.html">Prompt Engineering</a></li>
+      <li><a href="../Cheatsheets/ai-llm-vault.html">AI &amp; LLM Vault</a></li>
+      <li><a href="../Cheatsheets/dsa-vault.html">DSA Patterns</a></li>
+      <li><a href="../Cheatsheets/system-design-vault.html">System Design</a></li>
+    </ul></div>
+    <div><h4>Free Live Tools</h4><ul>
+      <li><a href="../tools/ai-prompt-builder.html">AI Prompt Builder</a></li>
+      <li><a href="../tools/resume-ats-checker.html">ATS Resume Checker</a></li>
+      <li><a href="../tools/json-formatter.html">JSON &rarr; TypeScript</a></li>
+      <li><a href="../tools/jwt-decoder.html">JWT Decoder</a></li>
+    </ul></div>
+  </div><div class="f-bot"><span>&copy; 2026 STACK.REPO &bull; Built for Developers &amp; AI Engineers.</span><div><a href="../sitemap.xml" style="margin-right:14px">Sitemap</a><a href="../robots.txt">Robots</a></div></div></div></footer>
+<script>
+(function(){
+  const t=document.getElementById('menuToggle'),l=document.getElementById('navLinks');
+  if(t&&l){t.addEventListener('click',()=>l.classList.toggle('open'));l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>l.classList.remove('open')));}
+  const bar=document.getElementById('readBar');
+  if(bar){window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(h>0?(window.scrollY/h)*100:0)+'%';},{passive:true});}
+})();
+function copyBlock(btn){
+  const box=btn.closest('.code-box,.snippet-card,.prompt-item');
+  const el=box&&box.querySelector('code,pre,.prompt-body');
+  if(!el)return;
+  navigator.clipboard.writeText(el.innerText).then(()=>{
+    const old=btn.innerHTML;btn.innerHTML='<i class="fa-solid fa-check"></i> Copied';btn.classList.add('ok');
+    setTimeout(()=>{btn.innerHTML=old;btn.classList.remove('ok');},1500);
+  });
+}
+</script>
+<script src="../javascript/global-search.js?v=7" defer></script>
+</body>
+</html>

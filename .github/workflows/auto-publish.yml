@@ -1,0 +1,38 @@
+name: StackRepo Auto-Publish Rich SEO Content
+
+on:
+  schedule:
+    # Runs every Monday & Thursday at 09:00 AM IST (03:30 UTC)
+    - cron: '30 3 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Auto-publish next rich SEO article & rebuild sitemap
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/auto-publish.mjs
+
+      - name: Commit & push new SEO content
+        run: |
+          git config user.name "StackRepo Content Bot"
+          git config user.email "bot@stackrepo.netlify.app"
+          git add content/ blog/ Cheatsheets/ sitemap.xml
+          git diff --staged --quiet || (git commit -m "chore(seo): auto-publish rich AI/dev guide" && git push)
+
+      - name: Trigger Netlify Production Deploy (optional build hook)
+        if: ${{ secrets.NETLIFY_BUILD_HOOK != '' }}
+        run: curl -X POST -d '{}' "${{ secrets.NETLIFY_BUILD_HOOK }}"

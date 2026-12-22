@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>90-Day Placement &amp; AI Engineering Workspace | STACK.REPO</title>
+  <meta name="description" content="Free interactive 90-day career workspace for BTech CSE students & developers: track AI, MERN, or SDE readiness (0-100%), keep a daily streak, take daily mock interview quizzes, and share milestones.">
+  <meta name="keywords" content="90 day placement tracker, SDE readiness score, AI engineer study workspace, daily coding interview quiz, MERN roadmap tracker, StackRepo">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://stackrepo.netlify.app/workspace.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="90-Day Placement & AI Readiness Workspace | STACK.REPO">
+  <meta property="og:description" content="Track your daily streak, placement readiness score, 90-day milestones, and rapid-fire interview quizzes — 100% free.">
+  <meta property="og:url" content="https://stackrepo.netlify.app/workspace.html">
+  <meta property="og:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/fevicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/futuristic.css?v=9">
+  <style>
+    .ws-shell{max-width:1160px;margin:0 auto;padding:106px 24px 72px}
+    .ws-top{display:grid;grid-template-columns:1.25fr 0.75fr;gap:22px;align-items:stretch;margin-bottom:26px}
+    .ws-panel{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:20px;padding:26px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+    .ws-panel h1{font-family:var(--font-display);font-size:clamp(1.8rem,3.4vw,2.65rem);line-height:1.12;margin:10px 0 10px}
+    .track-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+    .track-btn{padding:9px 16px;border-radius:11px;border:1px solid var(--border-subtle);background:rgba(3,7,18,.7);color:#cbd5e1;font-weight:700;font-size:.86rem;cursor:pointer;transition:.18s ease}
+    .track-btn:hover{border-color:var(--cyan);color:#fff}
+    .track-btn.active{background:var(--grad-accent);border-color:transparent;color:#fff;box-shadow:0 8px 24px rgba(59,130,246,.35)}
+    .score-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,rgba(6,182,212,.12),rgba(15,23,42,.9),rgba(139,92,246,.14));border-color:rgba(56,189,248,.3)}
+    .ring-box{position:relative;width:146px;height:146px;margin-bottom:12px}
+    .ring-box svg{transform:rotate(-90deg)}
+    .ring-val{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .ring-val strong{font-family:var(--font-display);font-size:2rem;line-height:1;color:#f8fafc}
+    .ring-val span{font-size:.72rem;color:#67e8f9;font-family:var(--font-mono);margin-top:4px}
+    .streak-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0 14px}
+    .stat-badge{padding:5px 11px;border-radius:999px;font-size:.76rem;font-weight:700;background:rgba(16,185,129,.15);color:#6ee7b7;border:1px solid rgba(16,185,129,.3)}
+    .stat-badge.fire{background:rgba(245,158,11,.15);color:#fcd34d;border-color:rgba(245,158,11,.35)}
+    .ws-main{display:grid;grid-template-columns:1.15fr 0.85fr;gap:22px;align-items:start}
+    .phase-card{background:rgba(7,13,27,.86);border:1px solid var(--border-subtle);border-radius:16px;padding:18px;margin-bottom:14px}
+    .phase-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .phase-head h3{font-family:var(--font-display);font-size:1.05rem}
+    .phase-pct{font-family:var(--font-mono);font-size:.78rem;color:var(--cyan)}
+    .task-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.025);border:1px solid rgba(148,163,184,.1);margin-bottom:8px;transition:.16s ease}
+    .task-row:hover{border-color:rgba(56,189,248,.35)}
+    .task-row.done{background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.28)}
+    .task-left{display:flex;align-items:center;gap:10px;cursor:pointer;flex:1}
+    .task-left input{width:17px;height:17px;accent-color:#10b981;cursor:pointer;flex-shrink:0}
+    .task-row.done .task-label{text-decoration:line-through;color:#94a3b8}
+    .task-label{font-size:.9rem;font-weight:500;color:#e2e8f0}
+    .task-go{font-size:.76rem;font-weight:700;color:var(--cyan);padding:4px 9px;border-radius:7px;background:rgba(34,211,238,.1);white-space:nowrap}
+    .task-go:hover{background:rgba(34,211,238,.2);color:#fff}
+    .quiz-card{background:rgba(7,13,27,.9);border:1px solid rgba(139,92,246,.32);border-radius:18px;padding:22px;margin-bottom:18px}
+    .quiz-q{font-family:var(--font-display);font-size:1.08rem;margin:12px 0 14px;line-height:1.45}
+    .quiz-opt{width:100%;text-align:left;padding:11px 14px;border-radius:11px;border:1px solid var(--border-subtle);background:rgba(15,23,42,.8);color:#e2e8f0;font-size:.88rem;font-weight:500;cursor:pointer;margin-bottom:8px;transition:.16s ease}
+    .quiz-opt:hover:not(:disabled){border-color:var(--cyan);background:rgba(34,211,238,.09)}
+    .quiz-opt.correct{background:rgba(16,185,129,.2);border-color:#10b981;color:#ecfdf5}
+    .quiz-opt.wrong{background:rgba(239,68,68,.18);border-color:#ef4444;color:#fecaca}
+    .quiz-exp{margin-top:10px;padding:12px;border-radius:10px;background:rgba(56,189,248,.1);border-left:3px solid var(--cyan);font-size:.86rem;color:#e2e8f0;display:none}
+    .share-card{background:rgba(15,23,42,.75);border:1px solid var(--border-subtle);border-radius:18px;padding:20px}
+    .share-preview{font-family:var(--font-mono);font-size:.78rem;color:#cbd5e1;background:#030712;border:1px solid var(--border-subtle);border-radius:10px;padding:12px;white-space:pre-wrap;margin:12px 0;line-height:1.55}
+    .mini-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .mini-btn{padding:8px 13px;border-radius:9px;border:1px solid var(--border-subtle);background:rgba(255,255,255,.05);color:#e2e8f0;font-size:.8rem;font-weight:700;cursor:pointer}
+    .mini-btn:hover{border-color:var(--cyan);color:#fff}
+    .mini-btn.primary{background:var(--grad-accent);border:0;color:#fff}
+    @media(max-width:920px){.ws-top,.ws-main{grid-template-columns:1fr}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"StackRepo 90-Day Placement & AI Engineering Workspace","url":"https://stackrepo.netlify.app/workspace.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6FKLLHEF8E');</script>
+</head>
+<body>
+  <header class="navbar" id="topNav">
+    <a class="brand" href="index.html"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="workspace.html" style="color:#22d3ee">Workspace</a></li>
+      <li><a href="dsa-sheet.html">50 DSA Sheet</a></li>
+      <li><a href="leaderboard.html">Leaderboard</a></li>
+      <li><a href="tools.html">Free Tools</a></li>
+      <li><a href="blog.html">Guides</a></li>
+    </ul>
+    <div class="nav-right"><div class="nav-actions"></div><button class="mobile-menu-btn" id="menuToggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button></div>
+  </header>
+
+  <main class="ws-shell">
+    <section class="ws-top">
+      <div class="ws-panel">
+        <span class="eyebrow" style="margin-bottom:10px"><span class="live-dot"></span> PERSONAL CAREER COMMAND CENTER &bull; SAVED LOCALLY</span>
+        <h1>90-Day <span class="grad-text">Placement &amp; AI</span> Workspace</h1>
+        <p style="color:var(--text-secondary);font-size:.96rem">Stop bookmarking random tutorials you never finish. Choose your target role, complete one milestone daily, test yourself with rapid-fire interview quizzes, and watch your Readiness Score climb to 100%.</p>
+        <div class="track-pills" role="tablist" aria-label="Choose Target Career Track">
+          <button class="track-btn active" data-track="ai"><i class="fa-solid fa-brain"></i> AI Engineer Track</button>
+          <button class="track-btn" data-track="sde"><i class="fa-solid fa-laptop-code"></i> SDE Placement Track</button>
+          <button class="track-btn" data-track="mern"><i class="fa-brands fa-react"></i> MERN Full-Stack Track</button>
+        </div>
+      </div>
+
+      <aside class="ws-panel score-panel">
+        <div class="ring-box">
+          <svg width="146" height="146" viewBox="0 0 146 146">
+            <circle cx="73" cy="73" r="62" stroke="rgba(148,163,184,0.18)" stroke-width="11" fill="none"></circle>
+            <circle id="ringArc" cx="73" cy="73" r="62" stroke="url(#srRingGrad)" stroke-width="11" stroke-linecap="round" fill="none" stroke-dasharray="389.56" stroke-dashoffset="389.56" style="transition:stroke-dashoffset .45s ease"></circle>
+            <defs><linearGradient id="srRingGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#22d3ee"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs>
+          </svg>
+          <div class="ring-val"><strong id="scorePct">0%</strong><span>READINESS</span></div>
+        </div>
+        <div class="streak-row">
+          <span class="stat-badge fire" id="streakBadge"><i class="fa-solid fa-fire"></i> Day 1 Streak</span>
+          <span class="stat-badge" id="quizBadge"><i class="fa-solid fa-trophy"></i> Quiz: 0 Correct</span>
+        </div>
+        <div class="mini-actions">
+          <button class="mini-btn" onclick="exportProgress()"><i class="fa-solid fa-download"></i> Backup JSON</button>
+          <button class="mini-btn" onclick="resetTrack()"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+        </div>
+      </aside>
+    </section>
+
+    <section class="ws-main">
+      <!-- Left: Checkable 90-Day Curriculum -->
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <h2 id="trackHeading" style="font-family:var(--font-display);font-size:1.35rem">AI Engineer — 90-Day Execution Plan</h2>
+          <a href="dsa-sheet.html" class="sec-link" style="font-size:.84rem">Open 50 DSA Tracker &rarr;</a>
+        </div>
+        <div id="curriculumContainer"></div>
+      </div>
+
+      <!-- Right: Active-Recall Daily Interview Quiz + Shareable Milestone Card -->
+      <div>
+        <div class="quiz-card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="pill-tag ai"><i class="fa-solid fa-bolt"></i> DAILY INTERVIEW QUIZ</span>
+            <span id="quizCounter" style="font-family:var(--font-mono);font-size:.76rem;color:#94a3b8">Q 1 / 12</span>
+          </div>
+          <div id="quizQuestion" class="quiz-q">Loading question...</div>
+          <div id="quizOptions"></div>
+          <div id="quizExplain" class="quiz-exp"></div>
+          <div style="margin-top:14px;display:flex;justify-content:space-between;align-items:center">
+            <span style="font-size:.78rem;color:#94a3b8">Each right answer boosts your Readiness Score!</span>
+            <button class="mini-btn primary" id="nextQuizBtn" onclick="nextQuestion()">Next Question &rarr;</button>
+          </div>
+        </div>
+
+        <div class="share-card">
+          <span class="pill-tag live"><i class="fa-solid fa-share-nodes"></i> BUILD IN PUBLIC &bull; VIRAL CARD</span>
+          <h3 style="font-family:var(--font-display);font-size:1.05rem;margin-top:8px">Share Your Progress on LinkedIn / X</h3>
+          <div id="sharePreview" class="share-preview"></div>
+          <div class="mini-actions">
+            <button class="mini-btn primary" id="copyShareBtn" onclick="copySharePost()"><i class="fa-regular fa-copy"></i> Copy LinkedIn / X Post</button>
+            <a class="mini-btn" href="tools/resume-ats-checker.html"><i class="fa-solid fa-file-circle-check"></i> Check ATS Resume</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  const TRACKS = {
+    ai: {
+      name: 'AI Engineer — 90-Day Execution Plan',
+      phases: [
+        { title: 'Phase 1 (Days 1-25): Prompting & LLM Fundamentals', items: [
+          { id: 'ai_1', text: 'Master CO-STAR, Few-Shot & Structured JSON Prompting', url: 'Cheatsheets/prompt-engineering-vault.html', cta: 'Vault' },
+          { id: 'ai_2', text: 'Practice Streaming Responses & Function Calling', url: 'Cheatsheets/ai-llm-vault.html', cta: 'AI Vault' },
+          { id: 'ai_3', text: 'Build 3 Reusable System Prompts in Token Estimator', url: 'tools/ai-prompt-builder.html', cta: 'Tool' },
+          { id: 'ai_4', text: 'Complete Python FastAPI + Pydantic v2 Async Backend', url: 'blog/python-for-ai-engineering-complete-guide-2026.html', cta: 'Guide' }
+        ]},
+        { title: 'Phase 2 (Days 26-55): Production RAG & Vector Search', items: [
+          { id: 'ai_5', text: 'Implement Chunking with Overlap + Hybrid BM25/Vector RRF', url: 'blog/rag-architecture-guide-2026.html', cta: 'Playbook' },
+          { id: 'ai_6', text: 'Index Embeddings with PostgreSQL + pgvector HNSW', url: 'Cheatsheets/postgres-vault.html', cta: 'SQL Vault' },
+          { id: 'ai_7', text: 'Add Grounded Citations & Hallucination Guardrails', url: 'blog/rag-architecture-guide-2026.html', cta: 'Guide' }
+        ]},
+        { title: 'Phase 3 (Days 56-75): AI Agents, MCP & Automation', items: [
+          { id: 'ai_8', text: 'Build a Bounded ReAct Agent Loop from Scratch', url: 'blog/ai-agents-roadmap-guide.html', cta: 'Guide' },
+          { id: 'ai_9', text: 'Ship Your First TypeScript MCP Tool Server', url: 'blog/mcp-server-tutorial-2026.html', cta: 'Tutorial' },
+          { id: 'ai_10', text: 'Compare LangGraph vs CrewAI & Design Workflow', url: 'blog/langgraph-vs-crewai-2026.html', cta: 'Analysis' }
+        ]},
+        { title: 'Phase 4 (Days 76-90): Portfolio, ATS & Hiring Sprint', items: [
+          { id: 'ai_11', text: 'Deploy 1 Live RAG/Agent App on Netlify/Render', url: 'Roadmap/ai-engineer.html', cta: 'Roadmap' },
+          { id: 'ai_12', text: 'Score 85+ on AI Engineer ATS Resume Checker', url: 'tools/resume-ats-checker.html', cta: 'ATS Tool' }
+        ]}
+      ]
+    },
+    sde: {
+      name: 'SDE Placement — 90-Day Execution Plan',
+      phases: [
+        { title: 'Phase 1 (Days 1-30): Core DSA Patterns (30 Problems)', items: [
+          { id: 'sde_1', text: 'Master Arrays, HashMaps & Prefix Sum (#01-#10)', url: 'dsa-sheet.html', cta: 'DSA Sheet' },
+          { id: 'sde_2', text: 'Master Sliding Window & Binary Search (#11-#25)', url: 'dsa-sheet.html', cta: 'DSA Sheet' },
+          { id: 'sde_3', text: 'Memorize Big-O Constraints & Pattern Cheat Map', url: 'Cheatsheets/dsa-vault.html', cta: 'DSA Vault' }
+        ]},
+        { title: 'Phase 2 (Days 31-60): Trees, Graphs, DP & SQL', items: [
+          { id: 'sde_4', text: 'Solve Trees, BFS/DFS, Topo Sort & Dijkstra (#35-#43)', url: 'dsa-sheet.html', cta: 'DSA Sheet' },
+          { id: 'sde_5', text: 'Master 1D/2D DP & Backtracking Templates (#44-#50)', url: 'blog/top-50-dsa-interview-questions-2026.html', cta: '50 Sheet' },
+          { id: 'sde_6', text: 'Practice Top 30 SQL Window Functions & CTEs', url: 'blog/top-30-sql-interview-queries-2026.html', cta: 'SQL Guide' }
+        ]},
+        { title: 'Phase 3 (Days 61-75): System Design & Core CS', items: [
+          { id: 'sde_7', text: 'Master 1K -> 10M Scaling Ladder & Capacity Math', url: 'blog/system-design-interview-playbook.html', cta: 'Playbook' },
+          { id: 'sde_8', text: 'Review Redis Caching, Rate Limiting & CAP Theorem', url: 'Cheatsheets/system-design-vault.html', cta: 'Vault' },
+          { id: 'sde_9', text: 'Learn Linux CLI & Docker Container Fundamentals', url: 'Cheatsheets/docker-vault.html', cta: 'Docker' }
+        ]},
+        { title: 'Phase 4 (Days 76-90): Mock Interviews & ATS Polish', items: [
+          { id: 'sde_10', text: 'Run 3 Mock Rounds Using Prompt #21 & #25', url: 'blog/best-ai-prompts-coding-students-2026.html', cta: 'Prompts' },
+          { id: 'sde_11', text: 'Hit 85+ Score on SDE ATS Resume Checker', url: 'tools/resume-ats-checker.html', cta: 'ATS Tool' },
+          { id: 'sde_12', text: 'Complete SDE Interactive Career Roadmap', url: 'Roadmap/sde.html', cta: 'Roadmap' }
+        ]}
+      ]
+    },
+    mern: {
+      name: 'MERN Full-Stack — 90-Day Execution Plan',
+      phases: [
+        { title: 'Phase 1 (Days 1-25): Modern JS, TypeScript & Tailwind', items: [
+          { id: 'm_1', text: 'Master Async/Await, Debounce/Throttle & Event Loop', url: 'Cheatsheets/js-vault.html', cta: 'JS Vault' },
+          { id: 'm_2', text: 'Learn Strict TypeScript Interfaces & Generics', url: 'Cheatsheets/typescript-vault.html', cta: 'TS Vault' },
+          { id: 'm_3', text: 'Convert Real API JSON into TS Interfaces', url: 'tools/json-formatter.html', cta: 'Tool' }
+        ]},
+        { title: 'Phase 2 (Days 26-50): React 19 & Next.js App Router', items: [
+          { id: 'm_4', text: 'Master Hooks, AbortController & Custom Hooks', url: 'blog/top-react-interview-questions-2026.html', cta: 'Q&A' },
+          { id: 'm_5', text: 'Learn Next.js Server Components & Server Actions', url: 'Cheatsheets/nextjs-vault.html', cta: 'Next Vault' },
+          { id: 'm_6', text: 'Understand Next.js vs React+Vite Architecture Choice', url: 'blog/nextjs-vs-react-vite-2026.html', cta: 'Guide' }
+        ]},
+        { title: 'Phase 3 (Days 51-75): Node, Express, MongoDB & Security', items: [
+          { id: 'm_7', text: 'Build Secure HttpOnly Cookie JWT Auth Middleware', url: 'blog/jwt-authentication-security-guide.html', cta: 'Guide' },
+          { id: 'm_8', text: 'Inspect & Debug Live JWT Claims & Expiry', url: 'tools/jwt-decoder.html', cta: 'JWT Tool' },
+          { id: 'm_9', text: 'Master Node Event Loop, Streams & Error Middleware', url: 'blog/nodejs-express-interview-questions-2026.html', cta: 'Q&A' }
+        ]},
+        { title: 'Phase 4 (Days 76-90): Dockerize, Deploy & Apply', items: [
+          { id: 'm_10', text: 'Containerize MERN Stack with Docker Compose', url: 'Cheatsheets/docker-vault.html', cta: 'Docker' },
+          { id: 'm_11', text: 'Study & Ship 2 Full-Stack Portfolio Projects', url: 'free-projects.html', cta: 'Projects' },
+          { id: 'm_12', text: 'Score 85+ on MERN ATS Resume Checker', url: 'tools/resume-ats-checker.html', cta: 'ATS Tool' }
+        ]}
+      ]
+    }
+  };
+
+  const QUIZZES = [
+    { q: 'Why does Hybrid Search (BM25 + Dense Vector + RRF) beat vector-only search in RAG?', opts: ['It uses less RAM', 'It catches exact error codes/IDs AND semantic synonyms together', 'It removes the need for an LLM', 'It avoids chunking completely'], ans: 1, exp: 'Dense embeddings handle meaning/synonyms well but often miss exact SKUs, function names, or error codes. BM25 catches exact tokens, and RRF fuses both rankings.' },
+    { q: 'In Node.js, what prints first: setTimeout(fn, 0), Promise.resolve().then(fn), or process.nextTick(fn)?', opts: ['setTimeout(fn, 0)', 'Promise.resolve().then(fn)', 'process.nextTick(fn)', 'Random order'], ans: 2, exp: 'process.nextTick drains first before Promise microtasks, and both drain before the Timers (setTimeout) phase.' },
+    { q: 'Which SQL ranking function gives [1, 1, 2] on salaries [100, 100, 90]?', opts: ['ROW_NUMBER()', 'RANK()', 'DENSE_RANK()', 'NTILE(2)'], ans: 2, exp: 'DENSE_RANK() leaves no rank gaps after ties, making it ideal for "Nth highest salary per department".' },
+    { q: 'Why should you avoid storing production JWT access tokens in localStorage?', opts: ['localStorage only holds 100 bytes', 'Any XSS script on the page can steal localStorage tokens', 'localStorage clears on page refresh', 'Browsers block JWT strings in localStorage'], ans: 1, exp: 'HttpOnly + Secure + SameSite cookies cannot be read by JavaScript, shielding session tokens from XSS.' },
+    { q: 'If input N <= 10^5 in a coding round, what is the slowest acceptable time complexity?', opts: ['O(N^2)', 'O(2^N)', 'O(N log N)', 'O(N^3)'], ans: 2, exp: 'At N = 10^5, N^2 is 10^10 operations (TLE). Aim for O(N) or O(N log N).' },
+    { q: 'In React, how do you prevent stale search API responses from overwriting newer ones inside useEffect?', opts: ['Use setTimeout', 'Pass an AbortController signal and abort() in cleanup', 'Call JSON.stringify', 'Use var instead of const'], ans: 1, exp: 'Calling controller.abort() in the useEffect cleanup cancels outdated in-flight fetches cleanly.' },
+    { q: 'What happens in SQL if a NOT IN (SELECT ...) subquery contains a single NULL value?', opts: ['It ignores NULL', 'It throws a syntax error', 'It returns 0 rows', 'It returns all rows'], ans: 2, exp: 'x != NULL evaluates to UNKNOWN in 3-valued SQL logic, causing the entire NOT IN filter to drop every row. Use NOT EXISTS instead.' },
+    { q: 'What is the #1 cause of wrong answers in production RAG systems?', opts: ['Missing CSS', 'Retrieval failure (wrong chunks fetched in Top-K)', 'JSON formatting', 'Too many CPU cores'], ans: 1, exp: '75%+ of RAG bugs come from bad chunking or missing relevant chunks during retrieval — always inspect retrieved chunks first.' },
+    { q: 'Why do payment POST APIs require an Idempotency-Key header?', opts: ['Faster TLS handshake', 'Prevent double-charging when clients retry timed-out requests', 'Compress JSON body', 'Bypass CORS'], ans: 1, exp: 'Storing the Idempotency-Key result in Redis/DB guarantees retries return the original outcome instead of charging twice.' },
+    { q: 'In FastAPI, what happens if you call synchronous requests.get() inside an async def route?', opts: ['It auto-converts to async', 'It blocks the entire asyncio event loop for all concurrent users', 'It speeds up latency', 'FastAPI ignores it'], ans: 1, exp: 'Always use async httpx.AsyncClient inside async def routes so the event loop stays non-blocking.' },
+    { q: 'Which DSA pattern solves "Minimum speed to eat all bananas in H hours"?', opts: ['Trie', 'Binary Search on Answer', 'Floyd-Warshall', 'Union-Find'], ans: 1, exp: 'Whenever the feasibility predicate is monotonic ("if speed X works, X+1 works"), binary search the answer space.' },
+    { q: 'What is the main advantage of MCP (Model Context Protocol) over custom LLM tool glue?', opts: ['Replaces SQL databases', 'Standardizes tool/resource discovery across any MCP-compatible AI client', 'Eliminates network latency', 'Removes authentication'], ans: 1, exp: 'Build your MCP server once and any compatible IDE, CLI, or AI agent can discover and invoke your tools safely.' }
+  ];
+
+  const STORE_KEY = 'stackrepo_workspace_v1';
+  let state = { track: 'ai', done: {}, quizScore: 0, quizAnswered: {}, streak: 1, lastDay: '' };
+  try { state = { ...state, ...JSON.parse(localStorage.getItem(STORE_KEY) || '{}') }; } catch {}
+
+  // Update Daily Streak
+  const todayStr = new Date().toISOString().slice(0, 10);
+  if (state.lastDay && state.lastDay !== todayStr) {
+    const diffDays = Math.round((new Date(todayStr) - new Date(state.lastDay)) / 86400000);
+    state.streak = diffDays === 1 ? (state.streak || 1) + 1 : 1;
+  }
+  state.lastDay = todayStr;
+  function save() {
+    localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    if (window.StackRepoCloud) window.StackRepoCloud.push();
+  }
+  save();
+
+  let qIdx = 0;
+
+  function renderWorkspace() {
+    const tr = TRACKS[state.track] || TRACKS.ai;
+    document.getElementById('trackHeading').textContent = tr.name;
+    document.querySelectorAll('.track-btn').forEach(b => b.classList.toggle('active', b.dataset.track === state.track));
+
+    let totalItems = 0, doneItems = 0;
+    const html = tr.phases.map(ph => {
+      const phDone = ph.items.filter(it => state.done[it.id]).length;
+      totalItems += ph.items.length;
+      doneItems += phDone;
+      const pct = Math.round((phDone / ph.items.length) * 100);
+      return `<div class="phase-card">
+        <div class="phase-head"><h3>${ph.title}</h3><span class="phase-pct">${phDone}/${ph.items.length} (${pct}%)</span></div>
+        ${ph.items.map(it => {
+          const isDone = !!state.done[it.id];
+          return `<div class="task-row ${isDone ? 'done' : ''}">
+            <label class="task-left"><input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleTask('${it.id}')"><span class="task-label">${it.text}</span></label>
+            <a class="task-go" href="${it.url}">${it.cta} &rarr;</a>
+          </div>`;
+        }).join('')}
+      </div>`;
+    }).join('');
+    document.getElementById('curriculumContainer').innerHTML = html;
+
+    // Combine track completion (80%) + quiz mastery (20%) for Readiness Score
+    const quizPts = Math.min(20, Object.keys(state.quizAnswered || {}).length * 4);
+    const trackPts = totalItems ? Math.round((doneItems / totalItems) * 80) : 0;
+    const totalPct = Math.min(100, trackPts + quizPts);
+
+    document.getElementById('scorePct').textContent = totalPct + '%';
+    const circ = 389.56;
+    document.getElementById('ringArc').style.strokeDashoffset = circ - (circ * totalPct) / 100;
+    document.getElementById('streakBadge').innerHTML = `<i class="fa-solid fa-fire"></i> Day ${state.streak} Streak`;
+    document.getElementById('quizBadge').innerHTML = `<i class="fa-solid fa-trophy"></i> Quiz: ${state.quizScore || 0} Correct`;
+
+    // Sync Share Card
+    const trackLabel = state.track === 'ai' ? 'AI Engineer' : state.track === 'sde' ? 'SDE Placement' : 'MERN Full-Stack';
+    document.getElementById('sharePreview').textContent =
+`Day ${state.streak} of my 90-Day ${trackLabel} Prep!
+- Readiness Score: ${totalPct}% (${doneItems}/${totalItems} milestones)
+- Technical Quiz Streak: ${state.quizScore || 0} interview Qs solved
+
+Tracking my daily roadmap, 50 DSA patterns & ATS score for free on StackRepo:
+https://stackrepo.netlify.app/workspace.html
+#Coding #AIEngineering #SDE #Placements`;
+  }
+
+  function toggleTask(id) {
+    state.done[id] = !state.done[id];
+    save();
+    renderWorkspace();
+  }
+
+  function renderQuiz() {
+    const q = QUIZZES[qIdx % QUIZZES.length];
+    document.getElementById('quizCounter').textContent = `Q ${(qIdx % QUIZZES.length) + 1} / ${QUIZZES.length}`;
+    document.getElementById('quizQuestion').textContent = q.q;
+    const expEl = document.getElementById('quizExplain');
+    expEl.style.display = 'none';
+    expEl.textContent = q.exp;
+    document.getElementById('quizOptions').innerHTML = q.opts.map((o, i) =>
+      `<button class="quiz-opt" onclick="answerQuiz(${i}, this)">${String.fromCharCode(65 + i)}. ${o}</button>`
+    ).join('');
+  }
+
+  function answerQuiz(choice, btn) {
+    const q = QUIZZES[qIdx % QUIZZES.length];
+    const btns = document.querySelectorAll('#quizOptions .quiz-opt');
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (i === q.ans) b.classList.add('correct');
+    });
+    if (choice !== q.ans) btn.classList.add('wrong');
+    else if (!state.quizAnswered[qIdx % QUIZZES.length]) {
+      state.quizAnswered[qIdx % QUIZZES.length] = true;
+      state.quizScore = (state.quizScore || 0) + 1;
+      save();
+      renderWorkspace();
+    }
+    document.getElementById('quizExplain').style.display = 'block';
+  }
+
+  function nextQuestion() { qIdx = (qIdx + 1) % QUIZZES.length; renderQuiz(); }
+
+  function copySharePost() {
+    const txt = document.getElementById('sharePreview').textContent;
+    navigator.clipboard.writeText(txt).then(() => {
+      const b = document.getElementById('copyShareBtn');
+      b.innerHTML = '<i class="fa-solid fa-check"></i> Copied to Clipboard!';
+      setTimeout(() => b.innerHTML = '<i class="fa-regular fa-copy"></i> Copy LinkedIn / X Post', 1800);
+    });
+  }
+
+  function exportProgress() {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'stackrepo-progress-backup.json';
+    a.click();
+  }
+
+  function resetTrack() {
+    if (!confirm('Reset completed checkboxes for this track?')) return;
+    const tr = TRACKS[state.track];
+    tr.phases.forEach(p => p.items.forEach(it => delete state.done[it.id]));
+    save();
+    renderWorkspace();
+  }
+
+  document.querySelectorAll('.track-btn').forEach(b => b.addEventListener('click', () => {
+    state.track = b.dataset.track; save(); renderWorkspace();
+  }));
+  const t = document.getElementById('menuToggle'), l = document.getElementById('navLinks');
+  if (t && l) t.addEventListener('click', () => l.classList.toggle('open'));
+
+  renderWorkspace();
+  renderQuiz();
+  </script>
+  <script src="javascript/global-search.js?v=10" defer></script>
+  <script src="javascript/cloud-sync.js?v=1" defer></script>
+</body>
+</html>

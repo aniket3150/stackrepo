@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Top 50 DSA Placement Sheet (Progress Tracker) | STACK.REPO</title>
+  <meta name="description" content="Free interactive Top 50 DSA Sheet for 2026 placements & SDE interviews: track solved problems, filter by pattern or difficulty, bookmark for revision, and view optimal hints & complexities.">
+  <meta name="keywords" content="interactive DSA sheet, top 50 DSA tracker, Striver sheet alternative, NeetCode 50 tracker, placement DSA checklist 2026, StackRepo">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://stackrepo.netlify.app/dsa-sheet.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Interactive Top 50 DSA Placement Sheet | STACK.REPO">
+  <meta property="og:description" content="Track all 50 high-frequency coding round problems with pattern filters, company tags, optimal hints, and saved progress.">
+  <meta property="og:url" content="https://stackrepo.netlify.app/dsa-sheet.html">
+  <meta property="og:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/fevicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/futuristic.css?v=9">
+  <style>
+    .dsa-wrap{max-width:1160px;margin:0 auto;padding:106px 24px 72px}
+    .dsa-hero{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:20px;padding:28px;margin-bottom:22px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px}
+    .dsa-hero h1{font-family:var(--font-display);font-size:clamp(1.75rem,3.4vw,2.6rem);margin:8px 0}
+    .prog-box{min-width:260px;background:rgba(3,7,18,.8);border:1px solid rgba(56,189,248,.3);border-radius:14px;padding:16px}
+    .prog-top{display:flex;justify-content:space-between;font-weight:700;font-size:.9rem;margin-bottom:8px}
+    .prog-track{height:9px;background:rgba(148,163,184,.2);border-radius:999px;overflow:hidden}
+    .prog-fill{height:100%;width:0%;background:var(--grad-accent);transition:width .3s ease}
+    .controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center}
+    .controls input,.controls select{padding:10px 14px;border-radius:11px;border:1px solid var(--border-subtle);background:rgba(15,23,42,.85);color:#f8fafc;font-size:.88rem;outline:none}
+    .controls input{flex:1;min-width:220px}
+    .controls input:focus,.controls select:focus{border-color:var(--cyan)}
+    .tbl-shell{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:18px;overflow:hidden}
+    .dsa-row{display:grid;grid-template-columns:46px 1.8fr 1.1fr 90px 1.1fr 95px;gap:10px;align-items:center;padding:13px 16px;border-bottom:1px solid rgba(148,163,184,.1);font-size:.88rem}
+    .dsa-row.head{background:rgba(34,211,238,.1);color:#67e8f9;font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+    .dsa-row.solved{background:rgba(16,185,129,.07)}
+    .dsa-row.solved .p-name{color:#94a3b8;text-decoration:line-through}
+    .p-name{font-weight:600;color:#f8fafc}
+    .p-co{font-size:.74rem;color:#94a3b8;margin-top:2px}
+    .diff{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.72rem;font-weight:700;text-align:center}
+    .diff.Easy{background:rgba(16,185,129,.16);color:#6ee7b7}
+    .diff.Medium{background:rgba(245,158,11,.16);color:#fcd34d}
+    .diff.Hard{background:rgba(239,68,68,.18);color:#fca5a5}
+    .hint-btn{border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.1);color:#7dd3fc;border-radius:8px;padding:5px 10px;font-size:.74rem;font-weight:700;cursor:pointer}
+    .hint-btn:hover{background:rgba(56,189,248,.22);color:#fff}
+    .hint-drawer{display:none;grid-column:1 / -1;margin-top:8px;padding:12px 14px;border-radius:10px;background:#030712;border-left:3px solid var(--cyan);color:#cbd5e1;font-size:.84rem;line-height:1.55}
+    .hint-drawer.open{display:block}
+    .star-btn{background:transparent;border:0;color:#475569;cursor:pointer;font-size:.92rem;margin-left:6px}
+    .star-btn.on{color:#f59e0b}
+    @media(max-width:860px){
+      .dsa-row.head{display:none}
+      .dsa-row{grid-template-columns:36px 1fr auto;gap:8px}
+      .col-pat,.col-cx{display:none}
+    }
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"StackRepo Interactive Top 50 DSA Placement Sheet","url":"https://stackrepo.netlify.app/dsa-sheet.html","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6FKLLHEF8E');</script>
+</head>
+<body>
+  <header class="navbar" id="topNav">
+    <a class="brand" href="index.html"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="workspace.html">Workspace</a></li>
+      <li><a href="dsa-sheet.html" style="color:#22d3ee">50 DSA Sheet</a></li>
+      <li><a href="leaderboard.html">Leaderboard</a></li>
+      <li><a href="tools.html">Free Tools</a></li>
+      <li><a href="Cheatsheets/dsa-vault.html">DSA Templates</a></li>
+    </ul>
+    <div class="nav-right"><div class="nav-actions"></div><button class="mobile-menu-btn" id="menuToggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button></div>
+  </header>
+
+  <main class="dsa-wrap">
+    <section class="dsa-hero">
+      <div style="max-width:650px">
+        <span class="eyebrow" style="margin-bottom:8px"><span class="live-dot"></span> INTERACTIVE PLACEMENT TRACKER &bull; AUTO-SAVED</span>
+        <h1>Top 50 <span class="grad-text">DSA Placement Sheet</span></h1>
+        <p style="color:var(--text-secondary);font-size:.95rem">Every high-frequency coding round problem across 6 core patterns — check off solved questions, star tricky ones for revision, and unlock optimal complexity hints.</p>
+      </div>
+      <div class="prog-box">
+        <div class="prog-top"><span>Overall Progress</span><span id="progText" style="color:var(--cyan)">0 / 50 (0%)</span></div>
+        <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+        <div style="margin-top:10px;display:flex;justify-content:space-between;font-size:.76rem;color:#94a3b8">
+          <span id="starCount">0 Starred for Revision</span>
+          <a href="workspace.html" style="color:var(--cyan);font-weight:700">90-Day Workspace &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <input type="search" id="searchIn" placeholder="Search problem, company (Google, Amazon) or trick...">
+      <select id="patFilter">
+        <option value="all">All 6 Patterns</option>
+        <option value="Arrays & Hashing">Arrays &amp; Hashing</option>
+        <option value="Sliding Window">Sliding Window &amp; 2P</option>
+        <option value="Binary Search">Binary Search</option>
+        <option value="Stacks & Lists">Stacks, LL &amp; Heaps</option>
+        <option value="Trees & Graphs">Trees &amp; Graphs</option>
+        <option value="DP & Backtracking">DP &amp; Backtracking</option>
+      </select>
+      <select id="diffFilter">
+        <option value="all">All Difficulties</option>
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+        <option value="starred">Starred Only</option>
+      </select>
+    </div>
+
+    <div class="tbl-shell">
+      <div class="dsa-row head"><div>Done</div><div>Problem &amp; Companies</div><div>Pattern</div><div>Level</div><div>Target O()</div><div>Hint</div></div>
+      <div id="dsaList"></div>
+    </div>
+  </main>
+
+  <script>
+  const PROBLEMS = [
+    [1,'Two Sum','Google, Amazon, Meta','Arrays & Hashing','Easy','O(N) / O(N)','HashMap lookup: check if (target - num) exists before inserting current num -> index.'],
+    [2,'Group Anagrams','Amazon, Uber','Arrays & Hashing','Medium','O(N·K) / O(N·K)','Key by 26-letter frequency signature instead of O(K log K) sorting each word.'],
+    [3,'Top K Frequent Elements','Meta, Amazon','Arrays & Hashing','Medium','O(N) / O(N)','Bucket sort where bucket index = frequency; iterate buckets from N down to 1.'],
+    [4,'Product of Array Except Self','Microsoft, Apple','Arrays & Hashing','Medium','O(N) / O(1)','Left pass writes prefix products into result[]; right pass multiplies running suffix.'],
+    [5,'Longest Consecutive Sequence','Google, Flipkart','Arrays & Hashing','Medium','O(N) / O(N)','Put all numbers in a HashSet; only count forward if (num - 1) is NOT in the set.'],
+    [6,'Subarray Sum Equals K','Meta, Microsoft','Arrays & Hashing','Medium','O(N) / O(N)','Prefix Sum + HashMap seeded with {0: 1}; add freq[prefixSum - k] at each index.'],
+    [7,'Maximum Subarray (Kadane)','Amazon, LinkedIn','Arrays & Hashing','Medium','O(N) / O(1)','Maintain cur = Math.max(x, cur + x) and track global best.'],
+    [8,'Merge Intervals','Google, Atlassian','Arrays & Hashing','Medium','O(N log N) / O(N)','Sort by start time; merge when next.start <= last.end by updating max(end).'],
+    [9,'Next Permutation','Google, Adobe','Arrays & Hashing','Medium','O(N) / O(1)','Find rightmost drop i, swap with smallest element > a[i] on right, reverse suffix.'],
+    [10,'Trapping Rain Water','Amazon, Goldman','Arrays & Hashing','Hard','O(N) / O(1)','Two pointers tracking leftMax & rightMax; always process the side with smaller max wall.'],
+    [11,'3Sum','Meta, Amazon','Sliding Window','Medium','O(N^2) / O(1)','Sort array, fix i, run two pointers j & k inward while skipping duplicate values.'],
+    [12,'Container With Most Water','Amazon, Google','Sliding Window','Medium','O(N) / O(1)','Start at ends; always move the pointer at the shorter height inward to seek larger area.'],
+    [13,'Longest Substring Without Repeating Chars','Amazon, Microsoft','Sliding Window','Medium','O(N) / O(Σ)','Track char -> lastIndex; jump left = Math.max(left, lastSeen + 1) when duplicate hits.'],
+    [14,'Minimum Window Substring','Meta, Airbnb','Sliding Window','Hard','O(N+M) / O(Σ)','Maintain need/have counts; expand right until valid, shrink left greedily to minimize.'],
+    [15,'Longest Repeating Character Replacement','Google, Uber','Sliding Window','Medium','O(N) / O(26)','Window is valid while (windowLen - maxFreqChar <= k); slide left when exceeded.'],
+    [16,'Best Time to Buy & Sell Stock','Amazon, Flipkart','Sliding Window','Easy','O(N) / O(1)','Track minimum price seen so far; update maxProfit = Math.max(best, price - minPrice).'],
+    [17,'Sliding Window Maximum','Amazon, Google','Sliding Window','Hard','O(N) / O(K)','Monotonic decreasing deque of indices; drop out-of-window front and smaller back items.'],
+    [18,'Sort Colors (Dutch National Flag)','Microsoft, Adobe','Sliding Window','Medium','O(N) / O(1)','3-way partition with low, mid, high pointers swapping 0s left and 2s right in 1 pass.'],
+    [19,'Search in Rotated Sorted Array','Meta, Microsoft','Binary Search','Medium','O(log N) / O(1)','At least one half [l..mid] or [mid..r] is strictly sorted; check if target lies inside it.'],
+    [20,'Find Minimum in Rotated Sorted Array','Amazon, Apple','Binary Search','Medium','O(log N) / O(1)','If nums[mid] > nums[r], min is strictly to the right (l = mid + 1); else r = mid.'],
+    [21,'Koko Eating Bananas','Google, Airbnb','Binary Search','Medium','O(N log Max) / O(1)','Binary search speed in [1, max(piles)] using O(N) helper summing Math.ceil(p / speed).'],
+    [22,'Capacity to Ship Packages in D Days','Amazon, Meta','Binary Search','Medium','O(N log Sum) / O(1)','Binary search answer in [max(weights), sum(weights)] checking greedy day packing.'],
+    [23,'Search a 2D Matrix','Microsoft, Cisco','Binary Search','Medium','O(log(M·N)) / O(1)','Map virtual 1D index mid -> row = Math.floor(mid / C), col = mid % C.'],
+    [24,'Find Peak Element','Meta, Google','Binary Search','Medium','O(log N) / O(1)','Move toward rising slope: if nums[mid] < nums[mid+1] then l = mid + 1 else r = mid.'],
+    [25,'Median of Two Sorted Arrays','Google, Goldman','Binary Search','Hard','O(log min(M,N))','Binary search partition cut i on smaller array so maxLeftA <= minRightB & maxLeftB <= minRightA.'],
+    [26,'Reverse Linked List','Amazon, Apple','Stacks & Lists','Easy','O(N) / O(1)','Keep prev=null, curr=head; save next, set curr.next=prev, advance prev & curr.'],
+    [27,'Linked List Cycle II (Entry Node)','Amazon, Microsoft','Stacks & Lists','Medium','O(N) / O(1)','Detect cycle with slow/fast; reset one pointer to head and advance both 1 step until they meet.'],
+    [28,'Merge K Sorted Lists','Meta, Google','Stacks & Lists','Hard','O(N log K) / O(K)','Divide-and-conquer pairwise merge in log K passes or use a size-K Min-Heap.'],
+    [29,'LRU Cache','Amazon, Meta, Uber','Stacks & Lists','Medium','O(1) / O(Cap)','HashMap + Doubly Linked List (or JS Map preserving insertion order: delete + re-set on access).'],
+    [30,'Valid Parentheses','Google, Amazon','Stacks & Lists','Easy','O(N) / O(N)','Push expected closing bracket on each opener; match top on each closer.'],
+    [31,'Daily Temperatures (Next Greater)','Meta, Atlassian','Stacks & Lists','Medium','O(N) / O(N)','Monotonic decreasing stack of indices; pop and record (i - idx) when warmer day arrives.'],
+    [32,'Largest Rectangle in Histogram','Google, Amazon','Stacks & Lists','Hard','O(N) / O(N)','Increasing stack of indices; append a 0-height sentinel bar at end to flush cleanly.'],
+    [33,'Kth Largest Element in Array','Meta, LinkedIn','Stacks & Lists','Medium','O(N log K) / O(K)','Maintain a Min-Heap of size K (or randomized Quickselect for O(N) average).'],
+    [34,'Find Median from Data Stream','Amazon, Google','Stacks & Lists','Hard','O(log N) / O(N)','Max-heap for lower half + Min-heap for upper half, rebalanced so sizes differ by <= 1.'],
+    [35,'Binary Tree Level Order Traversal','Amazon, Microsoft','Trees & Graphs','Medium','O(N) / O(W)','BFS queue; snapshot levelSize = q.length before processing each tree level.'],
+    [36,'Diameter of Binary Tree','Meta, Google','Trees & Graphs','Easy','O(N) / O(H)','Post-order DFS updates global best = max(best, leftH + rightH) and returns 1 + max(l, r).'],
+    [37,'Lowest Common Ancestor (LCA)','Meta, Amazon','Trees & Graphs','Medium','O(N) / O(H)','Return node when matching p/q; if both left & right subtrees return non-null, current node is LCA.'],
+    [38,'Validate Binary Search Tree','Amazon, Bloomberg','Trees & Graphs','Medium','O(N) / O(H)','Pass strict (minBound, maxBound) down DFS — checking only direct children is a trap!'],
+    [39,'Number of Islands','Amazon, Google','Trees & Graphs','Medium','O(R·C) / O(R·C)','DFS/BFS flood fill marking visited "1" cells as "0" in-place.'],
+    [40,'Rotting Oranges','Amazon, Microsoft','Trees & Graphs','Medium','O(R·C) / O(R·C)','Multi-source BFS: push ALL initially rotten oranges into queue at minute 0, count fresh left.'],
+    [41,'Course Schedule I & II','Meta, Uber','Trees & Graphs','Medium','O(V+E) / O(V+E)','Kahn BFS Topo Sort with indegree[]; cycle exists if processed count < numCourses.'],
+    [42,'Network Delay Time (Dijkstra)','Google, Flipkart','Trees & Graphs','Medium','O(E log V) / O(V+E)','Min-Heap of [dist, node]; skip stale entries where dist > best[node].'],
+    [43,'Number of Connected Components (DSU)','Google, LinkedIn','Trees & Graphs','Medium','O(V+E·α(V))','Disjoint Set Union with path compression + union by rank decrementing component count.'],
+    [44,'House Robber (1D Linear DP)','Amazon, Cisco','DP & Backtracking','Medium','O(N) / O(1)','cur = Math.max(prev1, prev2 + nums[i]) — only keep last two states.'],
+    [45,'Coin Change (Minimum Coins)','Amazon, Google','DP & Backtracking','Medium','O(N·Amt) / O(Amt)','dp[a] = Math.min(dp[a], 1 + dp[a - coin]) initialized to Infinity with dp[0] = 0.'],
+    [46,'Longest Increasing Subsequence (LIS)','Microsoft, Google','DP & Backtracking','Medium','O(N log N) / O(N)','Patience sorting: binary search lower_bound in tails[] array and replace or append.'],
+    [47,'Longest Common Subsequence (LCS)','Amazon, Adobe','DP & Backtracking','Medium','O(M·N) / O(N)','If s1[i]==s2[j] -> 1 + diag; else max(top, left). Space-optimize to 2 rows.'],
+    [48,'Edit Distance (Levenshtein)','Google, Microsoft','DP & Backtracking','Medium','O(M·N) / O(N)','dp[i][j] = match ? diag : 1 + min(insert, delete, replace).'],
+    [49,'Word Break','Meta, Amazon','DP & Backtracking','Medium','O(N^2) / O(N)','dp[i] is true if any j < i has dp[j] === true AND dict.has(s.slice(j, i)).'],
+    [50,'Subsets / Combination Sum / N-Queens','Meta, Google','DP & Backtracking','Medium','O(2^N) / O(N)','Canonical backtracking template: path.push(x) -> recurse(i+1) -> path.pop().']
+  ];
+
+  const KEY = 'stackrepo_dsa50_v1';
+  let st = { solved: {}, starred: {} };
+  try { st = { ...st, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
+  const save = () => {
+    localStorage.setItem(KEY, JSON.stringify(st));
+    if (window.StackRepoCloud) window.StackRepoCloud.push();
+  };
+
+  function render() {
+    const q = (document.getElementById('searchIn').value || '').toLowerCase().trim();
+    const pat = document.getElementById('patFilter').value;
+    const diff = document.getElementById('diffFilter').value;
+
+    const solvedCount = Object.values(st.solved).filter(Boolean).length;
+    const starCount = Object.values(st.starred).filter(Boolean).length;
+    const pct = Math.round((solvedCount / PROBLEMS.length) * 100);
+    document.getElementById('progText').textContent = `${solvedCount} / ${PROBLEMS.length} (${pct}%)`;
+    document.getElementById('progFill').style.width = pct + '%';
+    document.getElementById('starCount').textContent = `${starCount} Starred for Revision`;
+
+    const filtered = PROBLEMS.filter(([id, name, co, p, d, cx, hint]) => {
+      if (pat !== 'all' && p !== pat) return false;
+      if (diff === 'starred' && !st.starred[id]) return false;
+      if (diff !== 'all' && diff !== 'starred' && d !== diff) return false;
+      if (q && !(name + ' ' + co + ' ' + p + ' ' + hint).toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    document.getElementById('dsaList').innerHTML = filtered.map(([id, name, co, p, d, cx, hint]) => {
+      const isDone = !!st.solved[id];
+      const isStar = !!st.starred[id];
+      return `<div class="dsa-row ${isDone ? 'solved' : ''}">
+        <div><input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleSolve(${id})" style="width:17px;height:17px;accent-color:#10b981;cursor:pointer"></div>
+        <div><span class="p-name">#${String(id).padStart(2,'0')} ${name}</span><button class="star-btn ${isStar ? 'on' : ''}" onclick="toggleStar(${id})" title="Star for revision"><i class="fa-solid fa-star"></i></button><div class="p-co">${co}</div></div>
+        <div class="col-pat" style="color:#94a3b8;font-size:.82rem">${p}</div>
+        <div><span class="diff ${d}">${d}</span></div>
+        <div class="col-cx" style="font-family:var(--font-mono);font-size:.76rem;color:#7dd3fc">${cx}</div>
+        <div><button class="hint-btn" onclick="toggleHint(${id})">Hint</button></div>
+        <div class="hint-drawer" id="hint-${id}"><strong style="color:#38bdf8">Optimal Approach:</strong> ${hint}</div>
+      </div>`;
+    }).join('') || '<div style="padding:28px;text-align:center;color:#94a3b8">No matching DSA problems found.</div>';
+  }
+
+  function toggleSolve(id) { st.solved[id] = !st.solved[id]; save(); render(); }
+  function toggleStar(id) { st.starred[id] = !st.starred[id]; save(); render(); }
+  function toggleHint(id) { document.getElementById('hint-' + id)?.classList.toggle('open'); }
+
+  ['searchIn', 'patFilter', 'diffFilter'].forEach(id => document.getElementById(id).addEventListener('input', render));
+  const t = document.getElementById('menuToggle'), l = document.getElementById('navLinks');
+  if (t && l) t.addEventListener('click', () => l.classList.toggle('open'));
+  render();
+  </script>
+  <script src="javascript/global-search.js?v=10" defer></script>
+  <script src="javascript/cloud-sync.js?v=1" defer></script>
+</body>
+</html>

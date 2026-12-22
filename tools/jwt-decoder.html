@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free JWT Decoder &amp; Expiry Inspector Online | STACK.REPO</title>
+  <meta name="description" content="Decode JSON Web Tokens (JWT) instantly in your browser. Inspect header, payload claims, and token expiration status without sending secrets to any server.">
+  <meta name="keywords" content="JWT decoder online, decode JWT token, JWT expiry checker, MERN auth debugging, JSON Web Token inspector, StackRepo">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://stackrepo.netlify.app/tools/jwt-decoder.html">
+  <link rel="icon" type="image/png" href="../images/fevicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .t-wrap{max-width:1080px;margin:0 auto;padding:120px 20px 64px}
+    .t-wrap h1{font-size:clamp(1.8rem,3.6vw,2.6rem);margin:8px 0}
+    .t-area{width:100%;min-height:110px;padding:14px;border-radius:14px;border:1px solid #cbd5e1;background:#0b1120;color:#38bdf8;font-family:'JetBrains Mono',monospace;font-size:.88rem;margin:14px 0}
+    .t-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .t-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:18px}
+    .t-card pre{background:#0b1120;color:#e2e8f0;padding:14px;border-radius:10px;overflow:auto;font-size:.84rem;margin:10px 0 0}
+    .exp-badge{display:inline-block;padding:6px 12px;border-radius:999px;font-weight:700;font-size:.82rem;margin-bottom:14px}
+    .exp-ok{background:#dcfce7;color:#166534}.exp-bad{background:#fee2e2;color:#991b1b}
+    @media(max-width:760px){.t-grid{grid-template-columns:1fr}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"StackRepo JWT Decoder","url":"https://stackrepo.netlify.app/tools/jwt-decoder.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6FKLLHEF8E');</script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo-container" onclick="window.location.href='../index.html'" style="cursor:pointer"><i class="fa-brands fa-app-store logo-icon"></i><span class="logo-text">STACK<span class="highlight">.REPO</span></span></div>
+    <ul class="nav-menu">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../tools.html">All Tools</a></li>
+      <li><a href="../blog/jwt-authentication-security-guide.html">JWT Security Guide</a></li>
+      <li><a href="../Cheatsheets/express-vault.html">Express Vault</a></li>
+    </ul>
+    <div class="nav-actions"></div>
+  </nav>
+
+  <main class="t-wrap">
+    <a href="../tools.html" style="color:#0284c7;font-weight:700;text-decoration:none;font-size:.86rem">&larr; Back to All Free Tools</a>
+    <h1>JWT Decoder &amp; Expiry Inspector</h1>
+    <p style="color:#475569">Paste any JWT below to decode Header &amp; Payload locally in your browser. Zero network calls — your tokens stay private.</p>
+
+    <textarea id="jwtInput" class="t-area" placeholder="Paste JWT (eyJhbGciOi...)"></textarea>
+    <div id="expStatus"></div>
+    <div class="t-grid">
+      <div class="t-card"><h3>Header (Algorithm &amp; Type)</h3><pre id="jwtHeader">{}</pre></div>
+      <div class="t-card"><h3>Payload (Claims)</h3><pre id="jwtPayload">{}</pre></div>
+    </div>
+  </main>
+
+  <script>
+    const input = document.getElementById('jwtInput');
+    const hdr = document.getElementById('jwtHeader');
+    const pay = document.getElementById('jwtPayload');
+    const exp = document.getElementById('expStatus');
+
+    function b64Decode(str) {
+      str = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (str.length % 4) str += '=';
+      return decodeURIComponent(atob(str).split('').map(c => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2)).join(''));
+    }
+
+    function decodeJwt() {
+      const parts = input.value.trim().split('.');
+      if (parts.length < 2) { hdr.textContent = 'Enter a valid 3-part JWT.'; pay.textContent = ''; exp.innerHTML = ''; return; }
+      try {
+        const h = JSON.parse(b64Decode(parts[0]));
+        const p = JSON.parse(b64Decode(parts[1]));
+        hdr.textContent = JSON.stringify(h, null, 2);
+        pay.textContent = JSON.stringify(p, null, 2);
+        if (p.exp) {
+          const isExp = Date.now() / 1000 > p.exp;
+          const dt = new Date(p.exp * 1000).toLocaleString();
+          exp.innerHTML = `<span class="exp-badge ${isExp ? 'exp-bad' : 'exp-ok'}">${isExp ? 'EXPIRED' : 'VALID (Not Expired)'} &bull; exp: ${dt}</span>`;
+        } else { exp.innerHTML = '<span class="exp-badge exp-ok">Decoded (No exp claim)</span>'; }
+      } catch (e) {
+        hdr.textContent = 'Invalid Base64URL / JSON: ' + e.message;
+        pay.textContent = ''; exp.innerHTML = '';
+      }
+    }
+
+    input.value = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ1c2VyXzEwMSIsIm5hbWUiOiJBbmlrZXQiLCJyb2xlIjoiZW5naW5lZXIiLCJpYXQiOjE3NjAwMDAwMDAsImV4cCI6MTg5MzQ1NjAwMH0.signature_placeholder';
+    input.addEventListener('input', decodeJwt);
+    decodeJwt();
+  </script>
+  <script src="../javascript/Script.js" defer></script>
+  <script src="../javascript/global-search.js" defer></script>
+</body>
+</html>

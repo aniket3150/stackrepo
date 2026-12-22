@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style2.css">
+    <title>Login</title>
+</head>
+<body>
+<style>
+  .sr-global-nav {
+    position: sticky;
+    top: 0;
+    z-index: 99999;
+    background: #0f172a;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 10px 14px;
+    font-family: Arial, sans-serif;
+  }
+  .sr-global-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .sr-brand {
+    color: #e2e8f0;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-decoration: none;
+    margin-right: 8px;
+  }
+  .sr-brand span { color: #22d3ee; }
+  .sr-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sr-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 12px;
+    padding: 6px 9px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 999px;
+  }
+  .sr-links a:hover {
+    color: #ffffff;
+    border-color: rgba(34, 211, 238, 0.55);
+  }
+</style>
+<div class="sr-global-nav">
+  <div class="sr-global-wrap">
+    <a class="sr-brand" href="../../index.html#Home">STACK<span>.REPO</span></a>
+    <div class="sr-links">      <a href="../../index.html#start-here-roadmap">Start Here</a>      <a href="../../index.html#projects-section">Projects</a>      <a href="../../index.html#contact-section">Contact</a>
+    </div>
+  </div>
+</div>
+    <div class="login-page">
+        <div class="form">
+            <form class="login-form " action="https://www.instagram.com/aniket_kumar3150/" target="_blank">
+                <h2>SIGN IN TO YOUR ACCOUNT</h2>
+                <input type="text" required placeholder="Username" id="user" autocomplete="off" />
+                <input oninput="return formvalid()" type="password" required placeholder="Password" id="pass" autocomplete="off" />
+                <img src="https://cdn2.iconfinder.com/data/icons/basic-ui-interface-v-2/32/hide-512.png"
+                    onclick="show()" id="showimg">
+                <span id="vaild-pass"></span>
+                <button type="submit">SIGN IN</button>
+                <p class="message"><a href="#">Forgot your password?</a></p>
+            </form>
+        </div>
+    </div>
+    <link rel="stylesheet" href="script2.js">
+</body>
+</html>
+

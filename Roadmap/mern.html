@@ -1,0 +1,541 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MERN Stack Roadmap 2026 | STACK.REPO</title>
+    <meta name="description" content="MERN roadmap covering MongoDB, Express, React, Node.js, authentication, deployment, and production projects.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://stackrepo.netlify.app/Roadmap/mern.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="STACK.REPO">
+    <meta property="og:title" content="MERN Stack Roadmap 2026 | STACK.REPO">
+    <meta property="og:description" content="MERN roadmap covering MongoDB, Express, React, Node.js, authentication, deployment, and production projects.">
+    <meta property="og:url" content="https://stackrepo.netlify.app/Roadmap/mern.html">
+    <meta property="og:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="MERN Stack Roadmap 2026 | STACK.REPO">
+    <meta name="twitter:description" content="MERN roadmap covering MongoDB, Express, React, Node.js, authentication, deployment, and production projects.">
+    <meta name="twitter:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+    
+    <link rel="icon" type="image/x-icon" href="../images/fevicon.png">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/design-system.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* PAGE SPECIFIC STYLES */
+        :root {
+            --road-bg: #f8fafc;
+            --road-primary: #0ea5e9;
+            --road-dark: #0f172a;
+            --road-accent: #14b8a6;
+        }
+        body { background: var(--road-bg); overflow-x: hidden; }
+
+        /* HEADER */
+        .roadmap-header {
+            padding: 140px 5% 60px;
+            text-align: center;
+            background: linear-gradient(180deg, #e0f2fe 0%, transparent 100%);
+        }
+        .roadmap-header h1 {
+            font-family: 'Baskervville SC', serif;
+            font-size: 3.5rem;
+            color: var(--road-dark);
+            margin-bottom: 15px;
+        }
+        .roadmap-header p {
+            font-family: 'Roboto', sans-serif;
+            color: #64748b;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* TIMELINE */
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px 100px;
+        }
+        .timeline-container::after {
+            content: ''; position: absolute; width: 4px; background: #cbd5e1;
+            top: 0; bottom: 0; left: 50%; margin-left: -2px; z-index: -1;
+        }
+
+        /* STAGES */
+        .road-stage {
+            padding: 10px 40px; position: relative; width: 50%; box-sizing: border-box;
+            opacity: 0; transition: all 0.8s ease-out;
+        }
+        .left { left: 0; transform: translateX(-50px); }
+        .right { left: 50%; transform: translateX(50px); }
+        .road-stage.show { opacity: 1; transform: translateX(0); }
+
+        /* DOTS */
+        .road-stage::after {
+            content: ''; position: absolute; width: 24px; height: 24px;
+            right: -12px; top: 30px; background: white;
+            border: 5px solid var(--road-primary); border-radius: 50%;
+            z-index: 1; transition: 0.3s;
+        }
+        .right::after { left: -12px; }
+        .road-stage:hover::after { background: var(--road-primary); transform: scale(1.2); }
+
+        /* CONTENT */
+        .stage-content {
+            background: white; padding: 30px; border-radius: 20px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03); transition: 0.3s;
+        }
+        .stage-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.15);
+            border-color: var(--road-primary);
+        }
+
+        .stage-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .stage-icon {
+            font-size: 1.5rem; color: var(--road-primary);
+            background: #e0f2fe; padding: 12px; border-radius: 12px;
+        }
+        .stage-title { font-family: 'Baskervville SC', serif; font-size: 1.5rem; color: var(--road-dark); font-weight: 700; }
+
+        /* NOTES & RESOURCES */
+        .teacher-note {
+            background: #fffbeb; border-left: 4px solid #f59e0b;
+            padding: 15px; margin: 15px 0; border-radius: 4px;
+            font-size: 0.95rem; color: #4b5563; line-height: 1.6;
+        }
+        .resource-list {
+            margin-top: 20px; border-top: 1px dashed #e2e8f0; padding-top: 15px;
+        }
+        .resource-title { font-size: 0.9rem; font-weight: 700; color: var(--road-primary); margin-bottom: 10px; display: block; }
+        .resource-link {
+            display: flex; align-items: center; gap: 8px;
+            text-decoration: none; color: #475569; font-size: 0.9rem;
+            margin-bottom: 8px; transition: 0.2s;
+        }
+        .resource-link:hover { color: var(--road-accent); transform: translateX(5px); }
+        .resource-link i { color: #ef4444; }
+
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+        .tech-badge {
+            background: #f1f5f9; color: var(--road-dark);
+            padding: 5px 12px; border-radius: 50px; font-size: 0.8rem; font-weight: 600;
+        }
+
+        /* MOBILE */
+        @media screen and (max-width: 768px) {
+            .timeline-container::after { left: 30px; }
+            .road-stage { width: 100%; padding-left: 70px; padding-right: 0; }
+            .left, .right { left: 0; transform: translateX(20px); }
+            .road-stage::after { left: 18px; right: auto; }
+            .roadmap-header h1 { font-size: 2.5rem; }
+        }
+    </style>
+<style id="global-transition-style">
+  .global-transition-footer {
+    margin-top: 48px;
+    background: linear-gradient(145deg, #0f172a 0%, #111827 55%, #1e293b 100%);
+    color: #e2e8f0;
+    border-top: 1px solid rgba(148,163,184,0.25);
+  }
+  .gtf-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 42px 20px 22px;
+  }
+  .gtf-top {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 20px;
+  }
+  .gtf-brand h3 {
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+    color: #f8fafc;
+    letter-spacing: 0.5px;
+  }
+  .gtf-brand p {
+    margin: 0 0 12px;
+    color: #94a3b8;
+    line-height: 1.65;
+    font-size: 0.92rem;
+  }
+  .gtf-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gtf-pill {
+    font-size: 0.72rem;
+    background: rgba(14,165,233,0.18);
+    color: #bae6fd;
+    border: 1px solid rgba(56,189,248,0.35);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-weight: 700;
+  }
+  .gtf-col h4 {
+    margin: 0 0 10px;
+    font-size: 0.98rem;
+    color: #f8fafc;
+  }
+  .gtf-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .gtf-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    transition: 0.18s ease;
+  }
+  .gtf-links a:hover {
+    color: #67e8f9;
+    transform: translateX(3px);
+    display: inline-block;
+  }
+  .gtf-bottom {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(148,163,184,0.35);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .gtf-bottom p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.82rem;
+  }
+  .gtf-mini a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.82rem;
+    margin-right: 14px;
+  }
+  .gtf-mini a:hover { color: #67e8f9; }
+  @media (max-width: 980px) {
+    .gtf-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 620px) {
+    .gtf-top { grid-template-columns: 1fr; }
+    .gtf-wrap { padding: 34px 16px 20px; }
+  }
+</style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "MERN Stack Roadmap 2026 | STACK.REPO",
+      "description": "MERN roadmap covering MongoDB, Express, React, Node.js, authentication, deployment, and production projects.",
+      "url": "https://stackrepo.netlify.app/Roadmap/mern.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "STACK.REPO",
+        "url": "https://stackrepo.netlify.app/"
+      }
+    }
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-6FKLLHEF8E');
+    </script>
+</head>
+<body>
+
+    <nav class="nav">
+            <div class="logo-container" onclick="window.location.href='../index.html'" style="cursor: pointer;">
+                <i class="fa-brands fa-app-store logo-icon"></i>
+                <span class="logo-text">STACK<span class="highlight">.REPO</span></span>
+            </div>
+
+            <div class="mobile-controls">
+                <a href="../blog.html" class="mobile-vault-btn">
+                    <i class="fa-solid fa-fire"></i> <span class="btn-text">Vault</span>
+                </a>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="../index.html#Home">Home</a></li>
+                                <li><a href="../index.html#start-here-roadmap">Start Here</a></li>
+                                
+                
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">
+                        Cheatsheets <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-content roadmap-grid">
+                        <div class="roadmap-col">
+                            <a href="../Cheatsheets/html-vault.html" class="drop-item small-item"><i class="fa-brands fa-html5 roadmap-icon" style="color: #e34c26;"></i> HTML5</a>
+                            <a href="../Cheatsheets/css-vault.html" class="drop-item small-item"><i class="fa-brands fa-css3-alt roadmap-icon" style="color: #264de4;"></i> CSS3</a>
+                            <a href="../Cheatsheets/js-vault.html" class="drop-item small-item"><i class="fa-brands fa-js roadmap-icon" style="color: #f7df1e;"></i> JavaScript</a>
+                            <a href="../Cheatsheets/react-vault.html" class="drop-item small-item"><i class="fa-brands fa-react roadmap-icon" style="color: #61dbfb;"></i> React JS</a>
+                            <a href="../Cheatsheets/typescript-vault.html" class="drop-item small-item"><i class="fa-solid fa-code roadmap-icon" style="color: #3178c6;"></i> TypeScript</a>
+                            <a href="../Cheatsheets/nextjs-vault.html" class="drop-item small-item"><i class="fa-solid fa-layer-group roadmap-icon" style="color: #0f172a;"></i> Next.js</a>
+                        </div>
+                        <div class="roadmap-col">
+                            <a href="../Cheatsheets/node-vault.html" class="drop-item small-item"><i class="fa-brands fa-node-js roadmap-icon" style="color: #68a063;"></i> Node.js</a>
+                            <a href="../Cheatsheets/express-vault.html" class="drop-item small-item"><i class="fa-solid fa-server roadmap-icon" style="color: #0f172a;"></i> Express.js</a>
+                            <a href="../Cheatsheets/mongodb-vault.html" class="drop-item small-item"><i class="fa-solid fa-database roadmap-icon" style="color: #47a248;"></i> MongoDB</a>
+                            <a href="../Cheatsheets/git-vault.html" class="drop-item small-item"><i class="fa-brands fa-git-alt roadmap-icon" style="color: #f1502f;"></i> Git & GitHub</a>
+                            <a href="../Cheatsheets/sql-vault.html" class="drop-item small-item"><i class="fa-solid fa-table roadmap-icon" style="color: #00758f;"></i> SQL Queries</a>
+                            <a href="../Cheatsheets/docker-vault.html" class="drop-item small-item"><i class="fa-brands fa-docker roadmap-icon" style="color: #0284c7;"></i> Docker</a>
+                            <a href="../Cheatsheets/dsa-vault.html" class="drop-item small-item"><i class="fa-solid fa-diagram-project roadmap-icon" style="color: #7c3aed;"></i> DSA Patterns</a>
+                            <a href="../Cheatsheets/ai-llm-vault.html" class="drop-item small-item"><i class="fa-solid fa-brain roadmap-icon" style="color: #06b6d4;"></i> AI &amp; LLMs</a>
+                            <a href="../Cheatsheets/python-ai-vault.html" class="drop-item small-item"><i class="fa-brands fa-python roadmap-icon" style="color: #2563eb;"></i> Python AI</a>
+                            <a href="../Cheatsheets/system-design-vault.html" class="drop-item small-item"><i class="fa-solid fa-sitemap roadmap-icon" style="color: #059669;"></i> System Design</a>
+                        </div>
+                    </div>
+                </li>        
+                
+                <li class="dropdown">
+                    <a href="#dropbtn" class="dropbtn">
+                        Career Roadmap <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-content roadmap-grid">
+                        <div class="roadmap-col">
+                            <a href="../Roadmap/data-scientist.html" class="drop-item small-item"><i class="fa-solid fa-chart-pie roadmap-icon"></i> Data Scientist</a>
+                            <a href="../Roadmap/ai-engineer.html" class="drop-item small-item"><i class="fa-solid fa-brain roadmap-icon"></i> AI Engineer</a>
+                            <a href="../Roadmap/data-analyst.html" class="drop-item small-item"><i class="fa-solid fa-magnifying-glass-chart roadmap-icon"></i> Data Analyst</a>
+                            <a href="../Roadmap/frontend.html" class="drop-item small-item"><i class="fa-solid fa-code roadmap-icon"></i> Front End Dev</a>
+                            <a href="../Roadmap/mern.html" class="drop-item small-item"><i class="fa-brands fa-react roadmap-icon"></i> MERN Stack</a>
+                        </div>
+                        <div class="roadmap-col">
+                            <a href="../Roadmap/java-fullstack.html" class="drop-item small-item"><i class="fa-brands fa-java roadmap-icon"></i> Java Full Stack</a>
+                            <a href="../Roadmap/devops.html" class="drop-item small-item"><i class="fa-solid fa-infinity roadmap-icon"></i> DevOps</a>
+                            <a href="../Roadmap/software-architect.html" class="drop-item small-item"><i class="fa-solid fa-sitemap roadmap-icon"></i> Software Architect</a>
+                            <a href="../Roadmap/sde.html" class="drop-item small-item"><i class="fa-solid fa-laptop-code roadmap-icon"></i> SDE</a>
+                            <a href="../Roadmap/cyber-security.html" class="drop-item small-item"><i class="fa-solid fa-shield-halved roadmap-icon"></i> Cyber Security</a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="dropdown">
+                    <a href="../index.html#projects-section" class="dropbtn">
+                        Projects <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="../index.html#mini-projects" class="drop-item">
+                            <div class="icon-box paid"><i class="fa-solid fa-crown"></i></div>
+                            <div class="text-box"><span class="title">Premium Projects</span><span class="desc">Buy Source Code</span></div>
+                        </a>
+                        <a href="../index.html#projects-section" class="drop-item">
+                            <div class="icon-box free"><i class="fa-solid fa-gift"></i></div>
+                            <div class="text-box"><span class="title">Free Resources</span><span class="desc">Get for Free</span></div>
+                        </a>
+                    </div>
+                </li>
+
+                                                <li><a href="../index.html#contact-section">Contact</a></li>
+
+                <li class="nav-item desktop-vault-only">
+                    <a href="../blog.html" class="nav-link blog-link">
+                        <span class="trending-badge">
+                            <i class="fa-solid fa-fire"></i> Trending
+                        </span>
+                        Engineering Vault
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-actions"></div>
+        </nav>
+
+    <header class="roadmap-header">
+        <h1>MERN Stack Roadmap <span style="color: var(--road-primary);">2025</span></h1>
+        <p>Master MongoDB, Express, React, and Node.js to become a highly paid Full Stack Web Developer.</p>
+    </header>
+
+    <div class="timeline-container">
+
+        <div class="road-stage left">
+            <div class="stage-content">
+                <div class="stage-header"><i class="fa-brands fa-html5 stage-icon"></i><h2 class="stage-title">1. Frontend Basics</h2></div>
+                <div class="teacher-note"><strong>ðŸ’¡ Teacher's Tip:</strong> Don't rush into React! You must master Semantic HTML, CSS Flexbox/Grid, and JavaScript ES6+ (Arrow functions, Destructuring, Async/Await) first.</div>
+                <div class="resource-list">
+                    <span class="resource-title">ðŸ“š Best Free Resources:</span>
+                    <a href="https://youtu.be/TdmgG98w_7I" target="_blank" class="resource-link"><i class="fa-brands fa-youtube"></i> Akshay Saini - JS Namaste</a>
+                    <a href="https://www.freecodecamp.org/" target="_blank" class="resource-link"><i class="fa-solid fa-code"></i> FreeCodeCamp Web Design</a>
+                </div>
+                <div class="tech-stack"><span class="tech-badge">HTML5</span><span class="tech-badge">CSS3</span><span class="tech-badge">JavaScript</span><span class="tech-badge">Tailwind CSS</span></div>
+            </div>
+        </div>
+
+        <div class="road-stage right">
+            <div class="stage-content">
+                <div class="stage-header"><i class="fa-brands fa-react stage-icon"></i><h2 class="stage-title">2. React.js (The View)</h2></div>
+                <div class="teacher-note"><strong>ðŸ’¡ Teacher's Tip:</strong> React is all about State and Props. Focus on Functional Components and Hooks (useState, useEffect). Avoid Class components in 2025.</div>
+                <div class="resource-list">
+                    <span class="resource-title">ðŸ“š Best Free Resources:</span>
+                    <a href="https://react.dev/" target="_blank" class="resource-link"><i class="fa-solid fa-book"></i> React Docs (Best!)</a>
+                    <a href="https://youtu.be/bMknfKXIFA8" target="_blank" class="resource-link"><i class="fa-brands fa-youtube"></i> React Full Course</a>
+                </div>
+                <div class="tech-stack"><span class="tech-badge">JSX</span><span class="tech-badge">Hooks</span><span class="tech-badge">Redux Toolkit</span><span class="tech-badge">React Router</span></div>
+            </div>
+        </div>
+
+        <div class="road-stage left">
+            <div class="stage-content">
+                <div class="stage-header"><i class="fa-brands fa-node stage-icon"></i><h2 class="stage-title">3. Node.js & Express</h2></div>
+                <div class="teacher-note"><strong>ðŸ’¡ Teacher's Tip:</strong> Node allows you to run JS outside the browser. Learn how to create a simple HTTP server using Express and understand Middleware.</div>
+                <div class="resource-list">
+                    <span class="resource-title">ðŸ“š Best Free Resources:</span>
+                    <a href="https://youtu.be/Oe421EPjeBE" target="_blank" class="resource-link"><i class="fa-brands fa-youtube"></i> Node.js Crash Course</a>
+                </div>
+                <div class="tech-stack"><span class="tech-badge">Node.js</span><span class="tech-badge">Express.js</span><span class="tech-badge">REST APIs</span><span class="tech-badge">JWT Auth</span></div>
+            </div>
+        </div>
+
+        <div class="road-stage right">
+            <div class="stage-content">
+                <div class="stage-header"><i class="fa-solid fa-database stage-icon"></i><h2 class="stage-title">4. MongoDB (Database)</h2></div>
+                <div class="teacher-note"><strong>ðŸ’¡ Teacher's Tip:</strong> MongoDB is a NoSQL database. Learn how to design schemas using Mongoose. Unlike SQL, data is stored in JSON-like documents.</div>
+                <div class="resource-list">
+                    <span class="resource-title">ðŸ“š Best Free Resources:</span>
+                    <a href="https://university.mongodb.com/" target="_blank" class="resource-link"><i class="fa-solid fa-graduation-cap"></i> MongoDB University (Free)</a>
+                </div>
+                <div class="tech-stack"><span class="tech-badge">MongoDB Atlas</span><span class="tech-badge">Mongoose</span><span class="tech-badge">Aggregation</span></div>
+            </div>
+        </div>
+
+        <div class="road-stage left">
+            <div class="stage-content">
+                <div class="stage-header"><i class="fa-solid fa-cloud-arrow-up stage-icon"></i><h2 class="stage-title">5. Deployment</h2></div>
+                <div class="teacher-note"><strong>ðŸ’¡ Teacher's Tip:</strong> It doesn't count if it's only on localhost! Deploy frontend to Vercel/Netlify and Backend to Render/Railway.</div>
+                <div class="tech-stack"><span class="tech-badge">Vercel</span><span class="tech-badge">Render</span><span class="tech-badge">Git & GitHub</span></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const hamburger = document.querySelector(".hamburger");
+            const navMenu = document.querySelector(".nav-menu");
+            if(hamburger && navMenu) {
+                hamburger.addEventListener("click", () => {
+                    hamburger.classList.toggle("active");
+                    navMenu.classList.toggle("active");
+                });
+            }
+
+            const stages = document.querySelectorAll('.road-stage');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('show');
+                    }
+                });
+            }, { threshold: 0.2 });
+
+            stages.forEach(stage => observer.observe(stage));
+        });
+    </script>
+    <section id="seo-related-links" class="seo-related-links" style="max-width:1160px;margin:26px auto 70px;padding:0 20px;">
+        <div style="background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:22px;">
+            <h2 style="margin:0 0 10px 0;color:#0f172a;font-size:1.15rem;">Related Learning on STACK.REPO</h2>
+            <p style="margin:0 0 12px 0;color:#475569;line-height:1.6;">Explore more pages to strengthen topic relevance and improve your full-stack learning path.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+                <a href="../index.html" style="text-decoration:none;padding:8px 12px;border-radius:999px;background:#e2e8f0;color:#0f172a;font-weight:700;">Home</a>
+                <a href="../blog.html" style="text-decoration:none;padding:8px 12px;border-radius:999px;background:#e2e8f0;color:#0f172a;font-weight:700;">Engineering Vault</a>
+                <a href="../Cheatsheets/js-vault.html" style="text-decoration:none;padding:8px 12px;border-radius:999px;background:#e2e8f0;color:#0f172a;font-weight:700;">JavaScript Cheatsheet</a>
+                <a href="../Cheatsheets/react-vault.html" style="text-decoration:none;padding:8px 12px;border-radius:999px;background:#e2e8f0;color:#0f172a;font-weight:700;">React Cheatsheet</a>
+                <a href="../Cheatsheets/sql-vault.html" style="text-decoration:none;padding:8px 12px;border-radius:999px;background:#e2e8f0;color:#0f172a;font-weight:700;">SQL Cheatsheet</a>
+                <a href="../Cheatsheets/git-vault.html" style="text-decoration:none;padding:8px 12px;border-radius:999px;background:#e2e8f0;color:#0f172a;font-weight:700;">Git & GitHub</a>
+                <a href="../Roadmap/mern.html" style="text-decoration:none;padding:8px 12px;border-radius:999px;background:#e2e8f0;color:#0f172a;font-weight:700;">MERN Roadmap</a>
+                <a href="../Roadmap/devops.html" style="text-decoration:none;padding:8px 12px;border-radius:999px;background:#e2e8f0;color:#0f172a;font-weight:700;">DevOps Roadmap</a>
+            </div>
+        </div>
+    </section>
+<footer id="global-transition-footer" class="global-transition-footer">
+  <div class="gtf-wrap">
+    <div class="gtf-top">
+      <div class="gtf-brand">
+        <h3>STACK.REPO</h3>
+        <p>Learn faster with practical development resources. Use quick transitions below to move one-to-one across projects, cheatsheets, and roadmap tracks.</p>
+        <div class="gtf-pills">
+          <span class="gtf-pill">MERN Projects</span>
+          <span class="gtf-pill">Cheatsheets</span>
+          <span class="gtf-pill">Career Roadmaps</span>
+        </div>
+      </div>
+
+      <div class="gtf-col">
+        <h4>Core Pages</h4>
+        <ul class="gtf-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../free-projects.html">Free Projects</a></li>
+          <li><a href="../blog.html">Engineering Vault</a></li>
+          <li><a href="../index.html#projects-section">Project Store</a></li>
+          <li><a href="../index.html#contact-section">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="gtf-col">
+        <h4>Cheatsheets</h4>
+        <ul class="gtf-links">
+          <li><a href="../Cheatsheets/html-vault.html">HTML</a></li>
+          <li><a href="../Cheatsheets/css-vault.html">CSS</a></li>
+          <li><a href="../Cheatsheets/js-vault.html">JavaScript</a></li>
+          <li><a href="../Cheatsheets/react-vault.html">React</a></li>
+          <li><a href="../Cheatsheets/node-vault.html">Node.js</a></li>
+          <li><a href="../Cheatsheets/express-vault.html">Express.js</a></li>
+          <li><a href="../Cheatsheets/mongodb-vault.html">MongoDB</a></li>
+          <li><a href="../Cheatsheets/git-vault.html">Git & GitHub</a></li>
+          <li><a href="../Cheatsheets/sql-vault.html">SQL</a></li>
+        </ul>
+      </div>
+
+      <div class="gtf-col">
+        <h4>Career Roadmaps</h4>
+        <ul class="gtf-links">
+          <li><a href="../Roadmap/frontend.html">Frontend Developer</a></li>
+          <li><a href="../Roadmap/mern.html">MERN Stack</a></li>
+          <li><a href="../Roadmap/java-fullstack.html">Java Full Stack</a></li>
+          <li><a href="../Roadmap/devops.html">DevOps</a></li>
+          <li><a href="../Roadmap/data-analyst.html">Data Analyst</a></li>
+          <li><a href="../Roadmap/data-scientist.html">Data Scientist</a></li>
+          <li><a href="../Roadmap/ai-engineer.html">AI Engineer</a></li>
+          <li><a href="../Roadmap/sde.html">SDE</a></li>
+          <li><a href="../Roadmap/software-architect.html">Software Architect</a></li>
+          <li><a href="../Roadmap/cyber-security.html">Cyber Security</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gtf-bottom">
+      <p>&copy; 2026 STACK.REPO. Built for developer growth with practical, transition-friendly learning pages.</p>
+      <div class="gtf-mini">
+        <a href="../sitemap.xml">Sitemap</a>
+        <a href="../robots.txt">Robots</a>
+        <a href="../index.html#about-section">About</a>
+      </div>
+    </div>
+  </div>
+</footer>
+    <script src="../javascript/global-search.js" defer></script>
+</body>
+</html>
+
+
+
+
+

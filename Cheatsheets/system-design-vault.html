@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Design Interview Cheatsheet (2026) | STACK.REPO</title>
+  <meta name="description" content="High-yield System Design cheatsheet for SDE interviews: Load Balancing, Redis Caching, DB Sharding, Rate Limiting, Kafka Queues, CAP Theorem, and Latency Numbers.">
+  <meta name="keywords" content="system design cheatsheet, SDE system design interview, Redis caching patterns, database sharding, rate limiter design, CAP theorem, StackRepo">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://stackrepo.netlify.app/Cheatsheets/system-design-vault.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="StackRepo">
+  <meta property="og:title" content="System Design Interview Cheatsheet (2026) | STACK.REPO">
+  <meta property="og:description" content="High-yield System Design cheatsheet for SDE interviews: Load Balancing, Redis Caching, DB Sharding, Rate Limiting, Kafka Queues, CAP Theorem, and Latency Numbers.">
+  <meta property="og:url" content="https://stackrepo.netlify.app/Cheatsheets/system-design-vault.html">
+  <meta property="og:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../images/fevicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    
+  :root{--bg:#030712;--surface:rgba(15,23,42,.72);--card:#0b1224;--border:rgba(148,163,184,.15);--cyan:#22d3ee;--blue:#3b82f6;--violet:#8b5cf6;--emerald:#10b981;--ink:#f8fafc;--muted:#94a3b8;--grad:linear-gradient(135deg,#22d3ee 0%,#3b82f6 52%,#8b5cf6 100%);--font-d:'Space Grotesk',system-ui,sans-serif;--font-b:'Inter',system-ui,sans-serif;--font-m:'JetBrains Mono',ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:var(--bg);color-scheme:dark}
+  body{font-family:var(--font-b);background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(56,189,248,.13),transparent 65%),var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  code,pre{font-family:var(--font-m)}
+  .read-bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:2000;transition:width .08s linear}
+  .navbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1140px,calc(100% - 24px));height:60px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;z-index:1000;border-radius:15px;background:rgba(7,13,27,.84);backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:0 12px 36px rgba(0,0,0,.45)}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-d);font-weight:700;font-size:1.08rem}
+  .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;color:#030712;font-size:.9rem}
+  .brand .accent{background:linear-gradient(110deg,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+  .nav-links a{padding:7px 12px;border-radius:8px;font-size:.86rem;font-weight:500;color:#cbd5e1;transition:.16s ease}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .nav-right{display:flex;align-items:center;gap:8px}
+  .mobile-menu-btn{display:none;width:36px;height:36px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#f8fafc;align-items:center;justify-content:center;cursor:pointer}
+  .sr-cmd-trigger{display:inline-flex!important;align-items:center;gap:7px;padding:6px 11px!important;border-radius:9px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(148,163,184,.22)!important;color:#e2e8f0!important;font-size:.78rem!important;font-weight:600!important;cursor:pointer}
+  .sr-cmd-trigger:hover{border-color:var(--cyan)!important;color:#fff!important}
+  .sr-cmd-kbd{background:#030712!important;color:#94a3b8!important;border:1px solid var(--border);padding:1px 5px!important;border-radius:5px!important;font-size:.66rem!important}
+  .site-footer{margin-top:64px;background:#02050d;border-top:1px solid var(--border);padding:46px 24px 28px}
+  .f-wrap{max-width:1120px;margin:0 auto}
+  .f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px}
+  .f-grid h4{font-family:var(--font-d);font-size:.92rem;color:#f8fafc;margin-bottom:10px}
+  .f-grid ul{list-style:none;display:grid;gap:8px}
+  .f-grid a{font-size:.86rem;color:var(--muted)}
+  .f-grid a:hover{color:var(--cyan)}
+  .f-bot{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.8rem;color:#64748b}
+  @media(max-width:780px){
+    .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px;border-radius:14px;background:rgba(7,13,27,.97);border:1px solid var(--border)}
+    .nav-links.open{display:flex}
+    .mobile-menu-btn{display:inline-flex}
+    .f-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:520px){.f-grid{grid-template-columns:1fr}}
+
+    .v-shell{max-width:1160px;margin:0 auto;padding:110px 20px 40px}
+    .v-hero{text-align:center;margin-bottom:26px}
+    .v-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);color:#67e8f9;font-size:.76rem;font-weight:700;margin-bottom:14px}
+    .v-hero h1{font-family:var(--font-d);font-size:clamp(2rem,4.2vw,3.1rem);margin-bottom:10px}
+    .v-hero p{max-width:700px;margin:0 auto;color:var(--muted)}
+    .v-tools{display:flex;gap:12px;align-items:center;margin:22px 0 18px}
+    .v-tools input{flex:1;padding:13px 16px;border-radius:12px;border:1px solid var(--border);background:rgba(15,23,42,.85);color:#f8fafc;font-size:.94rem;outline:none}
+    .v-tools input:focus{border-color:var(--cyan)}
+    .v-count{font-family:var(--font-m);font-size:.8rem;color:#67e8f9;white-space:nowrap}
+    .v-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+    .snippet-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;flex-direction:column;transition:.2s ease}
+    .snippet-card:hover{border-color:rgba(56,189,248,.45);transform:translateY(-2px)}
+    .snippet-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+    .snippet-head h3{font-family:var(--font-d);font-size:1.02rem;color:#f8fafc}
+    .n{color:var(--cyan);font-family:var(--font-m);margin-right:6px}
+    .snippet-desc{font-size:.88rem;color:var(--muted);margin-bottom:12px;line-height:1.55}
+    .snippet-card pre{margin:auto 0 0;padding:13px;border-radius:11px;background:#030712;border:1px solid rgba(148,163,184,.15);color:#e2e8f0;overflow:auto;font-size:.8rem;line-height:1.55}
+    .copy-btn{border:1px solid rgba(148,163,184,.25);background:rgba(255,255,255,.05);color:#e2e8f0;border-radius:8px;padding:5px 10px;font-size:.74rem;font-weight:700;cursor:pointer;white-space:nowrap}
+    .copy-btn:hover{border-color:var(--cyan);color:#fff}
+    .copy-btn.ok{background:#059669;border-color:#10b981;color:#fff}
+    .faq-box,.rel-box{margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px}
+    .faq-box h2,.rel-box h2{font-family:var(--font-d);font-size:1.25rem;margin-bottom:12px}
+    .faq-box details{border-top:1px solid var(--border);padding:12px 0}
+    .faq-box details:first-of-type{border-top:0}
+    .faq-box summary{font-weight:600;cursor:pointer;color:#f1f5f9}
+    .faq-box p{color:var(--muted);margin-top:8px;font-size:.92rem}
+    .rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+    .rel-grid a{padding:10px 14px;border-radius:10px;background:rgba(3,7,18,.65);border:1px solid var(--border);color:#7dd3fc;font-weight:600;font-size:.88rem}
+    .rel-grid a:hover{border-color:var(--cyan);color:#fff}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"TechArticle","headline":"System Design Cheatsheet","description":"High-yield System Design cheatsheet for SDE interviews: Load Balancing, Redis Caching, DB Sharding, Rate Limiting, Kafka Queues, CAP Theorem, and Latency Numbers.","dateModified":"2026-12-22","author":{"@type":"Organization","name":"StackRepo"},"publisher":{"@type":"Organization","name":"StackRepo","url":"https://stackrepo.netlify.app"},"url":"https://stackrepo.netlify.app/Cheatsheets/system-design-vault.html"},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://stackrepo.netlify.app/"},{"@type":"ListItem","position":2,"name":"Cheatsheets","item":"https://stackrepo.netlify.app/#vaults"},{"@type":"ListItem","position":3,"name":"System Design Cheatsheet","item":"https://stackrepo.netlify.app/Cheatsheets/system-design-vault.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How should I structure a 45-minute System Design interview?","acceptedAnswer":{"@type":"Answer","text":"Spend 5 min on requirements & scale estimates, 10 min on high-level API + DB schema, 20 min on deep-dive bottlenecks (caching, sharding, queues), and 10 min on reliability & trade-offs."}},{"@type":"Question","name":"When should I choose SQL vs NoSQL?","acceptedAnswer":{"@type":"Answer","text":"Use SQL (PostgreSQL) for ACID transactions, financial ledgers, and complex joins. Use NoSQL (MongoDB/DynamoDB) for high-write flexible schemas, activity feeds, and horizontal sharding."}}]}
+  ]}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6FKLLHEF8E');</script>
+</head>
+<body>
+<div class="read-bar" id="readBar"></div>
+<header class="navbar">
+  <a class="brand" href="../index.html"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html#explore">AI &amp; Guides</a></li>
+    <li><a href="../tools.html">Free Tools</a></li>
+    <li><a href="../index.html#vaults">Cheatsheets</a></li>
+    <li><a href="../index.html#roadmaps">Roadmaps</a></li>
+    <li><a href="../free-projects.html">Projects</a></li>
+    <li><a href="../blog.html">All Articles</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-actions"></div>
+    <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+<main class="v-shell">
+  <header class="v-hero">
+    <span class="v-chip"><i class="fa-solid fa-sitemap"></i> STACK.REPO CHEATSHEET &bull; UPDATED 2026</span>
+    <h1>System Design Cheatsheet</h1>
+    <p>Architect scalable backend systems from 1K to 10M+ users in SDE &amp; Senior interviews.</p>
+  </header>
+  <div class="v-tools">
+    <input type="search" id="vaultFilter" placeholder="Instant filter System Design snippets (type any keyword)..." oninput="filterVault()">
+    <span class="v-count" id="vCount">8 / 8 shown</span>
+  </div>
+  <section class="v-grid" id="vaultGrid">
+      <article class="snippet-card" data-search="4-step interview framework follow this exact structure in every system design round. 1. clarify scope   -&gt; functional + non-functional (qps, latency, availability)
+2. high-level hld  -&gt; client -&gt; cdn -&gt; lb -&gt; api -&gt; cache -&gt; db
+3. deep dive       -&gt; sharding, caching, async queues, rate limiting
+4. trade-offs      -&gt; single points of failure, monitoring, cost">
+        <div class="snippet-head">
+          <h3><span class="n">#01</span> 4-Step Interview Framework</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Follow this exact structure in every system design round.</p>
+        <pre><code>1. Clarify Scope   -&gt; Functional + Non-functional (QPS, Latency, Availability)
+2. High-Level HLD  -&gt; Client -&gt; CDN -&gt; LB -&gt; API -&gt; Cache -&gt; DB
+3. Deep Dive       -&gt; Sharding, Caching, Async Queues, Rate Limiting
+4. Trade-offs      -&gt; Single points of failure, monitoring, cost</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="cache-aside pattern (redis) cut database read load by 80-95% for read-heavy endpoints. async function getprofile(id) {
+  const cached = await redis.get(`user:${id}`);
+  if (cached) return json.parse(cached);
+  const user = await db.users.findbyid(id);
+  await redis.set(`user:${id}`, json.stringify(user), { ex: 300 });
+  return user;
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#02</span> Cache-Aside Pattern (Redis)</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Cut database read load by 80-95% for read-heavy endpoints.</p>
+        <pre><code>async function getProfile(id) {
+  const cached = await redis.get(`user:${id}`);
+  if (cached) return JSON.parse(cached);
+  const user = await db.users.findById(id);
+  await redis.set(`user:${id}`, JSON.stringify(user), { EX: 300 });
+  return user;
+}</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="token bucket rate limiter protect apis from abuse while allowing short traffic bursts. // per user: capacity = 100 req, refill = 10 req/sec
+// 1. refill tokens based on elapsed time
+// 2. if tokens &gt;= 1: decrement &amp; allow (200)
+// 3. else: reject with http 429 too many requests">
+        <div class="snippet-head">
+          <h3><span class="n">#03</span> Token Bucket Rate Limiter</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Protect APIs from abuse while allowing short traffic bursts.</p>
+        <pre><code>// Per user: capacity = 100 req, refill = 10 req/sec
+// 1. Refill tokens based on elapsed time
+// 2. If tokens &gt;= 1: decrement &amp; allow (200)
+// 3. Else: reject with HTTP 429 Too Many Requests</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="database scaling ladder scale databases in order before jumping to complex sharding. step 1: add proper b-tree / composite indexes
+step 2: add redis caching for hot reads
+step 3: read replicas (separate read &amp; write traffic)
+step 4: vertical partitioning (split heavy columns)
+step 5: horizontal sharding (hash(user_id) % n shards)">
+        <div class="snippet-head">
+          <h3><span class="n">#04</span> Database Scaling Ladder</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Scale databases in order before jumping to complex sharding.</p>
+        <pre><code>Step 1: Add proper B-Tree / Composite Indexes
+Step 2: Add Redis Caching for hot reads
+Step 3: Read Replicas (separate read &amp; write traffic)
+Step 4: Vertical Partitioning (split heavy columns)
+Step 5: Horizontal Sharding (hash(user_id) % N shards)</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="cap theorem quick guide during a network partition (p), choose consistency (cp) or availability (ap). cp (banking, inventory) -&gt; postgresql, spanner, etcd
+ap (feeds, analytics)   -&gt; cassandra, dynamodb, dns
+note: network partitions always happen in distributed systems.">
+        <div class="snippet-head">
+          <h3><span class="n">#05</span> CAP Theorem Quick Guide</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">During a network partition (P), choose Consistency (CP) or Availability (AP).</p>
+        <pre><code>CP (Banking, Inventory) -&gt; PostgreSQL, Spanner, Etcd
+AP (Feeds, Analytics)   -&gt; Cassandra, DynamoDB, DNS
+Note: Network partitions always happen in distributed systems.</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="message queues (kafka / sqs) decouple slow work (emails, video encoding, ai jobs) from http responses. api server -&gt; push event to queue (5ms) -&gt; return 202 accepted
+worker pool -&gt; consume event -&gt; process + retry / dead-letter queue">
+        <div class="snippet-head">
+          <h3><span class="n">#06</span> Message Queues (Kafka / SQS)</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Decouple slow work (emails, video encoding, AI jobs) from HTTP responses.</p>
+        <pre><code>API Server -&gt; Push Event to Queue (5ms) -&gt; Return 202 Accepted
+Worker Pool -&gt; Consume Event -&gt; Process + Retry / Dead-Letter Queue</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="back-of-the-envelope numbers memorize these latency &amp; traffic numbers for fast capacity estimation. 1m daily active users ~ 12 avg qps (peak ~ 36-60 qps)
+l1 cache: 1 ns | ram: 100 ns | redis: 0.5 ms
+ssd read: 1 ms | same-dc network: 0.5 ms | cross-region: 80 ms">
+        <div class="snippet-head">
+          <h3><span class="n">#07</span> Back-of-the-Envelope Numbers</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Memorize these latency &amp; traffic numbers for fast capacity estimation.</p>
+        <pre><code>1M daily active users ~ 12 avg QPS (Peak ~ 36-60 QPS)
+L1 Cache: 1 ns | RAM: 100 ns | Redis: 0.5 ms
+SSD Read: 1 ms | Same-DC Network: 0.5 ms | Cross-Region: 80 ms</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="idempotency keys (payments) prevent double charges when clients retry timed-out post requests. // client sends header: idempotency-key: uuid-v4
+// server checks redis/db for key before charging.
+// if seen, return the stored original response.">
+        <div class="snippet-head">
+          <h3><span class="n">#08</span> Idempotency Keys (Payments)</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Prevent double charges when clients retry timed-out POST requests.</p>
+        <pre><code>// Client sends header: Idempotency-Key: uuid-v4
+// Server checks Redis/DB for key before charging.
+// If seen, return the stored original response.</code></pre>
+      </article></section>
+  <section class="faq-box"><h2>System Design Frequently Asked Questions</h2><details><summary>How should I structure a 45-minute System Design interview?</summary><p>Spend 5 min on requirements &amp; scale estimates, 10 min on high-level API + DB schema, 20 min on deep-dive bottlenecks (caching, sharding, queues), and 10 min on reliability &amp; trade-offs.</p></details><details><summary>When should I choose SQL vs NoSQL?</summary><p>Use SQL (PostgreSQL) for ACID transactions, financial ledgers, and complex joins. Use NoSQL (MongoDB/DynamoDB) for high-write flexible schemas, activity feeds, and horizontal sharding.</p></details></section>
+  <section class="rel-box">
+    <h2>Continue Mastering on StackRepo</h2>
+    <div class="rel-grid">
+      <a href="ai-llm-vault.html">AI &amp; LLM Engineering Vault &rarr;</a>
+      <a href="prompt-engineering-vault.html">Prompt Engineering Vault &rarr;</a>
+      <a href="dsa-vault.html">DSA Interview Patterns &rarr;</a>
+      <a href="../tools/ai-prompt-builder.html">Live AI Prompt Builder &rarr;</a>
+      <a href="../Roadmap/mern.html">MERN Stack Roadmap &rarr;</a>
+      <a href="../blog.html">All 17 Engineering Guides &rarr;</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="f-wrap"><div class="f-grid">
+    <div><a class="brand" href="../index.html" style="margin-bottom:10px;display:inline-flex"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a><p style="color:#94a3b8;font-size:.86rem;line-height:1.6">High-depth AI prompts, 20 coding cheatsheets, 4 free browser dev tools, and 10 interactive roadmaps.</p></div>
+    <div><h4>Top AI Guides</h4><ul>
+      <li><a href="../blog/best-ai-prompts-coding-students-2026.html">50 Best AI Prompts (2026)</a></li>
+      <li><a href="../blog/free-ai-tools-for-students-developers-2026.html">25 Free AI Tools (2026)</a></li>
+      <li><a href="../blog/rag-architecture-guide-2026.html">RAG Architecture Playbook</a></li>
+      <li><a href="../blog/mcp-server-tutorial-2026.html">MCP Server Tutorial</a></li>
+    </ul></div>
+    <div><h4>Top Cheatsheets</h4><ul>
+      <li><a href="../Cheatsheets/prompt-engineering-vault.html">Prompt Engineering</a></li>
+      <li><a href="../Cheatsheets/ai-llm-vault.html">AI &amp; LLM Vault</a></li>
+      <li><a href="../Cheatsheets/dsa-vault.html">DSA Patterns</a></li>
+      <li><a href="../Cheatsheets/system-design-vault.html">System Design</a></li>
+    </ul></div>
+    <div><h4>Free Live Tools</h4><ul>
+      <li><a href="../tools/ai-prompt-builder.html">AI Prompt Builder</a></li>
+      <li><a href="../tools/resume-ats-checker.html">ATS Resume Checker</a></li>
+      <li><a href="../tools/json-formatter.html">JSON &rarr; TypeScript</a></li>
+      <li><a href="../tools/jwt-decoder.html">JWT Decoder</a></li>
+    </ul></div>
+  </div><div class="f-bot"><span>&copy; 2026 STACK.REPO &bull; Built for Developers &amp; AI Engineers.</span><div><a href="../sitemap.xml" style="margin-right:14px">Sitemap</a><a href="../robots.txt">Robots</a></div></div></div></footer>
+<script>
+(function(){
+  const t=document.getElementById('menuToggle'),l=document.getElementById('navLinks');
+  if(t&&l){t.addEventListener('click',()=>l.classList.toggle('open'));l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>l.classList.remove('open')));}
+  const bar=document.getElementById('readBar');
+  if(bar){window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(h>0?(window.scrollY/h)*100:0)+'%';},{passive:true});}
+})();
+function copyBlock(btn){
+  const box=btn.closest('.code-box,.snippet-card,.prompt-item');
+  const el=box&&box.querySelector('code,pre,.prompt-body');
+  if(!el)return;
+  navigator.clipboard.writeText(el.innerText).then(()=>{
+    const old=btn.innerHTML;btn.innerHTML='<i class="fa-solid fa-check"></i> Copied';btn.classList.add('ok');
+    setTimeout(()=>{btn.innerHTML=old;btn.classList.remove('ok');},1500);
+  });
+}
+</script>
+<script>
+function filterVault(){
+  const q=(document.getElementById('vaultFilter').value||'').toLowerCase().trim();
+  const cards=document.querySelectorAll('#vaultGrid .snippet-card');
+  let shown=0;
+  cards.forEach(c=>{const ok=!q||c.dataset.search.includes(q);c.style.display=ok?'flex':'none';if(ok)shown++;});
+  document.getElementById('vCount').textContent=shown+' / '+cards.length+' shown';
+}
+</script>
+<script src="../javascript/global-search.js?v=7" defer></script>
+</body>
+</html>

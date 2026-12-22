@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Engineering Cheatsheet (2026): Copy-Paste AI Frameworks | STACK.REPO</title>
+  <meta name="description" content="Master Prompt Engineering for ChatGPT, Gemini, and Claude in 2026: CO-STAR framework, Few-Shot prompting, Chain-of-Thought, JSON output, debugging, and study prompts.">
+  <meta name="keywords" content="prompt engineering cheatsheet 2026, ChatGPT prompts for coding, Gemini prompt templates, CO-STAR prompt framework, few shot prompting, StackRepo">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://stackrepo.netlify.app/Cheatsheets/prompt-engineering-vault.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="StackRepo">
+  <meta property="og:title" content="Prompt Engineering Cheatsheet (2026): Copy-Paste AI Frameworks | STACK.REPO">
+  <meta property="og:description" content="Master Prompt Engineering for ChatGPT, Gemini, and Claude in 2026: CO-STAR framework, Few-Shot prompting, Chain-of-Thought, JSON output, debugging, and study prompts.">
+  <meta property="og:url" content="https://stackrepo.netlify.app/Cheatsheets/prompt-engineering-vault.html">
+  <meta property="og:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../images/fevicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    
+  :root{--bg:#030712;--surface:rgba(15,23,42,.72);--card:#0b1224;--border:rgba(148,163,184,.15);--cyan:#22d3ee;--blue:#3b82f6;--violet:#8b5cf6;--emerald:#10b981;--ink:#f8fafc;--muted:#94a3b8;--grad:linear-gradient(135deg,#22d3ee 0%,#3b82f6 52%,#8b5cf6 100%);--font-d:'Space Grotesk',system-ui,sans-serif;--font-b:'Inter',system-ui,sans-serif;--font-m:'JetBrains Mono',ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:var(--bg);color-scheme:dark}
+  body{font-family:var(--font-b);background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(56,189,248,.13),transparent 65%),var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  code,pre{font-family:var(--font-m)}
+  .read-bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:2000;transition:width .08s linear}
+  .navbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1140px,calc(100% - 24px));height:60px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;z-index:1000;border-radius:15px;background:rgba(7,13,27,.84);backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:0 12px 36px rgba(0,0,0,.45)}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-d);font-weight:700;font-size:1.08rem}
+  .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;color:#030712;font-size:.9rem}
+  .brand .accent{background:linear-gradient(110deg,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+  .nav-links a{padding:7px 12px;border-radius:8px;font-size:.86rem;font-weight:500;color:#cbd5e1;transition:.16s ease}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .nav-right{display:flex;align-items:center;gap:8px}
+  .mobile-menu-btn{display:none;width:36px;height:36px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#f8fafc;align-items:center;justify-content:center;cursor:pointer}
+  .sr-cmd-trigger{display:inline-flex!important;align-items:center;gap:7px;padding:6px 11px!important;border-radius:9px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(148,163,184,.22)!important;color:#e2e8f0!important;font-size:.78rem!important;font-weight:600!important;cursor:pointer}
+  .sr-cmd-trigger:hover{border-color:var(--cyan)!important;color:#fff!important}
+  .sr-cmd-kbd{background:#030712!important;color:#94a3b8!important;border:1px solid var(--border);padding:1px 5px!important;border-radius:5px!important;font-size:.66rem!important}
+  .site-footer{margin-top:64px;background:#02050d;border-top:1px solid var(--border);padding:46px 24px 28px}
+  .f-wrap{max-width:1120px;margin:0 auto}
+  .f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px}
+  .f-grid h4{font-family:var(--font-d);font-size:.92rem;color:#f8fafc;margin-bottom:10px}
+  .f-grid ul{list-style:none;display:grid;gap:8px}
+  .f-grid a{font-size:.86rem;color:var(--muted)}
+  .f-grid a:hover{color:var(--cyan)}
+  .f-bot{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.8rem;color:#64748b}
+  @media(max-width:780px){
+    .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px;border-radius:14px;background:rgba(7,13,27,.97);border:1px solid var(--border)}
+    .nav-links.open{display:flex}
+    .mobile-menu-btn{display:inline-flex}
+    .f-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:520px){.f-grid{grid-template-columns:1fr}}
+
+    .v-shell{max-width:1160px;margin:0 auto;padding:110px 20px 40px}
+    .v-hero{text-align:center;margin-bottom:26px}
+    .v-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);color:#67e8f9;font-size:.76rem;font-weight:700;margin-bottom:14px}
+    .v-hero h1{font-family:var(--font-d);font-size:clamp(2rem,4.2vw,3.1rem);margin-bottom:10px}
+    .v-hero p{max-width:700px;margin:0 auto;color:var(--muted)}
+    .v-tools{display:flex;gap:12px;align-items:center;margin:22px 0 18px}
+    .v-tools input{flex:1;padding:13px 16px;border-radius:12px;border:1px solid var(--border);background:rgba(15,23,42,.85);color:#f8fafc;font-size:.94rem;outline:none}
+    .v-tools input:focus{border-color:var(--cyan)}
+    .v-count{font-family:var(--font-m);font-size:.8rem;color:#67e8f9;white-space:nowrap}
+    .v-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+    .snippet-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;flex-direction:column;transition:.2s ease}
+    .snippet-card:hover{border-color:rgba(56,189,248,.45);transform:translateY(-2px)}
+    .snippet-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+    .snippet-head h3{font-family:var(--font-d);font-size:1.02rem;color:#f8fafc}
+    .n{color:var(--cyan);font-family:var(--font-m);margin-right:6px}
+    .snippet-desc{font-size:.88rem;color:var(--muted);margin-bottom:12px;line-height:1.55}
+    .snippet-card pre{margin:auto 0 0;padding:13px;border-radius:11px;background:#030712;border:1px solid rgba(148,163,184,.15);color:#e2e8f0;overflow:auto;font-size:.8rem;line-height:1.55}
+    .copy-btn{border:1px solid rgba(148,163,184,.25);background:rgba(255,255,255,.05);color:#e2e8f0;border-radius:8px;padding:5px 10px;font-size:.74rem;font-weight:700;cursor:pointer;white-space:nowrap}
+    .copy-btn:hover{border-color:var(--cyan);color:#fff}
+    .copy-btn.ok{background:#059669;border-color:#10b981;color:#fff}
+    .faq-box,.rel-box{margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px}
+    .faq-box h2,.rel-box h2{font-family:var(--font-d);font-size:1.25rem;margin-bottom:12px}
+    .faq-box details{border-top:1px solid var(--border);padding:12px 0}
+    .faq-box details:first-of-type{border-top:0}
+    .faq-box summary{font-weight:600;cursor:pointer;color:#f1f5f9}
+    .faq-box p{color:var(--muted);margin-top:8px;font-size:.92rem}
+    .rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+    .rel-grid a{padding:10px 14px;border-radius:10px;background:rgba(3,7,18,.65);border:1px solid var(--border);color:#7dd3fc;font-weight:600;font-size:.88rem}
+    .rel-grid a:hover{border-color:var(--cyan);color:#fff}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"TechArticle","headline":"Prompt Engineering Cheatsheet","description":"Master Prompt Engineering for ChatGPT, Gemini, and Claude in 2026: CO-STAR framework, Few-Shot prompting, Chain-of-Thought, JSON output, debugging, and study prompts.","dateModified":"2026-12-22","author":{"@type":"Organization","name":"StackRepo"},"publisher":{"@type":"Organization","name":"StackRepo","url":"https://stackrepo.netlify.app"},"url":"https://stackrepo.netlify.app/Cheatsheets/prompt-engineering-vault.html"},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://stackrepo.netlify.app/"},{"@type":"ListItem","position":2,"name":"Cheatsheets","item":"https://stackrepo.netlify.app/#vaults"},{"@type":"ListItem","position":3,"name":"Prompt Engineering Cheatsheet","item":"https://stackrepo.netlify.app/Cheatsheets/prompt-engineering-vault.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I use this Prompt Engineering cheatsheet for interviews and real projects?","acceptedAnswer":{"@type":"Answer","text":"Use the instant filter bar to locate patterns, copy snippets directly into your editor, and review edge cases before technical rounds."}},{"@type":"Question","name":"Is this Prompt Engineering cheatsheet updated for 2026?","acceptedAnswer":{"@type":"Answer","text":"Yes — all patterns reflect modern 2026 production best practices and are maintained continuously on StackRepo."}}]}
+  ]}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6FKLLHEF8E');</script>
+</head>
+<body>
+<div class="read-bar" id="readBar"></div>
+<header class="navbar">
+  <a class="brand" href="../index.html"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html#explore">AI &amp; Guides</a></li>
+    <li><a href="../tools.html">Free Tools</a></li>
+    <li><a href="../index.html#vaults">Cheatsheets</a></li>
+    <li><a href="../index.html#roadmaps">Roadmaps</a></li>
+    <li><a href="../free-projects.html">Projects</a></li>
+    <li><a href="../blog.html">All Articles</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-actions"></div>
+    <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+<main class="v-shell">
+  <header class="v-hero">
+    <span class="v-chip"><i class="fa-solid fa-wand-magic-sparkles"></i> STACK.REPO CHEATSHEET &bull; UPDATED 2026</span>
+    <h1>Prompt Engineering Cheatsheet</h1>
+    <p>Copy-paste prompt frameworks that get 10x better answers from ChatGPT, Gemini, and Claude.</p>
+  </header>
+  <div class="v-tools">
+    <input type="search" id="vaultFilter" placeholder="Instant filter Prompt Engineering snippets (type any keyword)..." oninput="filterVault()">
+    <span class="v-count" id="vCount">8 / 8 shown</span>
+  </div>
+  <section class="v-grid" id="vaultGrid">
+      <article class="snippet-card" data-search="co-star framework (all-purpose) context, objective, style, tone, audience, response format. context: i am a btech cse student building a mern saas.
+objective: design the mongodb schema for subscriptions.
+style: senior backend architect.
+tone: direct and practical.
+audience: intermediate developer.
+response: schema code + 3 indexing tips.">
+        <div class="snippet-head">
+          <h3><span class="n">#01</span> CO-STAR Framework (All-Purpose)</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Context, Objective, Style, Tone, Audience, Response format.</p>
+        <pre><code>Context: I am a BTech CSE student building a MERN SaaS.
+Objective: Design the MongoDB schema for subscriptions.
+Style: Senior backend architect.
+Tone: Direct and practical.
+Audience: Intermediate developer.
+Response: Schema code + 3 indexing tips.</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="few-shot prompting (exact pattern) give 2 input-output examples so the ai mirrors your exact format. convert feature requests into git commit messages:
+input: fixed login crash on safari -&gt; output: fix(auth): resolve safari cookie crash
+input: added dark mode button -&gt; output: feat(ui): add dark mode toggle
+input: sped up sql search -&gt; output:">
+        <div class="snippet-head">
+          <h3><span class="n">#02</span> Few-Shot Prompting (Exact Pattern)</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Give 2 input-output examples so the AI mirrors your exact format.</p>
+        <pre><code>Convert feature requests into Git commit messages:
+Input: Fixed login crash on Safari -&gt; Output: fix(auth): resolve Safari cookie crash
+Input: Added dark mode button -&gt; Output: feat(ui): add dark mode toggle
+Input: Sped up SQL search -&gt; Output:</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="chain-of-thought debugging force step-by-step root cause analysis before patching code. analyze this bug step by step:
+1. identify the exact line causing the issue.
+2. explain why it fails.
+3. provide the minimal fix with no unrelated refactors.
+[paste error + code]">
+        <div class="snippet-head">
+          <h3><span class="n">#03</span> Chain-of-Thought Debugging</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Force step-by-step root cause analysis before patching code.</p>
+        <pre><code>Analyze this bug step by step:
+1. Identify the exact line causing the issue.
+2. Explain WHY it fails.
+3. Provide the minimal fix with no unrelated refactors.
+[PASTE ERROR + CODE]</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="strict json extraction prompt extract structured data from unstructured resumes, emails, or articles. extract data from the text inside &lt;input&gt; tags.
+return only valid json matching:
+{ &quot;name&quot;: string, &quot;skills&quot;: string[], &quot;yearsexp&quot;: number }
+do not wrap in markdown backticks.
+&lt;input&gt;...&lt;/input&gt;">
+        <div class="snippet-head">
+          <h3><span class="n">#04</span> Strict JSON Extraction Prompt</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Extract structured data from unstructured resumes, emails, or articles.</p>
+        <pre><code>Extract data from the text inside &lt;input&gt; tags.
+Return ONLY valid JSON matching:
+{ &quot;name&quot;: string, &quot;skills&quot;: string[], &quot;yearsExp&quot;: number }
+Do not wrap in markdown backticks.
+&lt;input&gt;...&lt;/input&gt;</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="code review &amp; security audit catch xss, sql injection, n+1 queries, and race conditions before pr merge. act as a staff security engineer. review this code for:
+- auth/jwt flaws
+- input validation gaps
+- performance bottlenecks
+output a prioritized table: severity | line | fix.">
+        <div class="snippet-head">
+          <h3><span class="n">#05</span> Code Review &amp; Security Audit</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Catch XSS, SQL injection, N+1 queries, and race conditions before PR merge.</p>
+        <pre><code>Act as a Staff Security Engineer. Review this code for:
+- Auth/JWT flaws
+- Input validation gaps
+- Performance bottlenecks
+Output a prioritized table: Severity | Line | Fix.</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="feynman study prompt (learn anything) understand complex topics like redis, docker, or dp in 2 minutes. explain [topic] in 3 levels:
+1. simple real-world analogy (3 sentences)
+2. how it works under the hood (bullet points)
+3. one production code example + 2 interview questions.">
+        <div class="snippet-head">
+          <h3><span class="n">#06</span> Feynman Study Prompt (Learn Anything)</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Understand complex topics like Redis, Docker, or DP in 2 minutes.</p>
+        <pre><code>Explain [TOPIC] in 3 levels:
+1. Simple real-world analogy (3 sentences)
+2. How it works under the hood (bullet points)
+3. One production code example + 2 interview questions.</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="ats resume bullet upgrade turn weak project lines into high-impact quantified resume bullets. rewrite these 3 project bullets using the xyz formula (accomplished x as measured by y by doing z). keep each under 20 words and include mern/ai keywords:
+[paste bullets]">
+        <div class="snippet-head">
+          <h3><span class="n">#07</span> ATS Resume Bullet Upgrade</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Turn weak project lines into high-impact quantified resume bullets.</p>
+        <pre><code>Rewrite these 3 project bullets using the XYZ formula (Accomplished X as measured by Y by doing Z). Keep each under 20 words and include MERN/AI keywords:
+[PASTE BULLETS]</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="anti-hallucination grounding stop ai from making up fake apis or citations. answer strictly using the facts in &lt;context&gt;. if the answer is missing, reply exactly: 'not found in provided context.' never guess urls or package versions.">
+        <div class="snippet-head">
+          <h3><span class="n">#08</span> Anti-Hallucination Grounding</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Stop AI from making up fake APIs or citations.</p>
+        <pre><code>Answer strictly using the facts in &lt;context&gt;. If the answer is missing, reply exactly: 'Not found in provided context.' Never guess URLs or package versions.</code></pre>
+      </article></section>
+  <section class="faq-box"><h2>Prompt Engineering Frequently Asked Questions</h2><details><summary>How do I use this Prompt Engineering cheatsheet for interviews and real projects?</summary><p>Use the instant filter bar to locate patterns, copy snippets directly into your editor, and review edge cases before technical rounds.</p></details><details><summary>Is this Prompt Engineering cheatsheet updated for 2026?</summary><p>Yes — all patterns reflect modern 2026 production best practices and are maintained continuously on StackRepo.</p></details></section>
+  <section class="rel-box">
+    <h2>Continue Mastering on StackRepo</h2>
+    <div class="rel-grid">
+      <a href="ai-llm-vault.html">AI &amp; LLM Engineering Vault &rarr;</a>
+      <a href="prompt-engineering-vault.html">Prompt Engineering Vault &rarr;</a>
+      <a href="dsa-vault.html">DSA Interview Patterns &rarr;</a>
+      <a href="../tools/ai-prompt-builder.html">Live AI Prompt Builder &rarr;</a>
+      <a href="../Roadmap/mern.html">MERN Stack Roadmap &rarr;</a>
+      <a href="../blog.html">All 17 Engineering Guides &rarr;</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="f-wrap"><div class="f-grid">
+    <div><a class="brand" href="../index.html" style="margin-bottom:10px;display:inline-flex"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a><p style="color:#94a3b8;font-size:.86rem;line-height:1.6">High-depth AI prompts, 20 coding cheatsheets, 4 free browser dev tools, and 10 interactive roadmaps.</p></div>
+    <div><h4>Top AI Guides</h4><ul>
+      <li><a href="../blog/best-ai-prompts-coding-students-2026.html">50 Best AI Prompts (2026)</a></li>
+      <li><a href="../blog/free-ai-tools-for-students-developers-2026.html">25 Free AI Tools (2026)</a></li>
+      <li><a href="../blog/rag-architecture-guide-2026.html">RAG Architecture Playbook</a></li>
+      <li><a href="../blog/mcp-server-tutorial-2026.html">MCP Server Tutorial</a></li>
+    </ul></div>
+    <div><h4>Top Cheatsheets</h4><ul>
+      <li><a href="../Cheatsheets/prompt-engineering-vault.html">Prompt Engineering</a></li>
+      <li><a href="../Cheatsheets/ai-llm-vault.html">AI &amp; LLM Vault</a></li>
+      <li><a href="../Cheatsheets/dsa-vault.html">DSA Patterns</a></li>
+      <li><a href="../Cheatsheets/system-design-vault.html">System Design</a></li>
+    </ul></div>
+    <div><h4>Free Live Tools</h4><ul>
+      <li><a href="../tools/ai-prompt-builder.html">AI Prompt Builder</a></li>
+      <li><a href="../tools/resume-ats-checker.html">ATS Resume Checker</a></li>
+      <li><a href="../tools/json-formatter.html">JSON &rarr; TypeScript</a></li>
+      <li><a href="../tools/jwt-decoder.html">JWT Decoder</a></li>
+    </ul></div>
+  </div><div class="f-bot"><span>&copy; 2026 STACK.REPO &bull; Built for Developers &amp; AI Engineers.</span><div><a href="../sitemap.xml" style="margin-right:14px">Sitemap</a><a href="../robots.txt">Robots</a></div></div></div></footer>
+<script>
+(function(){
+  const t=document.getElementById('menuToggle'),l=document.getElementById('navLinks');
+  if(t&&l){t.addEventListener('click',()=>l.classList.toggle('open'));l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>l.classList.remove('open')));}
+  const bar=document.getElementById('readBar');
+  if(bar){window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(h>0?(window.scrollY/h)*100:0)+'%';},{passive:true});}
+})();
+function copyBlock(btn){
+  const box=btn.closest('.code-box,.snippet-card,.prompt-item');
+  const el=box&&box.querySelector('code,pre,.prompt-body');
+  if(!el)return;
+  navigator.clipboard.writeText(el.innerText).then(()=>{
+    const old=btn.innerHTML;btn.innerHTML='<i class="fa-solid fa-check"></i> Copied';btn.classList.add('ok');
+    setTimeout(()=>{btn.innerHTML=old;btn.classList.remove('ok');},1500);
+  });
+}
+</script>
+<script>
+function filterVault(){
+  const q=(document.getElementById('vaultFilter').value||'').toLowerCase().trim();
+  const cards=document.querySelectorAll('#vaultGrid .snippet-card');
+  let shown=0;
+  cards.forEach(c=>{const ok=!q||c.dataset.search.includes(q);c.style.display=ok?'flex':'none';if(ok)shown++;});
+  document.getElementById('vCount').textContent=shown+' / '+cards.length+' shown';
+}
+</script>
+<script src="../javascript/global-search.js?v=7" defer></script>
+</body>
+</html>

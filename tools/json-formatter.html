@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free JSON Formatter, Validator &amp; TypeScript Converter | STACK.REPO</title>
+  <meta name="description" content="Format, validate, minify JSON and instantly convert JSON objects to TypeScript interfaces online. 100% browser-based, fast, and private.">
+  <meta name="keywords" content="JSON formatter online, JSON validator, JSON to TypeScript interface, JSON beautifier, free dev tool, StackRepo">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://stackrepo.netlify.app/tools/json-formatter.html">
+  <link rel="icon" type="image/png" href="../images/fevicon.png">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/design-system.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .t-wrap{max-width:1160px;margin:0 auto;padding:120px 20px 64px}
+    .t-head{margin-bottom:20px}
+    .t-head h1{font-size:clamp(1.8rem,3.6vw,2.6rem);margin:8px 0}
+    .t-head p{color:#475569}
+    .t-bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+    .t-btn{border:1px solid #cbd5e1;background:#fff;color:#0f172a;padding:9px 14px;border-radius:10px;font-weight:700;cursor:pointer;font-size:.86rem}
+    .t-btn.primary{background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff;border:0}
+    .t-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .t-box{display:flex;flex-direction:column;gap:8px}
+    .t-box label{font-weight:700;font-size:.86rem;color:#334155}
+    .t-box textarea{width:100%;min-height:380px;padding:14px;border-radius:14px;border:1px solid #cbd5e1;background:#0b1120;color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-size:.86rem;line-height:1.55;resize:vertical}
+    .t-status{margin-top:10px;font-size:.88rem;font-weight:700}
+    .ok{color:#059669}.err{color:#dc2626}
+    @media(max-width:820px){.t-grid{grid-template-columns:1fr}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebApplication","name":"StackRepo JSON Formatter & TypeScript Converter","url":"https://stackrepo.netlify.app/tools/json-formatter.html","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6FKLLHEF8E');</script>
+</head>
+<body>
+  <nav class="nav">
+    <div class="logo-container" onclick="window.location.href='../index.html'" style="cursor:pointer"><i class="fa-brands fa-app-store logo-icon"></i><span class="logo-text">STACK<span class="highlight">.REPO</span></span></div>
+    <ul class="nav-menu">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="../tools.html">All Tools</a></li>
+      <li><a href="../Cheatsheets/typescript-vault.html">TypeScript Vault</a></li>
+      <li><a href="../Cheatsheets/js-vault.html">JS Vault</a></li>
+    </ul>
+    <div class="nav-actions"></div>
+  </nav>
+
+  <main class="t-wrap">
+    <div class="t-head">
+      <a href="../tools.html" style="color:#0284c7;font-weight:700;text-decoration:none;font-size:.86rem">&larr; Back to All Free Tools</a>
+      <h1>JSON Formatter, Validator &amp; TypeScript Converter</h1>
+      <p>Validate JSON, pretty-print or minify payloads, and generate clean TypeScript interfaces instantly — 100% private in your browser.</p>
+    </div>
+
+    <div class="t-bar">
+      <button class="t-btn primary" onclick="formatJson(2)">Format (2 spaces)</button>
+      <button class="t-btn" onclick="formatJson(0)">Minify</button>
+      <button class="t-btn" onclick="toTypeScript()">Generate TypeScript Interface</button>
+      <button class="t-btn" onclick="copyOut()">Copy Output</button>
+      <button class="t-btn" onclick="loadSample()">Load Sample</button>
+    </div>
+
+    <div class="t-grid">
+      <div class="t-box">
+        <label for="jsonIn">Input JSON</label>
+        <textarea id="jsonIn" spellcheck="false">{"id":101,"name":"StackRepo","active":true,"tags":["mern","ai","dsa"],"metrics":{"cheatsheets":19,"free":true}}</textarea>
+      </div>
+      <div class="t-box">
+        <label for="jsonOut">Output</label>
+        <textarea id="jsonOut" readonly spellcheck="false"></textarea>
+      </div>
+    </div>
+    <div id="status" class="t-status"></div>
+  </main>
+
+  <script>
+    const inp = document.getElementById('jsonIn');
+    const out = document.getElementById('jsonOut');
+    const st = document.getElementById('status');
+
+    function setStatus(msg, ok) { st.textContent = msg; st.className = 't-status ' + (ok ? 'ok' : 'err'); }
+
+    function formatJson(spaces) {
+      try {
+        const parsed = JSON.parse(inp.value);
+        out.value = spaces ? JSON.stringify(parsed, null, spaces) : JSON.stringify(parsed);
+        setStatus('Valid JSON (' + out.value.length + ' chars)', true);
+      } catch (e) { setStatus('Invalid JSON: ' + e.message, false); }
+    }
+
+    function inferType(val) {
+      if (val === null) return 'null';
+      if (Array.isArray(val)) return val.length ? inferType(val[0]) + '[]' : 'unknown[]';
+      if (typeof val === 'object') {
+        return '{\n' + Object.entries(val).map(([k, v]) => `  ${k}: ${inferType(v).replace(/\n/g, '\n  ')};`).join('\n') + '\n}';
+      }
+      return typeof val;
+    }
+
+    function toTypeScript() {
+      try {
+        const parsed = JSON.parse(inp.value);
+        out.value = 'export interface RootObject ' + inferType(parsed);
+        setStatus('Generated TypeScript interface successfully!', true);
+      } catch (e) { setStatus('Invalid JSON: ' + e.message, false); }
+    }
+
+    function copyOut() {
+      if (!out.value) return;
+      navigator.clipboard.writeText(out.value).then(() => setStatus('Copied output to clipboard!', true));
+    }
+
+    function loadSample() {
+      inp.value = JSON.stringify({ user: { id: 'u_42', role: 'engineer', verified: true }, skills: ['React', 'Node.js', 'AI'], score: 96.5 });
+      formatJson(2);
+    }
+
+    formatJson(2);
+  </script>
+  <script src="../javascript/Script.js" defer></script>
+  <script src="../javascript/global-search.js" defer></script>
+</body>
+</html>

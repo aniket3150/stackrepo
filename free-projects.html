@@ -1,0 +1,672 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Projects | Stack.Repo</title>
+    <link rel="icon" type="image/png" href="images/fevicon.png">
+    <meta name="description" content="Download free beginner-friendly and intermediate web development projects from StackRepo with practical source code and implementation references.">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <link rel="canonical" href="https://stackrepo.netlify.app/free-projects.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="STACK.REPO">
+    <meta property="og:title" content="Free Projects | Stack.Repo">
+    <meta property="og:description" content="Download free beginner-friendly and intermediate web development projects from StackRepo with practical source code and implementation references.">
+    <meta property="og:url" content="https://stackrepo.netlify.app/free-projects.html">
+    <meta property="og:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Free Projects | Stack.Repo">
+    <meta name="twitter:description" content="Download free beginner-friendly and intermediate web development projects from StackRepo with practical source code and implementation references.">
+    <meta name="twitter:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/design-system.css">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Baskervville+SC&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           FREE PROJECTS (Compact Grid View)
+           ========================================= */
+        
+        /* Header Area */
+        .page-header {
+            padding: 130px 5% 40px;
+            text-align: center;
+            background: linear-gradient(180deg, #f0f9ff 0%, var(--bg-main) 100%);
+        }
+        
+        .page-header h1 {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .page-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* Grid Container */
+        .project-grid-section {
+            padding: 20px 5% 80px;
+        }
+        
+        .grid-container {
+            max-width: 1200px; /* Wide enough for 3 columns */
+            margin: 0 auto;
+            display: grid;
+            /* Auto-fit creates columns based on screen size */
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px; /* Tighter spacing between cards */
+        }
+        
+        /* Individual Grid Card */
+        .grid-item {
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px; /* Slightly tighter curves */
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+        }
+        
+        .grid-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(2, 132, 199, 0.1);
+            border-color: rgba(2, 132, 199, 0.3);
+        }
+        
+        /* Image Area - Compact */
+        .grid-img {
+            width: 100%;
+            height: 180px; /* Reduced height to save vertical space */
+            position: relative;
+        }
+        
+        .grid-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .grid-item:hover .grid-img img {
+            transform: scale(1.05); /* Subtle zoom */
+        }
+
+        .badge-free {
+            position: absolute; 
+            top: 12px; 
+            right: 12px; 
+            background: #22c55e; 
+            color: white; 
+            padding: 4px 10px; 
+            border-radius: 6px; 
+            font-weight: 800; 
+            font-size: 0.75rem;
+            z-index: 10;
+            box-shadow: 0 4px 10px rgba(34, 197, 94, 0.3);
+        }
+        
+        /* Content Area */
+        .grid-content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        
+        .grid-text h3 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem; /* Professional size */
+            color: var(--secondary);
+            margin-bottom: 8px;
+        }
+        
+        .grid-text p {
+            color: var(--text-muted);
+            font-size: 0.9rem; /* Smaller text for compact look */
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        
+        /* Compact Tags */
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 20px;
+            margin-top: auto; /* Pushes to bottom */
+        }
+
+        .tech-tags span {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            background: #f8fafc;
+            border-radius: 12px;
+            color: var(--text-main);
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+        }
+        
+        /* Button Group layout */
+        .grid-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .grid-actions .live-btn, 
+        .grid-actions .download-btn-card {
+            flex: 1;
+            padding: 10px 0;
+            font-size: 0.85rem;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .live-btn {
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .live-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .download-btn-card {
+            background: var(--primary);
+            color: white;
+        }
+
+        .download-btn-card:hover {
+            background: #0369a1;
+            transform: translateY(-2px);
+        }
+        
+        /* =========================================
+           MOBILE RESPONSIVE
+           ========================================= */
+        /* =========================================
+           MOBILE RESPONSIVE (Ultra-Compact View)
+           ========================================= */
+        @media screen and (max-width: 768px) {
+            /* 1. Shrink Header Area */
+            .page-header {
+                padding: 100px 5% 20px;
+            }
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            .page-header p {
+                font-size: 0.9rem;
+            }
+            
+            /* 2. Tighter Grid Spacing */
+            .grid-container {
+                grid-template-columns: 1fr; 
+                gap: 15px; /* Less space between cards */
+            }
+            
+            /* 3. Drastically Smaller Images */
+            .grid-img {
+                height: 120px; /* Reduced from 200px */
+            }
+
+            .badge-free {
+                padding: 3px 8px;
+                font-size: 0.65rem;
+                top: 8px; right: 8px;
+            }
+            
+            /* 4. Tighter Content & Text Truncation */
+            .grid-content {
+                padding: 12px 15px; /* Less empty white space */
+            }
+            
+            .grid-text h3 {
+                font-size: 1.1rem;
+                margin-bottom: 4px;
+            }
+            
+            /* PRO-TIP: Hide extra text to keep all cards exactly the same height */
+            .grid-text p {
+                font-size: 0.8rem;
+                margin-bottom: 8px;
+                display: -webkit-box;
+                -webkit-box-orient: vertical;
+                overflow: hidden;
+            }
+            
+            /* 5. Smaller Tech Tags */
+            .tech-tags {
+                gap: 2px;
+                margin-bottom: 10px;
+            }
+            
+            .tech-tags span {
+                font-size: 0.65rem;
+                padding: 3px 5px;
+            }
+            
+            /* 6. Slimmer Buttons */
+            .grid-actions {
+                gap: 5px;
+            }
+            
+            .grid-actions .live-btn, 
+            .grid-actions .download-btn-card {
+                padding: 6px 0; /* Thinner buttons */
+                font-size: 0.75rem; /* Smaller text */
+                border-radius: 6px;
+            }
+        }
+    </style>
+<style id="global-transition-style">
+  .global-transition-footer {
+    margin-top: 48px;
+    background: linear-gradient(145deg, #0f172a 0%, #111827 55%, #1e293b 100%);
+    color: #e2e8f0;
+    border-top: 1px solid rgba(148,163,184,0.25);
+  }
+  .gtf-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 42px 20px 22px;
+  }
+  .gtf-top {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 20px;
+  }
+  .gtf-brand h3 {
+    margin: 0 0 10px;
+    font-size: 1.25rem;
+    color: #f8fafc;
+    letter-spacing: 0.5px;
+  }
+  .gtf-brand p {
+    margin: 0 0 12px;
+    color: #94a3b8;
+    line-height: 1.65;
+    font-size: 0.92rem;
+  }
+  .gtf-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gtf-pill {
+    font-size: 0.72rem;
+    background: rgba(14,165,233,0.18);
+    color: #bae6fd;
+    border: 1px solid rgba(56,189,248,0.35);
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-weight: 700;
+  }
+  .gtf-col h4 {
+    margin: 0 0 10px;
+    font-size: 0.98rem;
+    color: #f8fafc;
+  }
+  .gtf-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .gtf-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    transition: 0.18s ease;
+  }
+  .gtf-links a:hover {
+    color: #67e8f9;
+    transform: translateX(3px);
+    display: inline-block;
+  }
+  .gtf-bottom {
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(148,163,184,0.35);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .gtf-bottom p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.82rem;
+  }
+  .gtf-mini a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.82rem;
+    margin-right: 14px;
+  }
+  .gtf-mini a:hover { color: #67e8f9; }
+  @media (max-width: 980px) {
+    .gtf-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 620px) {
+    .gtf-top { grid-template-columns: 1fr; }
+    .gtf-wrap { padding: 34px 16px 20px; }
+  }
+</style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": "Free Projects | Stack.Repo",
+      "description": "Download free beginner-friendly and intermediate web development projects from StackRepo with practical source code and implementation references.",
+      "url": "https://stackrepo.netlify.app/free-projects.html",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "STACK.REPO",
+        "url": "https://stackrepo.netlify.app/"
+      }
+    }
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-6FKLLHEF8E');
+    </script>
+</head>
+<body>
+
+    <nav class="nav">
+            <div class="logo-container" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <i class="fa-brands fa-app-store logo-icon"></i>
+                <span class="logo-text">STACK<span class="highlight">.REPO</span></span>
+            </div>
+
+            <div class="mobile-controls">
+                <a href="blog.html" class="mobile-vault-btn">
+                    <i class="fa-solid fa-fire"></i> <span class="btn-text">Vault</span>
+                </a>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+
+            <ul class="nav-menu">
+                <li><a href="index.html#Home">Home</a></li>
+                                <li><a href="index.html#start-here-roadmap">Start Here</a></li>
+                                
+                
+                <li class="dropdown">
+                    <a href="#" class="dropbtn">
+                        Cheatsheets <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-content roadmap-grid">
+                        <div class="roadmap-col">
+                            <a href="Cheatsheets/html-vault.html" class="drop-item small-item"><i class="fa-brands fa-html5 roadmap-icon" style="color: #e34c26;"></i> HTML5</a>
+                            <a href="Cheatsheets/css-vault.html" class="drop-item small-item"><i class="fa-brands fa-css3-alt roadmap-icon" style="color: #264de4;"></i> CSS3</a>
+                            <a href="Cheatsheets/js-vault.html" class="drop-item small-item"><i class="fa-brands fa-js roadmap-icon" style="color: #f7df1e;"></i> JavaScript</a>
+                            <a href="Cheatsheets/react-vault.html" class="drop-item small-item"><i class="fa-brands fa-react roadmap-icon" style="color: #61dbfb;"></i> React JS</a>
+                            <a href="Cheatsheets/typescript-vault.html" class="drop-item small-item"><i class="fa-solid fa-code roadmap-icon" style="color: #3178c6;"></i> TypeScript</a>
+                            <a href="Cheatsheets/nextjs-vault.html" class="drop-item small-item"><i class="fa-solid fa-layer-group roadmap-icon" style="color: #0f172a;"></i> Next.js</a>
+                        </div>
+                        <div class="roadmap-col">
+                            <a href="Cheatsheets/node-vault.html" class="drop-item small-item"><i class="fa-brands fa-node-js roadmap-icon" style="color: #68a063;"></i> Node.js</a>
+                            <a href="Cheatsheets/express-vault.html" class="drop-item small-item"><i class="fa-solid fa-server roadmap-icon" style="color: #0f172a;"></i> Express.js</a>
+                            <a href="Cheatsheets/mongodb-vault.html" class="drop-item small-item"><i class="fa-solid fa-database roadmap-icon" style="color: #47a248;"></i> MongoDB</a>
+                            <a href="Cheatsheets/git-vault.html" class="drop-item small-item"><i class="fa-brands fa-git-alt roadmap-icon" style="color: #f1502f;"></i> Git & GitHub</a>
+                            <a href="Cheatsheets/sql-vault.html" class="drop-item small-item"><i class="fa-solid fa-table roadmap-icon" style="color: #00758f;"></i> SQL Queries</a>
+                            <a href="Cheatsheets/docker-vault.html" class="drop-item small-item"><i class="fa-brands fa-docker roadmap-icon" style="color: #0284c7;"></i> Docker</a>
+                            <a href="Cheatsheets/dsa-vault.html" class="drop-item small-item"><i class="fa-solid fa-diagram-project roadmap-icon" style="color: #7c3aed;"></i> DSA Patterns</a>
+                            <a href="Cheatsheets/ai-llm-vault.html" class="drop-item small-item"><i class="fa-solid fa-brain roadmap-icon" style="color: #06b6d4;"></i> AI &amp; LLMs</a>
+                            <a href="Cheatsheets/python-ai-vault.html" class="drop-item small-item"><i class="fa-brands fa-python roadmap-icon" style="color: #2563eb;"></i> Python AI</a>
+                            <a href="Cheatsheets/system-design-vault.html" class="drop-item small-item"><i class="fa-solid fa-sitemap roadmap-icon" style="color: #059669;"></i> System Design</a>
+                        </div>
+                    </div>
+                </li>        
+                
+                <li class="dropdown">
+                    <a href="#dropbtn" class="dropbtn">
+                        Career Roadmap <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-content roadmap-grid">
+                        <div class="roadmap-col">
+                            <a href="Roadmap/data-scientist.html" class="drop-item small-item"><i class="fa-solid fa-chart-pie roadmap-icon"></i> Data Scientist</a>
+                            <a href="Roadmap/ai-engineer.html" class="drop-item small-item"><i class="fa-solid fa-brain roadmap-icon"></i> AI Engineer</a>
+                            <a href="Roadmap/data-analyst.html" class="drop-item small-item"><i class="fa-solid fa-magnifying-glass-chart roadmap-icon"></i> Data Analyst</a>
+                            <a href="Roadmap/frontend.html" class="drop-item small-item"><i class="fa-solid fa-code roadmap-icon"></i> Front End Dev</a>
+                            <a href="Roadmap/mern.html" class="drop-item small-item"><i class="fa-brands fa-react roadmap-icon"></i> MERN Stack</a>
+                        </div>
+                        <div class="roadmap-col">
+                            <a href="Roadmap/java-fullstack.html" class="drop-item small-item"><i class="fa-brands fa-java roadmap-icon"></i> Java Full Stack</a>
+                            <a href="Roadmap/devops.html" class="drop-item small-item"><i class="fa-solid fa-infinity roadmap-icon"></i> DevOps</a>
+                            <a href="Roadmap/software-architect.html" class="drop-item small-item"><i class="fa-solid fa-sitemap roadmap-icon"></i> Software Architect</a>
+                            <a href="Roadmap/sde.html" class="drop-item small-item"><i class="fa-solid fa-laptop-code roadmap-icon"></i> SDE</a>
+                            <a href="Roadmap/cyber-security.html" class="drop-item small-item"><i class="fa-solid fa-shield-halved roadmap-icon"></i> Cyber Security</a>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="dropdown">
+                    <a href="index.html#projects-section" class="dropbtn">
+                        Projects <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="index.html#mini-projects" class="drop-item">
+                            <div class="icon-box paid"><i class="fa-solid fa-crown"></i></div>
+                            <div class="text-box"><span class="title">Premium Projects</span><span class="desc">Buy Source Code</span></div>
+                        </a>
+                        <a href="index.html#projects-section" class="drop-item">
+                            <div class="icon-box free"><i class="fa-solid fa-gift"></i></div>
+                            <div class="text-box"><span class="title">Free Resources</span><span class="desc">Get for Free</span></div>
+                        </a>
+                    </div>
+                </li>
+
+                                                <li><a href="index.html#contact-section">Contact</a></li>
+
+                <li class="nav-item desktop-vault-only">
+                    <a href="blog.html" class="nav-link blog-link">
+                        <span class="trending-badge">
+                            <i class="fa-solid fa-fire"></i> Trending
+                        </span>
+                        Engineering Vault
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-actions"></div>
+        </nav>
+
+        <header class="page-header">
+        <h1>Open Source <span class="highlight-free" style="color: var(--primary); font-weight: bold;">Projects</span></h1>
+        <p>A collection of free, practical web development projects for students and developers. Explore live demos, study the code, and build your portfolio.</p>
+    </header>
+
+    <section class="project-grid-section">
+        <div class="grid-container">
+
+            <div class="grid-item">
+                <div class="grid-img">
+                    <div class="badge-free">FREE</div>
+                    <img src="images/project-1-1.png" alt="Fashion Store E-Commerce Interface" loading="lazy">
+                </div>
+                <div class="grid-content">
+                    <div class="grid-text">
+                        <h3>Fashion Store E-Commerce</h3>
+                        <p>A responsive shopping platform with product catalog, cart logic, and clean checkout layout. Ideal for practicing DOM state and responsive CSS.</p>
+                    </div>
+                    <div class="tech-tags">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="grid-actions">
+                        <a href="https://gilded-biscochitos-7074e6.netlify.app/" target="_blank" rel="noopener noreferrer" class="live-btn"><i class="fa-solid fa-eye"></i> Live Demo</a>
+                        <a href="downloads/Online Shopping Website.zip" download class="download-btn-card"><i class="fa-solid fa-download"></i> Source Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-item">
+                <div class="grid-img">
+                    <div class="badge-free">FREE</div>
+                    <img src="images/project-2.jpg" alt="Power Gym Fitness Tracking Website" loading="lazy">
+                </div>
+                <div class="grid-content">
+                    <div class="grid-text">
+                        <h3>Power Gym &amp; Fitness Tracker</h3>
+                        <p>Modern multi-page fitness website featuring workout day schedules, membership tiers, and responsive landing layout.</p>
+                    </div>
+                    <div class="tech-tags">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="grid-actions">
+                        <a href="downloads/Fitness tracking website/index.html" target="_blank" rel="noopener noreferrer" class="live-btn"><i class="fa-solid fa-eye"></i> Live Demo</a>
+                        <a href="downloads/Fitness tracking website.zip" download class="download-btn-card"><i class="fa-solid fa-download"></i> Source Code</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-item">
+                <div class="grid-img">
+                    <div class="badge-free">FREE</div>
+                    <img src="images/project-3.jpg" alt="Travel Journey Web App" loading="lazy">
+                </div>
+                <div class="grid-content">
+                    <div class="grid-text">
+                        <h3>Travel Journey App</h3>
+                        <p>Interactive destination explorer and travel journey planner built with modular HTML, CSS, and vanilla JavaScript.</p>
+                    </div>
+                    <div class="tech-tags">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="grid-actions">
+                        <a href="FreeProjects/Travel-Journey-App/index.html" target="_blank" rel="noopener noreferrer" class="live-btn"><i class="fa-solid fa-eye"></i> Live Demo</a>
+                        <a href="index.html#starter-kit" class="download-btn-card"><i class="fa-solid fa-rocket"></i> Get Guide</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-item">
+                <div class="grid-img">
+                    <div class="badge-free">FREE</div>
+                    <img src="images/food_del_project.png" alt="MERN Food Delivery Blueprint" loading="lazy">
+                </div>
+                <div class="grid-content">
+                    <div class="grid-text">
+                        <h3>Food Delivery &amp; MERN Blueprint</h3>
+                        <p>Step-by-step full-stack architecture, database schemas, and interview prep kit for building a production MERN project.</p>
+                    </div>
+                    <div class="tech-tags">
+                        <span>MongoDB</span>
+                        <span>Express</span>
+                        <span>React</span>
+                        <span>Node.js</span>
+                    </div>
+                    <div class="grid-actions">
+                        <a href="Roadmap/mern.html" class="live-btn"><i class="fa-solid fa-sitemap"></i> Roadmap</a>
+                        <a href="index.html#starter-kit" class="download-btn-card"><i class="fa-solid fa-gift"></i> Starter Kit</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="javascript/Script.js" defer></script>
+<footer id="global-transition-footer" class="global-transition-footer">
+  <div class="gtf-wrap">
+    <div class="gtf-top">
+      <div class="gtf-brand">
+        <h3>STACK.REPO</h3>
+        <p>Learn faster with practical development resources. Use quick transitions below to move one-to-one across projects, cheatsheets, and roadmap tracks.</p>
+        <div class="gtf-pills">
+          <span class="gtf-pill">MERN Projects</span>
+          <span class="gtf-pill">Cheatsheets</span>
+          <span class="gtf-pill">Career Roadmaps</span>
+        </div>
+      </div>
+
+      <div class="gtf-col">
+        <h4>Core Pages</h4>
+        <ul class="gtf-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="free-projects.html">Free Projects</a></li>
+          <li><a href="blog.html">Engineering Vault</a></li>
+          <li><a href="index.html#projects-section">Project Store</a></li>
+          <li><a href="index.html#contact-section">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="gtf-col">
+        <h4>Cheatsheets</h4>
+        <ul class="gtf-links">
+          <li><a href="Cheatsheets/html-vault.html">HTML</a></li>
+          <li><a href="Cheatsheets/css-vault.html">CSS</a></li>
+          <li><a href="Cheatsheets/js-vault.html">JavaScript</a></li>
+          <li><a href="Cheatsheets/react-vault.html">React</a></li>
+          <li><a href="Cheatsheets/node-vault.html">Node.js</a></li>
+          <li><a href="Cheatsheets/express-vault.html">Express.js</a></li>
+          <li><a href="Cheatsheets/mongodb-vault.html">MongoDB</a></li>
+          <li><a href="Cheatsheets/git-vault.html">Git & GitHub</a></li>
+          <li><a href="Cheatsheets/sql-vault.html">SQL</a></li>
+        </ul>
+      </div>
+
+      <div class="gtf-col">
+        <h4>Career Roadmaps</h4>
+        <ul class="gtf-links">
+          <li><a href="Roadmap/frontend.html">Frontend Developer</a></li>
+          <li><a href="Roadmap/mern.html">MERN Stack</a></li>
+          <li><a href="Roadmap/java-fullstack.html">Java Full Stack</a></li>
+          <li><a href="Roadmap/devops.html">DevOps</a></li>
+          <li><a href="Roadmap/data-analyst.html">Data Analyst</a></li>
+          <li><a href="Roadmap/data-scientist.html">Data Scientist</a></li>
+          <li><a href="Roadmap/ai-engineer.html">AI Engineer</a></li>
+          <li><a href="Roadmap/sde.html">SDE</a></li>
+          <li><a href="Roadmap/software-architect.html">Software Architect</a></li>
+          <li><a href="Roadmap/cyber-security.html">Cyber Security</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="gtf-bottom">
+      <p>&copy; 2026 STACK.REPO. Built for developer growth with practical, transition-friendly learning pages.</p>
+      <div class="gtf-mini">
+        <a href="sitemap.xml">Sitemap</a>
+        <a href="robots.txt">Robots</a>
+        <a href="index.html#about-section">About</a>
+      </div>
+    </div>
+  </div>
+</footer>
+    <script src="javascript/global-search.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+

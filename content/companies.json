@@ -1,0 +1,211 @@
+[
+  {
+    "slug": "tcs-nqt-digital-prime-guide",
+    "company": "TCS (Ninja / Digital / Prime)",
+    "category": "Service & Super-Dream",
+    "badge": "Mass + Super-Dream",
+    "packageRange": "₹3.36 – ₹9.0+ LPA",
+    "hiringMode": "TCS NQT Off-Campus & On-Campus",
+    "difficulty": "Easy to Medium",
+    "roundsCount": "2 Main Rounds (NQT + Panel Interview)",
+    "bestFor": "Final Year (Tier-2/3 Backup + Prime Upgrade)",
+    "title": "TCS NQT, Digital & Prime Placement Process & Interview Guide (2026)",
+    "description": "Complete 2026 TCS NQT guide for Tier-2 & Tier-3 students: Ninja vs Digital vs Prime syllabus, coding cutoff, real TR/MR/HR interview questions, and preparation roadmap.",
+    "keywords": "TCS NQT 2026 syllabus, TCS Prime interview questions, TCS Digital coding questions, TCS Ninja vs Digital vs Prime, Tier 3 placement TCS, StackRepo",
+    "intro": "TCS NQT is the single largest national gateway for Tier-2 and Tier-3 final-year students in India. Cracking 2 out of 2 coding questions in the Advanced section directly upgrades your offer from Ninja (₹3.36 LPA) to Digital (₹7 LPA) or Prime (₹9+ LPA) — regardless of your college tier.",
+    "rounds": [
+      { "name": "Round 1: Foundation + Advanced NQT Exam (190 mins)", "format": "Online Proctored Test (Aptitude + Reasoning + 2 Coding Qs)", "focus": "Numerical Ability, Verbal, Logical Reasoning + 1 Easy Array/String Q (25 min) + 1 Medium Array/DP/Math Q (65 min).", "tip": "To qualify for Digital/Prime, you MUST clear the Foundation sectional cutoffs AND pass most hidden test cases on both coding questions." },
+      { "name": "Round 2: Technical + Managerial + HR Interview (30–45 mins)", "format": "Single Combined Panel (TR + MR + HR)", "focus": "Resume deep dive (2 projects), OOPs, DBMS/SQL joins, OS basics, 1 live coding dry run, and Prime-level system/cloud questions.", "tip": "Prime interviewers grill your final-year project architecture and ask why you chose MongoDB vs SQL or JWT vs Sessions." }
+    ],
+    "questions": [
+      { "q": "What is the exact coding difference between Ninja, Digital, and Prime shortlisting?", "a": "Clearing Foundation aptitude + 0–1 partial coding usually maps to Ninja. Solving 1 full + 1 partial coding maps to Digital (~₹7 LPA). Solving BOTH coding questions cleanly with strong Advanced Aptitude scores unlocks Prime (~₹9+ LPA)." },
+      { "q": "Common TCS Coding Archetype: Subarray Sum / Array Rotation / String Frequency", "a": "TCS loves clean input-parsing problems on Arrays, Prefix Sum, HashMaps, Number Theory (primes/GCD), and Matrix traversals. Practice Problems #01–#18 on StackRepo's 50 DSA Sheet." },
+      { "q": "SQL Question: Write a query to find the 2nd highest salary in each department.", "a": "Use DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) inside a CTE and filter WHERE rnk = 2. Avoid naive LIMIT 1 OFFSET 1 when asked per department." },
+      { "q": "OOPs Trap: Difference between Overloading vs Overriding & Abstract Class vs Interface?", "a": "Overloading is compile-time polymorphism (same name, different params). Overriding is runtime polymorphism (child replaces parent method). Interfaces define capabilities/contracts; abstract classes share partial state + base implementation." },
+      { "q": "HR Trap: Are you comfortable with relocation, night shifts, and any tech stack?", "a": "Answer positively and pragmatically ('Yes, I am flexible with location and eager to learn whichever tech stack the team uses') — rigid refusals frequently trigger silent HR rejections." }
+    ],
+    "tierTips": [
+      "Practice reading raw stdin/stdout carefully in C++/Java/Python — TCS NQT compiler does NOT always give pre-written LeetCode function signatures!",
+      "Keep 2 deployed full-stack or AI projects on your resume with real live URLs — 70% of Prime interview discussion revolves around your own projects.",
+      "Do NOT ignore Quantitative Aptitude (Percentages, Time & Work, Permutations, Probability) — many strong coders get rejected by Foundation sectional cutoff."
+    ],
+    "faqs": [
+      { "q": "Can Tier-3 college students get TCS Prime (₹9+ LPA)?", "a": "Yes! TCS NQT is completely college-agnostic. Your Advanced Aptitude + 2/2 Coding performance and strong project/SQL interview decide Prime selection." },
+      { "q": "How many days are enough to prepare for TCS Digital/Prime?", "a": "45–60 focused days: 30 min daily aptitude + Top 25 Easy/Medium DSA problems + SQL Joins/Window Functions + thorough revision of your 2 resume projects." }
+    ]
+  },
+  {
+    "slug": "infosys-sp-dse-placement-guide",
+    "company": "Infosys (SP & DSE)",
+    "category": "Service & Super-Dream",
+    "badge": "HackWithInfy / Off-Campus",
+    "packageRange": "₹6.25 – ₹9.5+ LPA",
+    "hiringMode": "HackWithInfy + SP/DSE Off-Campus Test",
+    "difficulty": "Medium to Hard (Coding-Heavy)",
+    "roundsCount": "2 Rounds (3-Question Coding OA + Tech/HR)",
+    "bestFor": "3rd Year (HackWithInfy) & Final Year Strong Coders",
+    "title": "Infosys SP & DSE (HackWithInfy) Placement Process & Coding Guide (2026)",
+    "description": "Complete guide to cracking Infosys Specialist Programmer (₹9.5 LPA) and Digital Specialist Engineer (₹6.25 LPA) from Tier-2/3 colleges: coding OA pattern, DP/Graph topics, and interview questions.",
+    "keywords": "Infosys SP interview questions 2026, Infosys DSE coding questions, HackWithInfy preparation guide, Specialist Programmer syllabus, StackRepo",
+    "intro": "Infosys Specialist Programmer (SP — ₹9.5 LPA) and DSE (₹6.25 LPA) via HackWithInfy or off-campus tests are among the best purely merit-based Super-Dream offers accessible to Tier-2 and Tier-3 students — zero aptitude test, 100% pure DSA & engineering skill.",
+    "rounds": [
+      { "name": "Round 1: 3-Question Online Coding Exam (180 mins)", "format": "1 Easy-Medium + 1 Medium-Hard + 1 Hard (Greedy, Graphs, DP, Bitmask)", "focus": "Heavy emphasis on Dynamic Programming, Binary Search on Answer, Trees/Graphs, and Greedy optimization.", "tip": "Solving 1.5–2 questions cleanly gets DSE; solving 2.2–3 questions unlocks the SP interview!" },
+      { "name": "Round 2: Technical + Behavioral Interview (45–60 mins)", "format": "1-on-1 Live Coding + CS Core + Project Deep Dive", "focus": "Re-explaining your OA solution, 1–2 live DSA problems (Trees/DP), DBMS normalization & transactions, OS concurrency, and live project Q&A.", "tip": "Always be ready to dry-run the exact code you submitted in Round 1 and analyze its Big-O complexity." }
+    ],
+    "questions": [
+      { "q": "What topics dominate Infosys SP coding rounds?", "a": "Unlike TCS, Infosys SP leans strongly toward 1D/2D Dynamic Programming (Knapsack, LIS, Grid DP), Greedy + Sorting, Binary Search on Answer, and Graph BFS/Dijkstra." },
+      { "q": "Explain ACID properties in DBMS with a real banking transfer example.", "a": "Atomicity (debit + credit succeed or rollback together), Consistency (constraints/balances remain valid), Isolation (concurrent transfers don't corrupt balances), Durability (committed txn survives power crash via WAL)." },
+      { "q": "Difference between Process vs Thread and Deadlock 4 necessary conditions?", "a": "Processes have isolated memory spaces; threads share heap memory inside a process. Deadlock requires Mutual Exclusion, Hold & Wait, No Preemption, and Circular Wait." },
+      { "q": "Live Coding Classic: Coin Change / Minimum Platforms / Course Schedule", "a": "Practice DP (#44–#49) and Graph Topo Sort (#41) on StackRepo's Interactive 50 DSA Sheet." }
+    ],
+    "tierTips": [
+      "Register for HackWithInfy in your 3rd year (usually opens March–May) — it's the fastest Tier-3 shortcut to ₹9.5 LPA SP before final-year placement pressure starts.",
+      "Do NOT waste 90 minutes stuck on the Hard question first — lock 100% test cases on Q1 and Q2 first to guarantee DSE/SP shortlisting.",
+      "Revise time/space complexity math and clean variable naming; SP interviewers read your code style closely."
+    ],
+    "faqs": [
+      { "q": "Does Infosys SP/DSE have an aptitude section?", "a": "No! Both HackWithInfy and the SP/DSE upgrade test are pure coding assessments (3 questions in 3 hours)." },
+      { "q": "Can I use Python or JavaScript in the Infosys coding test?", "a": "C++, Java, and Python are safest (Java/C++ avoid Python TLE on tight 10^6 DP loops; check allowed languages before exam)." }
+    ]
+  },
+  {
+    "slug": "amazon-sde-1-offcampus-guide",
+    "company": "Amazon (SDE-1 / Intern)",
+    "category": "Big Tech / Product",
+    "badge": "FAANG / Off-Campus",
+    "packageRange": "₹28 – ₹45+ LPA (CTC)",
+    "hiringMode": "Off-Campus Portal, Referrals, Amazon HackOn / ML Summer School",
+    "difficulty": "Medium-Hard (DSA + Leadership Principles)",
+    "roundsCount": "4 Rounds (OA + 2 Tech + Bar Raiser)",
+    "bestFor": "3rd Year (6M Intern) & Final Year Strong DSA Students",
+    "title": "Amazon SDE-1 Off-Campus Placement Process & Interview Guide for Tier-2/3 (2026)",
+    "description": "How Tier-2 & Tier-3 students get shortlisted and crack Amazon SDE-1 & Internships: OA pattern, top DSA topics, Leadership Principles (STAR), LLD, and referral strategy.",
+    "keywords": "Amazon SDE 1 off campus Tier 3, Amazon interview process 2026, Amazon Leadership Principles STAR, Amazon HackOn, SDE 1 DSA questions, StackRepo",
+    "intro": "Amazon hires more Tier-2 and Tier-3 college engineers in India than almost any other Big Tech company — provided your resume passes ATS screening and you nail both DSA (Trees, Graphs, Sliding Window, Heaps) and Amazon's 16 Leadership Principles.",
+    "rounds": [
+      { "name": "Round 1: Online Assessment (OA — 105 mins)", "format": "2 DSA Coding Qs (70m) + Work Style Simulation (Leadership Principles)", "focus": "Greedy, Sliding Window, Heaps/Priority Queue, BFS/DFS, Prefix Sums. Work Style tests Ownership & Customer Obsession.", "tip": "NEVER rush the Work Style / LP section — candidates who solve 2/2 coding still get rejected if they fail LP consistency!" },
+      { "name": "Round 2: Technical Interview 1 (60 mins)", "format": "2 Live DSA Problems (No IDE autocomplete — write clean bug-free code)", "focus": "Trees (LCA, Diameter, Level Order), Graphs (Rotting Oranges, Course Schedule), Heaps (Kth Largest, Merge K Lists).", "tip": "Communicate brute force -> bottleneck -> optimal complexity + dry run on edge cases before typing." },
+      { "name": "Round 3: Technical Interview 2 (60 mins)", "format": "1 DSA Problem + Low-Level Design (LLD) / Project Deep Dive + 2 LP Qs", "focus": "Clean OOP design (Parking Lot, Locker System, Rate Limiter) + Ownership/Deep Dive STAR stories.", "tip": "Use StackRepo's System Design Vault for clean extensible classes and database choices." },
+      { "name": "Round 4: Bar Raiser / Hiring Manager (60 mins)", "format": "1 Medium-Hard DSA + Heavy Behavioral (Leadership Principles)", "focus": "Dive Deep, Bias for Action, Deliver Results, Disagree & Commit — expect 3–4 follow-up 'why' questions on your project stories.", "tip": "Prepare 6 honest STAR stories from real projects/hackathons with real metrics (latency reduced, users served, bugs fixed)." }
+    ],
+    "questions": [
+      { "q": "Top Amazon Repeated DSA Problems?", "a": "LRU Cache (#29), Rotting Oranges (#40), Number of Islands (#39), Trapping Rain Water (#10), Merge K Sorted Lists (#28), Course Schedule (#41), and Lowest Common Ancestor (#37) — all inside StackRepo's Interactive 50 DSA Sheet." },
+      { "q": "Leadership Principle Q: Tell me about a time you solved a complex bug under a tight deadline.", "a": "Structure strictly with STAR: Situation (15s), Task (10s), Action (45s — YOUR specific engineering steps, profiling, tradeoffs), Result (20s — exact quantified impact like 'cut checkout crash rate from 8% to 0%')." },
+      { "q": "LLD Classic: Design an Amazon Locker / Parking Lot System", "a": "Clarify requirements (sizes, expiry, allocation strategy) -> identify core entities (Locker, Package, Size enum, AllocationStrategy interface) -> keep classes cohesive with Strategy Pattern for assignment logic." }
+    ],
+    "tierTips": [
+      "Bypass the cold career portal black hole: participate in Amazon HackOn, Amazon ML Summer School, and reach out to SDE-1/SDE-2 engineers on LinkedIn for referrals with a 1-page ATS >= 85% resume.",
+      "On your resume, keep 1 column, zero graphics/bars, quantified bullets (XYZ formula), and active GitHub + LeetCode/Codeforces profile links.",
+      "Do NOT memorize fake STAR stories — Bar Raisers drill 4 layers deep ('What exact metric told you it failed? What alternative did you reject?')."
+    ],
+    "faqs": [
+      { "q": "Does Amazon reject Tier-3 resumes automatically?", "a": "No — Amazon actively shortlists Tier-3 students with clean 1-page ATS resumes, strong coding profiles (500+ LeetCode or Knight/Specialist), hackathons, or internal referrals." },
+      { "q": "Is High-Level System Design asked for Amazon SDE-1 freshers?", "a": "Rarely full distributed HLD; freshers mostly get 2 DSA rounds + 1 OOP/Low-Level Design (LLD) + deep project architecture + Leadership Principles." }
+    ]
+  },
+  {
+    "slug": "flipkart-grid-sde-guide",
+    "company": "Flipkart (GRiD / SDE-1)",
+    "category": "Big Tech / Product",
+    "badge": "National Hackathon Route",
+    "packageRange": "₹24 – ₹32+ LPA",
+    "hiringMode": "Flipkart GRiD (Best Tier-2/3 Entry!) + Off-Campus",
+    "difficulty": "Hard (Machine Coding + DSA)",
+    "roundsCount": "4 Rounds (GRiD/OA + Machine Coding + PS/DS + HM)",
+    "bestFor": "3rd & Final Year Tier-2/3 Students (GRiD Levels the Playing Field)",
+    "title": "Flipkart GRiD & SDE-1 Placement Process, Machine Coding & DSA Guide (2026)",
+    "description": "Complete Flipkart GRiD & SDE-1 interview roadmap for Tier-2/3 students: 90-minute Machine Coding round tips, clean OOP code structure, PS/DS round questions, and HM prep.",
+    "keywords": "Flipkart GRiD 2026 preparation, Flipkart machine coding round questions, Flipkart SDE 1 interview process, Tier 3 to Flipkart, StackRepo",
+    "intro": "Flipkart GRiD (Software Development Track) is hands-down one of the best Tier-2/3 equalizers in India — every year hundreds of non-IIT students convert GRiD into ₹1L/month internships and ₹32 LPA SDE-1 offers. The secret weapon to cracking Flipkart is mastering their famous 90-minute Machine Coding Round.",
+    "rounds": [
+      { "name": "Round 1: Flipkart GRiD Quiz / Coding OA", "format": "CS Fundamentals MCQs + 2–3 DSA Coding Problems", "focus": "Fast OS/DBMS/OOPs accuracy + Medium-Hard Graphs, DP, and Greedy coding.", "tip": "Register as a 2–3 member team in 3rd/Final year when GRiD opens on Unstop (usually June–July)." },
+      { "name": "Round 2: Machine Coding Round (90 mins + 30m Demo)", "format": "Build a Working Console/Backend App Live (No DB required — In-Memory)", "focus": "Clean modular OOP code (Models, Repositories, Services, Strategy pattern), edge-case handling, concurrency/validation, and working driver tests.", "tip": "Common prompts: Splitwise, Ride-Sharing (Cab Booking), Task Scheduler, In-Memory Cache, Food Ordering System. WORKING demo > unfinished over-engineered code!" },
+      { "name": "Round 3: Problem Solving & Data Structures (PS/DS — 60 mins)", "format": "2 Medium-Hard DSA Questions", "focus": "Binary Search on Answer, Trees, Graphs (Dijkstra/BFS), Monotonic Stack, and DP.", "tip": "Write clean dry-run verified code and discuss trade-offs proactively." },
+      { "name": "Round 4: Hiring Manager Round (45 mins)", "format": "Project Architecture + Culture Fit + Scalability Discussion", "focus": "End-to-end ownership of your deployed projects, handling edge cases/failures, and why Flipkart.", "tip": "Draw your flagship project's architecture cleanly (Client -> API -> Cache -> DB) and defend every tech choice." }
+    ],
+    "questions": [
+      { "q": "How is Flipkart's Machine Coding Round evaluated?", "a": "Evaluators check 5 things in order: 1) Does it compile and pass all required functional scenarios? 2) Separation of concerns (Model/Service/Repo)? 3) Extensibility (can you add a new pricing strategy without breaking existing code)? 4) Exception & input validation? 5) Clean readable naming." },
+      { "q": "Top Practice Machine Coding Problems for Flipkart?", "a": "Build these 4 locally in 90 minutes each: 1) Splitwise Expense Manager, 2) Food Delivery Order Assignment, 3) Parking Lot / Cab Booking System, 4) In-Memory Key-Value Store with TTL." },
+      { "q": "Repeated Flipkart PS/DS Problems?", "a": "Koko Eating Bananas / Ship Packages (#21–#22), Sliding Window Maximum (#17), Largest Rectangle in Histogram (#32), Rotting Oranges (#40), and Edit Distance (#48)." }
+    ],
+    "tierTips": [
+      "Never skip Flipkart GRiD on Unstop — it bypasses resume shortlisting bias completely.",
+      "In Machine Coding, spend the first 10 minutes writing interfaces & data models, 65 minutes building working core flows, and the last 15 minutes adding validation + driver test cases.",
+      "Do NOT waste 30 minutes setting up Spring Boot / MongoDB unless explicitly requested — a clean in-memory console/module app with Map/List stores is expected and faster!"
+    ],
+    "faqs": [
+      { "q": "Can I write the Flipkart Machine Coding round in JavaScript/TypeScript or Python?", "a": "Yes! Java, C++, Python, TypeScript, and Go are all accepted — just ensure clean classes/modules and strong encapsulation." },
+      { "q": "What if I miss one bonus requirement in Machine Coding?", "a": "Totally fine! Passing 100% of core requirements with clean modular code beats half-broken code that attempted bonus features." }
+    ]
+  },
+  {
+    "slug": "razorpay-startup-machine-coding-guide",
+    "company": "Razorpay & High-Growth Startups",
+    "category": "High-Growth Startups",
+    "badge": "₹10 – ₹24 LPA Startup Track",
+    "packageRange": "₹10 – ₹24 LPA (Early & Growth Startups)",
+    "hiringMode": "Cold Email, Wellfound, YC, Instahyre, Twitter/X & LinkedIn",
+    "difficulty": "Practical / Build-Heavy (Less Rote DSA)",
+    "roundsCount": "3 Rounds (Take-Home/Machine Coding + Tech Deep Dive + Founder)",
+    "bestFor": "Tier-2/3 Builders with Strong MERN / Next.js / AI Projects",
+    "title": "Razorpay & High-Growth Startups Hiring Process & Machine Coding Guide (2026)",
+    "description": "How Tier-2 & Tier-3 students crack ₹10–24 LPA Indian startups (Razorpay, Swiggy, Zepto, YC Startups): Frontend/Backend machine coding, take-home assignments, and founder interviews.",
+    "keywords": "Razorpay interview process 2026, Indian startup hiring Tier 3, frontend machine coding round React, backend take home assignment Node.js, YC startup jobs India, StackRepo",
+    "intro": "High-growth startups (Razorpay, Swiggy, Groww, Zepto, and funded YC/seed startups) care far more about 'Can you ship clean production code on Day 1?' than your college name or CGPA. If you build real deployed MERN/Next.js/AI apps, startups are the highest-ROI path from a Tier-3 college.",
+    "rounds": [
+      { "name": "Round 1: Proof-of-Work Screening / Take-Home Assignment", "format": "GitHub/Live Portfolio Check OR 48-Hour Mini Full-Stack Task", "focus": "Real deployed apps, clean README, API error handling, responsive UI, and Git commit hygiene.", "tip": "A 60-second Loom walkthrough video attached to your take-home submission puts you in the top 5% instantly!" },
+      { "name": "Round 2: Practical Machine Coding (60–90 mins)", "format": "Build a Live React Feature OR REST API Endpoint", "focus": "Frontend: Debounced Search, Infinite Scroll, Nested Comments, Kanban Board, Pagination. Backend: Rate Limiter, Webhook Processor, Idempotent Payment API, Auth Middleware.", "tip": "Always handle Loading, Empty, and Error states cleanly — startups immediately notice missing edge states." },
+      { "name": "Round 3: Architecture + Founder / CTO Round (30–45 mins)", "format": "Debugging, DB Tradeoffs, Product Thinking & Culture Fit", "focus": "Why did you choose this schema? How would you scale this to 10x traffic? What did you build outside college syllabus?", "tip": "Use the startup's own product before the interview and bring 2 thoughtful UX/engineering observations!" }
+    ],
+    "questions": [
+      { "q": "Top 6 Frontend Startup Machine Coding Prompts (React / Vanilla JS)?", "a": "1) Debounced Typeahead Search with AbortController, 2) Infinite Scroll Feed (IntersectionObserver), 3) Multi-Step Form with Validation, 4) Nested Comment Thread (recursive tree), 5) File Explorer Tree, 6) Drag-and-Drop Task Board." },
+      { "q": "Top 6 Backend Startup Machine Coding Prompts (Node/Express/FastAPI)?", "a": "1) Token Bucket Rate Limiter Middleware, 2) URL Shortener with Analytics, 3) Idempotent Payment/Order Webhook API, 4) Role-Based JWT Auth + Refresh Tokens, 5) Background Job Queue with Retries, 6) RAG Document Q&A Microservice." },
+      { "q": "How do startups test API reliability & security?", "a": "They check Zod/Pydantic input validation, parameterized SQL queries, HttpOnly JWT cookies, proper HTTP status codes (201/400/401/403/409/429), and idempotency keys." }
+    ],
+    "tierTips": [
+      "Apply where competition is 10x lower than Easy-Apply LinkedIn: Wellfound (AngelList), Y Combinator Work at a Startup, Cutshort, Instahyre, and direct cold emails to Engineering Managers / Founders.",
+      "Send a 75-word cold email with 1 live deployed project link matching their exact stack — generate yours in 10 seconds with StackRepo's free Cold Email Generator!",
+      "Convert a 3rd-year startup internship (₹15k–₹40k/month stipend) into a Pre-Placement Offer (PPO) — this is the #1 stress-free route for Tier-3 students."
+    ],
+    "faqs": [
+      { "q": "Do startups reject students with < 7.5 CGPA or Tier-3 colleges?", "a": "Almost never! Startups care about proof-of-work: deployed URLs, clean GitHub repos, hackathon wins, open-source PRs, and ability to debug live." },
+      { "q": "How much DSA do Indian startups ask?", "a": "Growth startups (Razorpay, Swiggy, PhonePe) ask 1 Medium DSA round (Arrays, Sliding Window, Trees, Maps) + 1 Machine Coding round. Early seed startups often skip LeetCode completely for practical React/Node/AI builds." }
+    ]
+  },
+  {
+    "slug": "tier3-offcampus-startup-playbook",
+    "company": "Tier-2 & Tier-3 Off-Campus Playbook",
+    "category": "Off-Campus Playbook",
+    "badge": "3rd & Final Year Master Blueprint",
+    "packageRange": "₹6 – ₹30+ LPA (Off-Campus Funnel)",
+    "hiringMode": "Referrals + Hackathons + Cold Outreach + Job Portals",
+    "difficulty": "Consistency-Driven System",
+    "roundsCount": "5-Stage Job-Landing Funnel",
+    "bestFor": "Every 3rd & Final Year Tier-2/3 Student",
+    "title": "Tier-2 & Tier-3 Off-Campus Placement Playbook (2026 Complete Blueprint)",
+    "description": "The honest, step-by-step off-campus placement & internship system for Tier-2/3 college students in India: 3rd year vs Final year plan, ATS resume rules, portals, hackathons & cold outreach.",
+    "keywords": "Tier 3 college off campus placement guide 2026, how to get off campus job India, 3rd year vs final year placement roadmap, cold email startups India, StackRepo",
+    "intro": "If you are in a Tier-2 or Tier-3 college, waiting passively for your campus Training & Placement cell is a trap. You do not need an IIT tag to land a ₹10–30 LPA role — you need a repeatable 5-stage off-campus funnel that puts your proof-of-work directly in front of hiring engineers.",
+    "rounds": [
+      { "name": "Stage 1: Build a High-Conversion 1-Page ATS Resume (Week 1)", "format": "Single-Column LaTeX/Clean PDF | Target Score >= 85/100", "focus": "No photos, no skill-percentage bars, 3 strong deployed projects with live URLs + quantified XYZ impact metrics.", "tip": "Test your resume text immediately on StackRepo's free ATS Resume Checker (/tools/resume-ats-checker.html)." },
+      { "name": "Stage 2: Ship 2–3 Deployed Proof-of-Work Projects (Weeks 2–5)", "format": "Full-Stack MERN / Next.js + 1 AI/RAG App Live on Production", "focus": "Real auth, real DB, clean README with architecture diagram + 60-sec demo video. Ditch overused Todo/Calculator clones!", "tip": "Even 1 genuinely useful deployed product beats 10 half-finished tutorial clones." },
+      { "name": "Stage 3: Lock Core DSA (50 Patterns) + SQL + Core CS (Daily)", "format": "90 mins/day consistent practice", "focus": "Complete StackRepo's Interactive 50 DSA Sheet + Top 30 SQL Queries + React/Node Interview Q&A.", "tip": "Quality + revision of 50 patterns beats blindly copy-pasting 400 LeetCode solutions." },
+      { "name": "Stage 4: The 4-Channel Off-Campus Application Engine (Daily 10/day)", "format": "1) Hackathons  2) Referrals  3) Startup Portals  4) Cold Emails", "focus": "Hackathons: Flipkart GRiD, HackWithInfy, Amazon HackOn, SIH. Portals: Wellfound, YC Work at a Startup, Instahyre, Cutshort, Naukri, LinkedIn.", "tip": "Cold-applying on Easy Apply gets ~1% replies; tailored 75-word cold emails & referrals get 15–25% replies!" },
+      { "name": "Stage 5: Convert Interviews with Mock Practice & Follow-Ups", "format": "Daily Quiz + Timed Machine Coding + STAR Stories", "focus": "Track every application in a sheet, log every failed interview question, and fix weak patterns weekly.", "tip": "Your first 3–5 rejections are free mock interviews — treat them as data, not defeat." }
+    ],
+    "questions": [
+      { "q": "I am in 3rd Year — what should my exact 12-month priority order be?", "a": "Months 1–4: Master 1 stack (MERN/Next.js or Python AI) + ship 2 live projects. Months 5–8: Complete 50 DSA Sheet + participate in HackWithInfy/Flipkart GRiD + apply aggressively for Summer Internships at startups. Months 9–12: Convert internship to PPO or target off-campus SDE-1." },
+      { "q": "I am in Final Year with only 60–90 days left — what should I do?", "a": "Emergency Sprint: Week 1 fix ATS resume + pick 2 best projects and deploy them live. Weeks 2–8: 2 DSA problems/day from the 50 DSA Sheet + 10 targeted startup applications/cold emails EVERY single day + TCS NQT/Infosys backup. Do not wait until you feel '100% ready' to apply!" },
+      { "q": "Why do Tier-3 cold emails get ignored and how do I fix mine?", "a": "Most students write 300-word generic essays ('Sir please give me job, I am hardworking'). Fix: 4 crisp sentences — Who you are, 1 live project matching their stack + metric, attached 1-page PDF, low-friction ask. Use StackRepo's free Cold Email Generator!" }
+    ],
+    "tierTips": [
+      "Track your daily 90-Day Streak and Readiness Score on StackRepo Workspace (/workspace.html) so you never lose momentum.",
+      "Apply to 3rd-year paid internships even at ₹10k–₹20k/month — having 1 real 6-month startup internship on your resume immediately puts you ahead of 90% of Tier-3 freshers.",
+      "Share your build-in-public progress (live demos, DSA milestones, bugs fixed) weekly on LinkedIn & X — inbound recruiter DMs are real!"
+    ],
+    "faqs": [
+      { "q": "Can I get a ₹10+ LPA off-campus offer from a Tier-3 college with average CGPA?", "a": "Yes — thousands of Tier-3 students do every year through Flipkart GRiD, HackWithInfy (SP), TCS Prime, and funded startups via Wellfound/YC/referrals where skills and live projects outweigh college brand." },
+      { "q": "Should I focus more on DSA or Development in a Tier-3 college?", "a": "Both, balanced smartly: Development (2 deployed projects) gets your resume shortlisted at startups and saves you in project rounds; 50–100 core DSA patterns clear Big Tech & Super-Dream OAs." }
+    ]
+  }
+]

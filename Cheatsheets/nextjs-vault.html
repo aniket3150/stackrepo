@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Next.js App Router Cheatsheet | STACK.REPO</title>
+  <meta name="description" content="Complete Next.js App Router cheatsheet: Server Components, Client Components, Route Handlers, Server Actions, SEO Metadata, Caching, and Middleware.">
+  <meta name="keywords" content="Next.js cheatsheet, Next.js App Router, Server Components, Server Actions, Next.js SEO metadata, Next.js interview questions, StackRepo">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://stackrepo.netlify.app/Cheatsheets/nextjs-vault.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="StackRepo">
+  <meta property="og:title" content="Next.js App Router Cheatsheet | STACK.REPO">
+  <meta property="og:description" content="Complete Next.js App Router cheatsheet: Server Components, Client Components, Route Handlers, Server Actions, SEO Metadata, Caching, and Middleware.">
+  <meta property="og:url" content="https://stackrepo.netlify.app/Cheatsheets/nextjs-vault.html">
+  <meta property="og:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../images/fevicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    
+  :root{--bg:#030712;--surface:rgba(15,23,42,.72);--card:#0b1224;--border:rgba(148,163,184,.15);--cyan:#22d3ee;--blue:#3b82f6;--violet:#8b5cf6;--emerald:#10b981;--ink:#f8fafc;--muted:#94a3b8;--grad:linear-gradient(135deg,#22d3ee 0%,#3b82f6 52%,#8b5cf6 100%);--font-d:'Space Grotesk',system-ui,sans-serif;--font-b:'Inter',system-ui,sans-serif;--font-m:'JetBrains Mono',ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:var(--bg);color-scheme:dark}
+  body{font-family:var(--font-b);background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(56,189,248,.13),transparent 65%),var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  code,pre{font-family:var(--font-m)}
+  .read-bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:2000;transition:width .08s linear}
+  .navbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1140px,calc(100% - 24px));height:60px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;z-index:1000;border-radius:15px;background:rgba(7,13,27,.84);backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:0 12px 36px rgba(0,0,0,.45)}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-d);font-weight:700;font-size:1.08rem}
+  .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;color:#030712;font-size:.9rem}
+  .brand .accent{background:linear-gradient(110deg,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+  .nav-links a{padding:7px 12px;border-radius:8px;font-size:.86rem;font-weight:500;color:#cbd5e1;transition:.16s ease}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .nav-right{display:flex;align-items:center;gap:8px}
+  .mobile-menu-btn{display:none;width:36px;height:36px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#f8fafc;align-items:center;justify-content:center;cursor:pointer}
+  .sr-cmd-trigger{display:inline-flex!important;align-items:center;gap:7px;padding:6px 11px!important;border-radius:9px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(148,163,184,.22)!important;color:#e2e8f0!important;font-size:.78rem!important;font-weight:600!important;cursor:pointer}
+  .sr-cmd-trigger:hover{border-color:var(--cyan)!important;color:#fff!important}
+  .sr-cmd-kbd{background:#030712!important;color:#94a3b8!important;border:1px solid var(--border);padding:1px 5px!important;border-radius:5px!important;font-size:.66rem!important}
+  .site-footer{margin-top:64px;background:#02050d;border-top:1px solid var(--border);padding:46px 24px 28px}
+  .f-wrap{max-width:1120px;margin:0 auto}
+  .f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px}
+  .f-grid h4{font-family:var(--font-d);font-size:.92rem;color:#f8fafc;margin-bottom:10px}
+  .f-grid ul{list-style:none;display:grid;gap:8px}
+  .f-grid a{font-size:.86rem;color:var(--muted)}
+  .f-grid a:hover{color:var(--cyan)}
+  .f-bot{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.8rem;color:#64748b}
+  @media(max-width:780px){
+    .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px;border-radius:14px;background:rgba(7,13,27,.97);border:1px solid var(--border)}
+    .nav-links.open{display:flex}
+    .mobile-menu-btn{display:inline-flex}
+    .f-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:520px){.f-grid{grid-template-columns:1fr}}
+
+    .v-shell{max-width:1160px;margin:0 auto;padding:110px 20px 40px}
+    .v-hero{text-align:center;margin-bottom:26px}
+    .v-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.3);color:#67e8f9;font-size:.76rem;font-weight:700;margin-bottom:14px}
+    .v-hero h1{font-family:var(--font-d);font-size:clamp(2rem,4.2vw,3.1rem);margin-bottom:10px}
+    .v-hero p{max-width:700px;margin:0 auto;color:var(--muted)}
+    .v-tools{display:flex;gap:12px;align-items:center;margin:22px 0 18px}
+    .v-tools input{flex:1;padding:13px 16px;border-radius:12px;border:1px solid var(--border);background:rgba(15,23,42,.85);color:#f8fafc;font-size:.94rem;outline:none}
+    .v-tools input:focus{border-color:var(--cyan)}
+    .v-count{font-family:var(--font-m);font-size:.8rem;color:#67e8f9;white-space:nowrap}
+    .v-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+    .snippet-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;display:flex;flex-direction:column;transition:.2s ease}
+    .snippet-card:hover{border-color:rgba(56,189,248,.45);transform:translateY(-2px)}
+    .snippet-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+    .snippet-head h3{font-family:var(--font-d);font-size:1.02rem;color:#f8fafc}
+    .n{color:var(--cyan);font-family:var(--font-m);margin-right:6px}
+    .snippet-desc{font-size:.88rem;color:var(--muted);margin-bottom:12px;line-height:1.55}
+    .snippet-card pre{margin:auto 0 0;padding:13px;border-radius:11px;background:#030712;border:1px solid rgba(148,163,184,.15);color:#e2e8f0;overflow:auto;font-size:.8rem;line-height:1.55}
+    .copy-btn{border:1px solid rgba(148,163,184,.25);background:rgba(255,255,255,.05);color:#e2e8f0;border-radius:8px;padding:5px 10px;font-size:.74rem;font-weight:700;cursor:pointer;white-space:nowrap}
+    .copy-btn:hover{border-color:var(--cyan);color:#fff}
+    .copy-btn.ok{background:#059669;border-color:#10b981;color:#fff}
+    .faq-box,.rel-box{margin-top:28px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px}
+    .faq-box h2,.rel-box h2{font-family:var(--font-d);font-size:1.25rem;margin-bottom:12px}
+    .faq-box details{border-top:1px solid var(--border);padding:12px 0}
+    .faq-box details:first-of-type{border-top:0}
+    .faq-box summary{font-weight:600;cursor:pointer;color:#f1f5f9}
+    .faq-box p{color:var(--muted);margin-top:8px;font-size:.92rem}
+    .rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+    .rel-grid a{padding:10px 14px;border-radius:10px;background:rgba(3,7,18,.65);border:1px solid var(--border);color:#7dd3fc;font-weight:600;font-size:.88rem}
+    .rel-grid a:hover{border-color:var(--cyan);color:#fff}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"TechArticle","headline":"Next.js Cheatsheet","description":"Complete Next.js App Router cheatsheet: Server Components, Client Components, Route Handlers, Server Actions, SEO Metadata, Caching, and Middleware.","dateModified":"2026-12-22","author":{"@type":"Organization","name":"StackRepo"},"publisher":{"@type":"Organization","name":"StackRepo","url":"https://stackrepo.netlify.app"},"url":"https://stackrepo.netlify.app/Cheatsheets/nextjs-vault.html"},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://stackrepo.netlify.app/"},{"@type":"ListItem","position":2,"name":"Cheatsheets","item":"https://stackrepo.netlify.app/#vaults"},{"@type":"ListItem","position":3,"name":"Next.js Cheatsheet","item":"https://stackrepo.netlify.app/Cheatsheets/nextjs-vault.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I use this Next.js cheatsheet for interviews and real projects?","acceptedAnswer":{"@type":"Answer","text":"Use the instant filter bar to locate patterns, copy snippets directly into your editor, and review edge cases before technical rounds."}},{"@type":"Question","name":"Is this Next.js cheatsheet updated for 2026?","acceptedAnswer":{"@type":"Answer","text":"Yes — all patterns reflect modern 2026 production best practices and are maintained continuously on StackRepo."}}]}
+  ]}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6FKLLHEF8E');</script>
+</head>
+<body>
+<div class="read-bar" id="readBar"></div>
+<header class="navbar">
+  <a class="brand" href="../index.html"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html#explore">AI &amp; Guides</a></li>
+    <li><a href="../tools.html">Free Tools</a></li>
+    <li><a href="../index.html#vaults">Cheatsheets</a></li>
+    <li><a href="../index.html#roadmaps">Roadmaps</a></li>
+    <li><a href="../free-projects.html">Projects</a></li>
+    <li><a href="../blog.html">All Articles</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-actions"></div>
+    <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+<main class="v-shell">
+  <header class="v-hero">
+    <span class="v-chip"><i class="fa-solid fa-layer-group"></i> STACK.REPO CHEATSHEET &bull; UPDATED 2026</span>
+    <h1>Next.js Cheatsheet</h1>
+    <p>Modern Next.js App Router patterns for full-stack React apps, SEO, and fast Core Web Vitals.</p>
+  </header>
+  <div class="v-tools">
+    <input type="search" id="vaultFilter" placeholder="Instant filter Next.js snippets (type any keyword)..." oninput="filterVault()">
+    <span class="v-count" id="vCount">14 / 14 shown</span>
+  </div>
+  <section class="v-grid" id="vaultGrid">
+      <article class="snippet-card" data-search="app router file conventions core special files inside the app/ directory. app/
+  layout.tsx     # shared shell (nav, footer)
+  page.tsx       # route ui
+  loading.tsx    # suspense fallback
+  error.tsx      # error boundary ('use client')
+  not-found.tsx  # 404 ui">
+        <div class="snippet-head">
+          <h3><span class="n">#01</span> App Router File Conventions</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Core special files inside the app/ directory.</p>
+        <pre><code>app/
+  layout.tsx     # Shared shell (nav, footer)
+  page.tsx       # Route UI
+  loading.tsx    # Suspense fallback
+  error.tsx      # Error boundary ('use client')
+  not-found.tsx  # 404 UI</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="server component (default) fetch data directly on the server with zero client js bundle overhead. export default async function projectspage() {
+  const res = await fetch('https://api.example.com/projects', {
+    next: { revalidate: 3600 }
+  });
+  const projects = await res.json();
+  return &lt;projectlist items={projects} /&gt;;
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#02</span> Server Component (Default)</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Fetch data directly on the server with zero client JS bundle overhead.</p>
+        <pre><code>export default async function ProjectsPage() {
+  const res = await fetch('https://api.example.com/projects', {
+    next: { revalidate: 3600 }
+  });
+  const projects = await res.json();
+  return &lt;ProjectList items={projects} /&gt;;
+}</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="client component directive add 'use client' only for interactive hooks, state, or browser apis. 'use client';
+import { usestate } from 'react';
+
+export function counter() {
+  const [n, setn] = usestate(0);
+  return &lt;button onclick={() =&gt; setn(n + 1)}&gt;count: {n}&lt;/button&gt;;
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#03</span> Client Component Directive</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Add 'use client' only for interactive hooks, state, or browser APIs.</p>
+        <pre><code>'use client';
+import { useState } from 'react';
+
+export function Counter() {
+  const [n, setN] = useState(0);
+  return &lt;button onClick={() =&gt; setN(n + 1)}&gt;Count: {n}&lt;/button&gt;;
+}</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="dynamic routes &amp; params read dynamic url segments in app/blog/[slug]/page.tsx. export default async function blogpost({
+  params
+}: { params: promise&lt;{ slug: string }&gt; }) {
+  const { slug } = await params;
+  return &lt;article&gt;post: {slug}&lt;/article&gt;;
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#04</span> Dynamic Routes &amp; Params</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Read dynamic URL segments in app/blog/[slug]/page.tsx.</p>
+        <pre><code>export default async function BlogPost({
+  params
+}: { params: Promise&lt;{ slug: string }&gt; }) {
+  const { slug } = await params;
+  return &lt;article&gt;Post: {slug}&lt;/article&gt;;
+}</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="static metadata for seo export metadata object for title, description, opengraph, and canonical urls. import type { metadata } from 'next';
+
+export const metadata: metadata = {
+  title: 'mern roadmap | stackrepo',
+  description: 'step-by-step mern stack career guide.',
+  alternates: { canonical: '/roadmap/mern' }
+};">
+        <div class="snippet-head">
+          <h3><span class="n">#05</span> Static Metadata for SEO</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Export metadata object for title, description, OpenGraph, and canonical URLs.</p>
+        <pre><code>import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'MERN Roadmap | StackRepo',
+  description: 'Step-by-step MERN stack career guide.',
+  alternates: { canonical: '/roadmap/mern' }
+};</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="dynamic generatemetadata generate per-page seo tags dynamically from database or cms content. export async function generatemetadata({ params }: props): promise&lt;metadata&gt; {
+  const { slug } = await params;
+  const post = await getpost(slug);
+  return { title: post.title, description: post.excerpt };
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#06</span> Dynamic generateMetadata</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Generate per-page SEO tags dynamically from database or CMS content.</p>
+        <pre><code>export async function generateMetadata({ params }: Props): Promise&lt;Metadata&gt; {
+  const { slug } = await params;
+  const post = await getPost(slug);
+  return { title: post.title, description: post.excerpt };
+}</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="route handler (api endpoint) build rest apis inside app/api/leads/route.ts. import { nextresponse } from 'next/server';
+
+export async function post(req: request) {
+  const body = await req.json();
+  return nextresponse.json({ saved: true, email: body.email }, { status: 201 });
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#07</span> Route Handler (API Endpoint)</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Build REST APIs inside app/api/leads/route.ts.</p>
+        <pre><code>import { NextResponse } from 'next/server';
+
+export async function POST(req: Request) {
+  const body = await req.json();
+  return NextResponse.json({ saved: true, email: body.email }, { status: 201 });
+}</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="server action form mutation mutate data securely on the server without writing a separate api route. 'use server';
+import { revalidatepath } from 'next/cache';
+
+export async function createlead(formdata: formdata) {
+  const email = string(formdata.get('email') || '');
+  await db.leads.insert({ email });
+  revalidatepath('/dashboard');
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#08</span> Server Action Form Mutation</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Mutate data securely on the server without writing a separate API route.</p>
+        <pre><code>'use server';
+import { revalidatePath } from 'next/cache';
+
+export async function createLead(formData: FormData) {
+  const email = String(formData.get('email') || '');
+  await db.leads.insert({ email });
+  revalidatePath('/dashboard');
+}</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="static generation (generatestaticparams) pre-render dynamic pages at build time for instant cdn delivery. export async function generatestaticparams() {
+  const slugs = ['html', 'css', 'js', 'react'];
+  return slugs.map((slug) =&gt; ({ slug }));
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#09</span> Static Generation (generateStaticParams)</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Pre-render dynamic pages at build time for instant CDN delivery.</p>
+        <pre><code>export async function generateStaticParams() {
+  const slugs = ['html', 'css', 'js', 'react'];
+  return slugs.map((slug) =&gt; ({ slug }));
+}</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="streaming with suspense stream slow sections independently so the page shell renders immediately. import { suspense } from 'react';
+
+export default function page() {
+  return (
+    &lt;suspense fallback={&lt;p&gt;loading analytics...&lt;/p&gt;}&gt;
+      &lt;analyticswidget /&gt;
+    &lt;/suspense&gt;
+  );
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#10</span> Streaming with Suspense</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Stream slow sections independently so the page shell renders immediately.</p>
+        <pre><code>import { Suspense } from 'react';
+
+export default function Page() {
+  return (
+    &lt;Suspense fallback={&lt;p&gt;Loading analytics...&lt;/p&gt;}&gt;
+      &lt;AnalyticsWidget /&gt;
+    &lt;/Suspense&gt;
+  );
+}</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="optimized image component automatic webp/avif conversion, lazy loading, and cls prevention. import image from 'next/image';
+
+&lt;image src=&quot;/hero.png&quot; alt=&quot;stackrepo&quot; width={1200} height={630} priority /&gt;">
+        <div class="snippet-head">
+          <h3><span class="n">#11</span> Optimized Image Component</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Automatic WebP/AVIF conversion, lazy loading, and CLS prevention.</p>
+        <pre><code>import Image from 'next/image';
+
+&lt;Image src=&quot;/hero.png&quot; alt=&quot;StackRepo&quot; width={1200} height={630} priority /&gt;</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="middleware auth guard protect private routes at the edge before rendering. import { nextresponse } from 'next/server';
+import type { nextrequest } from 'next/server';
+
+export function middleware(req: nextrequest) {
+  const token = req.cookies.get('session')?.value;
+  if (!token) return nextresponse.redirect(new url('/login', req.url));
+  return nextresponse.next();
+}
+export const config = { matcher: ['/dashboard/:path*'] };">
+        <div class="snippet-head">
+          <h3><span class="n">#12</span> Middleware Auth Guard</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Protect private routes at the edge before rendering.</p>
+        <pre><code>import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
+
+export function middleware(req: NextRequest) {
+  const token = req.cookies.get('session')?.value;
+  if (!token) return NextResponse.redirect(new URL('/login', req.url));
+  return NextResponse.next();
+}
+export const config = { matcher: ['/dashboard/:path*'] };</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="dynamic sitemap (app/sitemap.ts) auto-generate xml sitemaps for google search console. import type { metadataroute } from 'next';
+
+export default function sitemap(): metadataroute.sitemap {
+  return [{ url: 'https://stackrepo.dev', lastmodified: new date() }];
+}">
+        <div class="snippet-head">
+          <h3><span class="n">#13</span> Dynamic Sitemap (app/sitemap.ts)</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Auto-generate XML sitemaps for Google Search Console.</p>
+        <pre><code>import type { MetadataRoute } from 'next';
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return [{ url: 'https://stackrepo.dev', lastModified: new Date() }];
+}</code></pre>
+      </article>
+
+      <article class="snippet-card" data-search="environment variables keep secrets server-only and prefix browser variables with next_public_. # server-only
+database_url=postgres://...
+# exposed to browser
+next_public_ga_id=g-6fkllhef8e">
+        <div class="snippet-head">
+          <h3><span class="n">#14</span> Environment Variables</h3>
+          <button type="button" class="copy-btn" onclick="copyBlock(this)"><i class="fa-regular fa-copy"></i> Copy</button>
+        </div>
+        <p class="snippet-desc">Keep secrets server-only and prefix browser variables with NEXT_PUBLIC_.</p>
+        <pre><code># Server-only
+DATABASE_URL=postgres://...
+# Exposed to browser
+NEXT_PUBLIC_GA_ID=G-6FKLLHEF8E</code></pre>
+      </article></section>
+  <section class="faq-box"><h2>Next.js Frequently Asked Questions</h2><details><summary>How do I use this Next.js cheatsheet for interviews and real projects?</summary><p>Use the instant filter bar to locate patterns, copy snippets directly into your editor, and review edge cases before technical rounds.</p></details><details><summary>Is this Next.js cheatsheet updated for 2026?</summary><p>Yes — all patterns reflect modern 2026 production best practices and are maintained continuously on StackRepo.</p></details></section>
+  <section class="rel-box">
+    <h2>Continue Mastering on StackRepo</h2>
+    <div class="rel-grid">
+      <a href="ai-llm-vault.html">AI &amp; LLM Engineering Vault &rarr;</a>
+      <a href="prompt-engineering-vault.html">Prompt Engineering Vault &rarr;</a>
+      <a href="dsa-vault.html">DSA Interview Patterns &rarr;</a>
+      <a href="../tools/ai-prompt-builder.html">Live AI Prompt Builder &rarr;</a>
+      <a href="../Roadmap/mern.html">MERN Stack Roadmap &rarr;</a>
+      <a href="../blog.html">All 17 Engineering Guides &rarr;</a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="f-wrap"><div class="f-grid">
+    <div><a class="brand" href="../index.html" style="margin-bottom:10px;display:inline-flex"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a><p style="color:#94a3b8;font-size:.86rem;line-height:1.6">High-depth AI prompts, 20 coding cheatsheets, 4 free browser dev tools, and 10 interactive roadmaps.</p></div>
+    <div><h4>Top AI Guides</h4><ul>
+      <li><a href="../blog/best-ai-prompts-coding-students-2026.html">50 Best AI Prompts (2026)</a></li>
+      <li><a href="../blog/free-ai-tools-for-students-developers-2026.html">25 Free AI Tools (2026)</a></li>
+      <li><a href="../blog/rag-architecture-guide-2026.html">RAG Architecture Playbook</a></li>
+      <li><a href="../blog/mcp-server-tutorial-2026.html">MCP Server Tutorial</a></li>
+    </ul></div>
+    <div><h4>Top Cheatsheets</h4><ul>
+      <li><a href="../Cheatsheets/prompt-engineering-vault.html">Prompt Engineering</a></li>
+      <li><a href="../Cheatsheets/ai-llm-vault.html">AI &amp; LLM Vault</a></li>
+      <li><a href="../Cheatsheets/dsa-vault.html">DSA Patterns</a></li>
+      <li><a href="../Cheatsheets/system-design-vault.html">System Design</a></li>
+    </ul></div>
+    <div><h4>Free Live Tools</h4><ul>
+      <li><a href="../tools/ai-prompt-builder.html">AI Prompt Builder</a></li>
+      <li><a href="../tools/resume-ats-checker.html">ATS Resume Checker</a></li>
+      <li><a href="../tools/json-formatter.html">JSON &rarr; TypeScript</a></li>
+      <li><a href="../tools/jwt-decoder.html">JWT Decoder</a></li>
+    </ul></div>
+  </div><div class="f-bot"><span>&copy; 2026 STACK.REPO &bull; Built for Developers &amp; AI Engineers.</span><div><a href="../sitemap.xml" style="margin-right:14px">Sitemap</a><a href="../robots.txt">Robots</a></div></div></div></footer>
+<script>
+(function(){
+  const t=document.getElementById('menuToggle'),l=document.getElementById('navLinks');
+  if(t&&l){t.addEventListener('click',()=>l.classList.toggle('open'));l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>l.classList.remove('open')));}
+  const bar=document.getElementById('readBar');
+  if(bar){window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(h>0?(window.scrollY/h)*100:0)+'%';},{passive:true});}
+})();
+function copyBlock(btn){
+  const box=btn.closest('.code-box,.snippet-card,.prompt-item');
+  const el=box&&box.querySelector('code,pre,.prompt-body');
+  if(!el)return;
+  navigator.clipboard.writeText(el.innerText).then(()=>{
+    const old=btn.innerHTML;btn.innerHTML='<i class="fa-solid fa-check"></i> Copied';btn.classList.add('ok');
+    setTimeout(()=>{btn.innerHTML=old;btn.classList.remove('ok');},1500);
+  });
+}
+</script>
+<script>
+function filterVault(){
+  const q=(document.getElementById('vaultFilter').value||'').toLowerCase().trim();
+  const cards=document.querySelectorAll('#vaultGrid .snippet-card');
+  let shown=0;
+  cards.forEach(c=>{const ok=!q||c.dataset.search.includes(q);c.style.display=ok?'flex':'none';if(ok)shown++;});
+  document.getElementById('vCount').textContent=shown+' / '+cards.length+' shown';
+}
+</script>
+<script src="../javascript/global-search.js?v=7" defer></script>
+</body>
+</html>

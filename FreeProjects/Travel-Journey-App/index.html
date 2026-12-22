@@ -1,0 +1,314 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelLog Pro | Global Explorer Community</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+<style>
+  .sr-global-nav {
+    position: sticky;
+    top: 0;
+    z-index: 99999;
+    background: #0f172a;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    padding: 10px 14px;
+    font-family: Arial, sans-serif;
+  }
+  .sr-global-wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .sr-brand {
+    color: #e2e8f0;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-decoration: none;
+    margin-right: 8px;
+  }
+  .sr-brand span { color: #22d3ee; }
+  .sr-links {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .sr-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 12px;
+    padding: 6px 9px;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 999px;
+  }
+  .sr-links a:hover {
+    color: #ffffff;
+    border-color: rgba(34, 211, 238, 0.55);
+  }
+</style>
+<div class="sr-global-nav">
+  <div class="sr-global-wrap">
+    <a class="sr-brand" href="../../index.html#Home">STACK<span>.REPO</span></a>
+    <div class="sr-links">      <a href="../../index.html#start-here-roadmap">Start Here</a>      <a href="../../index.html#projects-section">Projects</a>      <a href="../../index.html#contact-section">Contact</a>
+    </div>
+  </div>
+</div>
+    <div id="preloader">
+        <div class="loader-wrapper">
+            <div class="loader"></div>
+            <div class="loader-text">Mapping your journey...</div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="logo">
+                <i class="fas fa-globe-americas"></i> Travel<span>Log</span>
+            </a>
+
+            <ul class="nav-links" id="mobileMenu">
+                <li><a href="#hero" class="active">Home</a></li>
+                <li><a href="#featured">Featured</a></li>
+                <li><a href="#feed">Community</a></li>
+                <li><a href="#tips">Travel Tips</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="Search experiences...">
+                </div>
+                <button class="auth-btn" id="loginNavBtn" type="button">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <div class="user-badge hidden" id="userBadge">
+                    <div class="avatar-wrapper">
+                        <img src="https://ui-avatars.com/api/?name=Aniket+Kumar&background=38bdf8&color=fff" alt="User">
+                        <span class="online-status"></span>
+                    </div>
+                </div>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <header id="hero" class="hero">
+        <div class="parallax-bg"></div>
+        <div class="hero-content fade-in">
+            <h1>The World is a Book, <br>Write Your <span>Chapter</span>.</h1>
+            <p>A premium travel journal for modern explorers. Log your adventures, share hidden local gems, and connect with a global community of storytellers.</p>
+            <div class="hero-btns">
+                <a href="#write-section" class="btn-glow">Create Entry</a>
+                <a href="#feed" class="btn-outline">Explore Feed</a>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse"></div>
+                <span>Scroll Down</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="stats-dashboard container reveal">
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-route"></i></div>
+            <div class="stat-info">
+                <h3 class="counter">12,400</h3>
+                <p>Destinations</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-users"></i></div>
+            <div class="stat-info">
+                <h3 class="counter">85K</h3>
+                <p>Explorers</p>
+            </div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon"><i class="fas fa-camera-retro"></i></div>
+            <div class="stat-info">
+                <h3 class="counter">1.2M</h3>
+                <p>Moments Logged</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="featured" class="featured-section container reveal">
+        <div class="section-header">
+            <h2>Featured <span>Wanderlust</span></h2>
+            <p>Hand-picked experiences from our top-rated travelers this month.</p>
+        </div>
+        <div class="featured-grid">
+            <div class="featured-item" style="background-image: url('https://images.unsplash.com/photo-1537996194471-e657df975ab4')">
+                <div class="f-content">
+                    <span class="f-tag">Trending</span>
+                    <h3>Bali Spiritual Retreat</h3>
+                    <p>By Sarah Jenks</p>
+                </div>
+            </div>
+            <div class="featured-item" style="background-image: url('https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e')">
+                <div class="f-content">
+                    <span class="f-tag">Culture</span>
+                    <h3>Kyoto Garden Walk</h3>
+                    <p>By Kenji Chen</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="main-wrapper">
+        <section id="write-section" class="form-section container reveal">
+            <div class="glass-card main-form">
+                <div class="form-grid">
+                    <div class="form-visual">
+                        <div class="visual-overlay">
+                            <h3>Tell Your Story</h3>
+                            <p>Upload photos and write about the people, the food, and the vibe.</p>
+                        </div>
+                    </div>
+                    <div class="form-content">
+                        <form id="journalForm">
+                            <div class="input-row">
+                                <div class="floating-label">
+                                    <input type="text" id="destination" required placeholder=" ">
+                                    <label>Destination</label>
+                                </div>
+                                <div class="floating-label">
+                                    <input type="text" id="imageLink" placeholder=" ">
+                                    <label>Image URL</label>
+                                </div>
+                            </div>
+                            <div class="floating-label">
+                                <textarea id="story" rows="5" required placeholder=" "></textarea>
+                                <label>What happened there?</label>
+                            </div>
+                            <div class="form-actions">
+                                <button type="reset" class="btn-text">Clear</button>
+                                <button type="submit" class="submit-btn">
+                                    <span>Post Journal</span>
+                                    <i class="fas fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="feed" class="feed-section container">
+            <div class="feed-controls reveal">
+                <div class="feed-title">
+                    <h2>Community <span>Feed</span></h2>
+                </div>
+                <div class="feed-filters">
+                    <button class="filter-pill active" type="button">All Posts</button>
+                    <button class="filter-pill" type="button">My Journals</button>
+                    <button class="filter-pill" type="button">Popular</button>
+                </div>
+            </div>
+
+            <div class="journal-grid" id="journalGrid"></div>
+        </section>
+
+        <section id="tips" class="tips-section container reveal">
+            <div class="glass-card">
+                <h2>Traveler's <span>Handbook</span></h2>
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>How to travel on a budget?</span>
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="accordion-body">
+                            Focus on local street food, use public transport, and book hostels or guest houses instead of luxury hotels.
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>Best apps for Solo travelers?</span>
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="accordion-body">
+                            Google Maps, Google Translate, and our very own TravelLog for offline journaling!
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <section class="newsletter reveal">
+        <div class="container">
+            <div class="newsletter-card">
+                <h2>Get Travel Inspiration</h2>
+                <p>Subscribe to our weekly newsletter for the best hidden gems around the world.</p>
+                <form class="subscribe-form">
+                    <input type="email" placeholder="Enter your email address">
+                    <button type="button">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-card">
+            <button class="close-modal" type="button">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-brand">
+                <i class="fas fa-globe-americas"></i>
+                <h3>TravelLog</h3>
+            </div>
+            <form id="loginForm">
+                <div class="modal-inputs">
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="auth-submit">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="logo">Travel<span>Log</span></div>
+                <p>Designed for the dreamers and the doers. TravelLog is your digital legacy of the places you've seen and the lives you've touched.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">Premium</a></li>
+                    <li><a href="#">API</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 TravelLog Pro | Crafted by Aniket Kumar</p>
+        </div>
+    </footer>
+
+    <button id="scrollTop" type="button"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
