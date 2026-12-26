@@ -2597,5 +2597,51 @@
       }
     ],
     "date": "2026-12-22"
+  },
+  {
+    "slug": "top-30-system-design-questions-freshers-sde1-2026",
+    "tag": "Placement Prep",
+    "title": "Top 30 System Design Interview Questions for Freshers & SDE-1 (2026)",
+    "description": "High-frequency LLD & HLD system design questions asked at Amazon, Flipkart, Razorpay & startups for 3rd/final year students with clean diagrams and answers.",
+    "keywords": "system design interview questions freshers 2026, SDE-1 LLD HLD questions, URL shortener design, rate limiter system design, StackRepo",
+    "readTime": "9 min read",
+    "takeaways": [
+      "For SDE-1 and Tier-2/3 off-campus interviews, 70% of design rounds test Low-Level Design (OOP, SOLID, Parking Lot, Splitwise) before HLD.",
+      "Always clarify QPS, read/write ratio, latency budget, and data consistency before drawing boxes."
+    ],
+    "faqs": [
+      {
+        "q": "Is System Design asked for freshers in India?",
+        "a": "Yes — product startups (Razorpay, Swiggy, Zepto, PhonePe) and Amazon/Flipkart frequently ask Machine Coding / LLD and basic HLD scaling questions for SDE-1 roles."
+      },
+      {
+        "q": "What are the top 5 designs every final-year student must prepare?",
+        "a": "URL Shortener, Rate Limiter, Parking Lot (LLD), Splitwise/Expense Tracker (LLD), and Notification/Chat Service."
+      }
+    ],
+    "intro": "You don't need 5 years of experience to ace SDE-1 system design rounds. Master these exact LLD patterns and HLD building blocks interviewers actually grade.",
+    "sections": [
+      {
+        "heading": "1. Token Bucket Rate Limiter (Interview Classic)",
+        "body": "Explain how Redis + atomic Lua or Token Bucket prevents API abuse while allowing short bursts:",
+        "code": "class TokenBucket {\n  constructor(capacity, refillPerSec) {\n    this.capacity = capacity; this.tokens = capacity;\n    this.refillPerSec = refillPerSec; this.last = Date.now();\n  }\n  allow() {\n    const now = Date.now();\n    this.tokens = Math.min(this.capacity, this.tokens + ((now - this.last) / 1000) * this.refillPerSec);\n    this.last = now;\n    if (this.tokens >= 1) { this.tokens -= 1; return true; }\n    return false;\n  }\n}"
+      },
+      {
+        "heading": "2. URL Shortener Base62 Encoding",
+        "body": "Generate collision-free 7-character short URLs supporting 3.5 trillion unique links:",
+        "code": "const ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';\nfunction encodeBase62(id) {\n  let out = '';\n  while (id > 0) { out = ALPHABET[id % 62] + out; id = Math.floor(id / 62); }\n  return out || '0';\n}"
+      }
+    ],
+    "related": [
+      {
+        "label": "System Design Playbook",
+        "href": "system-design-interview-playbook.html"
+      },
+      {
+        "label": "Tier-2/3 Placement Hub",
+        "href": "../placements.html"
+      }
+    ],
+    "date": "2026-12-26"
   }
 ]

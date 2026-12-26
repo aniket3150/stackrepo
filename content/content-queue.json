@@ -1,38 +1,5 @@
 [
   {
-    "slug": "top-30-system-design-questions-freshers-sde1-2026",
-    "tag": "Placement Prep",
-    "title": "Top 30 System Design Interview Questions for Freshers & SDE-1 (2026)",
-    "description": "High-frequency LLD & HLD system design questions asked at Amazon, Flipkart, Razorpay & startups for 3rd/final year students with clean diagrams and answers.",
-    "keywords": "system design interview questions freshers 2026, SDE-1 LLD HLD questions, URL shortener design, rate limiter system design, StackRepo",
-    "readTime": "9 min read",
-    "takeaways": [
-      "For SDE-1 and Tier-2/3 off-campus interviews, 70% of design rounds test Low-Level Design (OOP, SOLID, Parking Lot, Splitwise) before HLD.",
-      "Always clarify QPS, read/write ratio, latency budget, and data consistency before drawing boxes."
-    ],
-    "faqs": [
-      { "q": "Is System Design asked for freshers in India?", "a": "Yes — product startups (Razorpay, Swiggy, Zepto, PhonePe) and Amazon/Flipkart frequently ask Machine Coding / LLD and basic HLD scaling questions for SDE-1 roles." },
-      { "q": "What are the top 5 designs every final-year student must prepare?", "a": "URL Shortener, Rate Limiter, Parking Lot (LLD), Splitwise/Expense Tracker (LLD), and Notification/Chat Service." }
-    ],
-    "intro": "You don't need 5 years of experience to ace SDE-1 system design rounds. Master these exact LLD patterns and HLD building blocks interviewers actually grade.",
-    "sections": [
-      {
-        "heading": "1. Token Bucket Rate Limiter (Interview Classic)",
-        "body": "Explain how Redis + atomic Lua or Token Bucket prevents API abuse while allowing short bursts:",
-        "code": "class TokenBucket {\n  constructor(capacity, refillPerSec) {\n    this.capacity = capacity; this.tokens = capacity;\n    this.refillPerSec = refillPerSec; this.last = Date.now();\n  }\n  allow() {\n    const now = Date.now();\n    this.tokens = Math.min(this.capacity, this.tokens + ((now - this.last) / 1000) * this.refillPerSec);\n    this.last = now;\n    if (this.tokens >= 1) { this.tokens -= 1; return true; }\n    return false;\n  }\n}"
-      },
-      {
-        "heading": "2. URL Shortener Base62 Encoding",
-        "body": "Generate collision-free 7-character short URLs supporting 3.5 trillion unique links:",
-        "code": "const ALPHABET = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';\nfunction encodeBase62(id) {\n  let out = '';\n  while (id > 0) { out = ALPHABET[id % 62] + out; id = Math.floor(id / 62); }\n  return out || '0';\n}"
-      }
-    ],
-    "related": [
-      { "label": "System Design Playbook", "href": "system-design-interview-playbook.html" },
-      { "label": "Tier-2/3 Placement Hub", "href": "../placements.html" }
-    ]
-  },
-  {
     "slug": "how-to-crack-offcampus-internships-2nd-3rd-year-2026",
     "tag": "Off-Campus Guide",
     "title": "How to Crack Paid Off-Campus Internships in 2nd & 3rd Year (Tier-2/3 Roadmap)",
@@ -44,8 +11,14 @@
       "Two deployed full-stack or AI projects with real users beat ten cloned Netflix/Spotify repos."
     ],
     "faqs": [
-      { "q": "Can a 2nd or 3rd year Tier-3 student get a remote paid internship?", "a": "Yes. Early-stage startups hire almost exclusively on deployed GitHub proof-of-work, clean README demos, and proactive cold outreach rather than college brand." },
-      { "q": "Which platforms convert best for Indian off-campus internships?", "a": "Wellfound (AngelList), YC Work at a Startup, X/Twitter founder hiring posts, and direct LinkedIn messages to Engineering Managers." }
+      {
+        "q": "Can a 2nd or 3rd year Tier-3 student get a remote paid internship?",
+        "a": "Yes. Early-stage startups hire almost exclusively on deployed GitHub proof-of-work, clean README demos, and proactive cold outreach rather than college brand."
+      },
+      {
+        "q": "Which platforms convert best for Indian off-campus internships?",
+        "a": "Wellfound (AngelList), YC Work at a Startup, X/Twitter founder hiring posts, and direct LinkedIn messages to Engineering Managers."
+      }
     ],
     "intro": "Waiting for 7th semester campus placements is the biggest mistake Tier-2 and Tier-3 students make. One 3-month paid internship in 3rd year multiplies your final-year interview callbacks by 5x.",
     "sections": [
@@ -61,8 +34,14 @@
       }
     ],
     "related": [
-      { "label": "Cold Email & Referral Generator", "href": "../tools/cold-email-generator.html" },
-      { "label": "Tier-3 Off-Campus Playbook", "href": "../placements/tier3-offcampus-startup-playbook.html" }
+      {
+        "label": "Cold Email & Referral Generator",
+        "href": "../tools/cold-email-generator.html"
+      },
+      {
+        "label": "Tier-3 Off-Campus Playbook",
+        "href": "../placements/tier3-offcampus-startup-playbook.html"
+      }
     ]
   },
   {
@@ -77,7 +56,10 @@
       "In TypeScript interviews, expect Utility Types (Pick, Omit, Partial, Record) and discriminated unions."
     ],
     "faqs": [
-      { "q": "Why does Promise.resolve().then() run before setTimeout(fn, 0)?", "a": "Promise callbacks enter the Microtask Queue, which the JavaScript event loop completely flushes before picking the next task from the Macrotask Queue." }
+      {
+        "q": "Why does Promise.resolve().then() run before setTimeout(fn, 0)?",
+        "a": "Promise callbacks enter the Microtask Queue, which the JavaScript event loop completely flushes before picking the next task from the Macrotask Queue."
+      }
     ],
     "intro": "Almost every frontend and MERN interview starts with 15 minutes of 'Predict the Output' JavaScript puzzles. Master the underlying engine rules once so no variation surprises you.",
     "sections": [
@@ -93,8 +75,14 @@
       }
     ],
     "related": [
-      { "label": "TypeScript Vault", "href": "../Cheatsheets/typescript-vault.html" },
-      { "label": "Top React Interview Questions", "href": "top-react-interview-questions-2026.html" }
+      {
+        "label": "TypeScript Vault",
+        "href": "../Cheatsheets/typescript-vault.html"
+      },
+      {
+        "label": "Top React Interview Questions",
+        "href": "top-react-interview-questions-2026.html"
+      }
     ]
   },
   {
@@ -109,7 +97,10 @@
       "Never run containers as root in production — add a dedicated non-root USER in your Dockerfile."
     ],
     "faqs": [
-      { "q": "What is the difference between a Docker Image and a Container?", "a": "An Image is an immutable read-only blueprint (layers + code + runtime), while a Container is a live, runnable process instance created from that image." }
+      {
+        "q": "What is the difference between a Docker Image and a Container?",
+        "a": "An Image is an immutable read-only blueprint (layers + code + runtime), while a Container is a live, runnable process instance created from that image."
+      }
     ],
     "intro": "Knowing how to containerize your MERN or Python AI app immediately puts you ahead of 90% of campus applicants. Here is the clean production workflow.",
     "sections": [
@@ -120,8 +111,14 @@
       }
     ],
     "related": [
-      { "label": "Docker & Containers Vault", "href": "../Cheatsheets/docker-vault.html" },
-      { "label": "DevOps Career Roadmap", "href": "../Roadmap/devops.html" }
+      {
+        "label": "Docker & Containers Vault",
+        "href": "../Cheatsheets/docker-vault.html"
+      },
+      {
+        "label": "DevOps Career Roadmap",
+        "href": "../Roadmap/devops.html"
+      }
     ]
   },
   {
@@ -136,7 +133,10 @@
       "Use gRPC (HTTP/2 + Protobuf) for internal low-latency microservice-to-microservice calls."
     ],
     "faqs": [
-      { "q": "Why do AI chatbots like ChatGPT use SSE instead of WebSockets?", "a": "LLM token streaming is unidirectional (server to client) over standard HTTP, so SSE works cleanly through CDNs/proxies with automatic browser reconnection and zero WebSocket scaling overhead." }
+      {
+        "q": "Why do AI chatbots like ChatGPT use SSE instead of WebSockets?",
+        "a": "LLM token streaming is unidirectional (server to client) over standard HTTP, so SSE works cleanly through CDNs/proxies with automatic browser reconnection and zero WebSocket scaling overhead."
+      }
     ],
     "intro": "Choosing the right communication protocol is a guaranteed follow-up question in every backend and HLD interview. Use this decision matrix to answer with confidence.",
     "sections": [
@@ -147,8 +147,14 @@
       }
     ],
     "related": [
-      { "label": "Node.js Interview Q&A", "href": "node-js-interview-questions-2026.html" },
-      { "label": "System Design Vault", "href": "../Cheatsheets/system-design-vault.html" }
+      {
+        "label": "Node.js Interview Q&A",
+        "href": "node-js-interview-questions-2026.html"
+      },
+      {
+        "label": "System Design Vault",
+        "href": "../Cheatsheets/system-design-vault.html"
+      }
     ]
   },
   {
@@ -163,7 +169,10 @@
       "Learn LangGraph when building stateful cyclic multi-agent workflows in Python."
     ],
     "faqs": [
-      { "q": "Do companies require LangChain for AI Engineer interviews?", "a": "Most teams care more about fundamentals (structured output, evals, hybrid RAG, latency/cost control, tool calling) than any single wrapper library." }
+      {
+        "q": "Do companies require LangChain for AI Engineer interviews?",
+        "a": "Most teams care more about fundamentals (structured output, evals, hybrid RAG, latency/cost control, tool calling) than any single wrapper library."
+      }
     ],
     "intro": "Beginners often waste weeks fighting heavy framework abstractions before understanding raw LLM API calls. Here is how senior AI engineers pick the right tool in 2026.",
     "sections": [
@@ -174,8 +183,14 @@
       }
     ],
     "related": [
-      { "label": "LangGraph vs CrewAI vs AutoGen", "href": "langgraph-vs-crewai-vs-autogen-2026.html" },
-      { "label": "AI & LLM Vault", "href": "../Cheatsheets/ai-llm-vault.html" }
+      {
+        "label": "LangGraph vs CrewAI vs AutoGen",
+        "href": "langgraph-vs-crewai-vs-autogen-2026.html"
+      },
+      {
+        "label": "AI & LLM Vault",
+        "href": "../Cheatsheets/ai-llm-vault.html"
+      }
     ]
   }
 ]
