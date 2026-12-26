@@ -24,15 +24,23 @@ jobs:
       - name: Auto-publish next rich SEO article & rebuild sitemap
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/auto-publish.mjs
+        run: |
+          node scripts/auto-publish.mjs
+          node scripts/audit-seo.mjs
 
       - name: Commit & push new SEO content
         run: |
           git config user.name "StackRepo Content Bot"
-          git config user.email "bot@stackrepo.netlify.app"
-          git add content/ blog/ Cheatsheets/ sitemap.xml
+          git config user.email "stackrepo@gmail.com"
+          git add content/ blog/ blog.html Cheatsheets/ placements/ sitemap.xml
           git diff --staged --quiet || (git commit -m "chore(seo): auto-publish rich AI/dev guide" && git push)
 
       - name: Trigger Netlify Production Deploy (optional build hook)
-        if: ${{ secrets.NETLIFY_BUILD_HOOK != '' }}
-        run: curl -X POST -d '{}' "${{ secrets.NETLIFY_BUILD_HOOK }}"
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -n "$NETLIFY_BUILD_HOOK" ]; then
+            curl -fsSL -X POST -d '{}' "$NETLIFY_BUILD_HOOK"
+          else
+            echo "Netlify Git auto-deploy handles deployment on push to main."
+          fi
