@@ -1,0 +1,48 @@
+{
+  "name": "StackRepo — AI, DSA & Placement Hub",
+  "short_name": "StackRepo",
+  "description": "Free 90-day placement workspace, Top 50 DSA Sheet, AI prompts, cheatsheets, and developer tools for students and engineers.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#030712",
+  "theme_color": "#030712",
+  "categories": ["education", "developer tools", "productivity"],
+  "icons": [
+    {
+      "src": "/images/fevicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/fevicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "90-Day Workspace",
+      "short_name": "Workspace",
+      "url": "/workspace.html"
+    },
+    {
+      "name": "Top 50 DSA Sheet",
+      "short_name": "DSA Sheet",
+      "url": "/dsa-sheet.html"
+    },
+    {
+      "name": "Placement Hub",
+      "short_name": "Placements",
+      "url": "/placements.html"
+    },
+    {
+      "name": "Free Dev Tools",
+      "short_name": "Tools",
+      "url": "/tools.html"
+    }
+  ]
+}
