@@ -1,50 +1,5 @@
 [
   {
-    "slug": "how-to-crack-offcampus-internships-2nd-3rd-year-2026",
-    "tag": "Off-Campus Guide",
-    "title": "How to Crack Paid Off-Campus Internships in 2nd & 3rd Year (Tier-2/3 Roadmap)",
-    "description": "Step-by-step off-campus internship strategy for Indian college students: cold emailing founders, proof-of-work GitHub projects, Wellfound, and referral templates.",
-    "keywords": "off campus internship 2026 India, 3rd year internship tier 3 college, cold email startup founders, Wellfound internship tips, StackRepo",
-    "readTime": "8 min read",
-    "takeaways": [
-      "Stop mass-applying on crowded portals with generic resumes — send 10 hyper-targeted founder cold emails per week with a live deployed link.",
-      "Two deployed full-stack or AI projects with real users beat ten cloned Netflix/Spotify repos."
-    ],
-    "faqs": [
-      {
-        "q": "Can a 2nd or 3rd year Tier-3 student get a remote paid internship?",
-        "a": "Yes. Early-stage startups hire almost exclusively on deployed GitHub proof-of-work, clean README demos, and proactive cold outreach rather than college brand."
-      },
-      {
-        "q": "Which platforms convert best for Indian off-campus internships?",
-        "a": "Wellfound (AngelList), YC Work at a Startup, X/Twitter founder hiring posts, and direct LinkedIn messages to Engineering Managers."
-      }
-    ],
-    "intro": "Waiting for 7th semester campus placements is the biggest mistake Tier-2 and Tier-3 students make. One 3-month paid internship in 3rd year multiplies your final-year interview callbacks by 5x.",
-    "sections": [
-      {
-        "heading": "1. The 3-Line Founder Cold Email That Actually Gets Replies",
-        "body": "Keep it under 90 words, reference a real feature on their product, and attach one live link:",
-        "code": "Subject: Built a quick latency/UX improvement demo for [StartupName]\n\nHi [Founder/CTO Name],\nI used [Product] yesterday and noticed [specific small friction]. I'm a 3rd-year CSE student who builds with React, Node.js & Gemini API — I put together a 60-second Loom + live repo showing a clean fix: [Link].\nWould love to intern with your engineering team this summer (available 25+ hrs/week). Worth a quick 10-min chat?\n— [Your Name] | GitHub: [Link]"
-      },
-      {
-        "heading": "2. Weekly Off-Campus Execution Tracker",
-        "body": "Consistency beats random bursts. Run this exact weekly cadence for 6 weeks:",
-        "code": "Mon–Tue: Ship 1 measurable feature/fix to your flagship project + record 45s demo\nWed–Thu: Send 8 personalized emails to seed/Series-A CTOs & EMs\nFri: Follow up politely on last week's emails (60% of replies come on follow-up #1)\nSat–Sun: Solve 6 timed DSA problems + 1 mock interview"
-      }
-    ],
-    "related": [
-      {
-        "label": "Cold Email & Referral Generator",
-        "href": "../tools/cold-email-generator.html"
-      },
-      {
-        "label": "Tier-3 Off-Campus Playbook",
-        "href": "../placements/tier3-offcampus-startup-playbook.html"
-      }
-    ]
-  },
-  {
     "slug": "top-40-javascript-typescript-output-interview-questions-2026",
     "tag": "Interview Prep",
     "title": "Top 40 JavaScript & TypeScript Output-Based Interview Questions (2026)",
