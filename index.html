@@ -78,10 +78,10 @@
     </a>
 
     <ul class="nav-links" id="navLinks">
-      <li><a href="placements.html" style="color:#22d3ee">Placements</a></li>
-      <li><a href="workspace.html">Workspace</a></li>
+      <li><a href="placement-predictor.html" style="color:#22d3ee">Package Predictor</a></li>
+      <li><a href="tools/ctc-inhand-calculator.html">In-Hand Calc</a></li>
+      <li><a href="placements.html">12 Companies</a></li>
       <li><a href="dsa-sheet.html">50 DSA Sheet</a></li>
-      <li><a href="leaderboard.html">Leaderboard</a></li>
       <li><a href="#tools">Free Tools</a></li>
     </ul>
 
@@ -99,56 +99,70 @@
 
       <div class="container hero-layout">
         <div>
-          <span class="eyebrow"><span class="live-dot"></span> FREE 90-DAY PLACEMENT &amp; AI WORKSPACE &bull; ZERO LOGIN</span>
-          <h1>Go From <span class="grad-text">College Code to Job-Ready</span> in 90 Days</h1>
-          <p class="hero-desc">Not just another blog. StackRepo is your daily interactive career workspace — track your AI/MERN/SDE Readiness Score, solve the interactive 50 DSA Sheet, pass daily interview quizzes, and share your streak.</p>
+          <span class="eyebrow"><span class="live-dot"></span> INDIA’S FREE VIRAL PLACEMENT, SALARY &amp; AI WORKSPACE &bull; 2026</span>
+          <h1>Predict Your <span class="grad-text">2026 Package</span> &amp; Go Job-Ready in 90 Days</h1>
+          <p class="hero-desc">Stop guessing your placement odds. Test your realistic LPA band in 60 seconds, calculate exact 2026 in-hand salary for TCS/Amazon/Startups, visualize DSA live, and crack 12 top Indian hiring companies — 100% free.</p>
 
           <div class="btn-row">
-            <a class="btn btn-primary" href="workspace.html">Launch 90-Day Workspace <i class="fa-solid fa-rocket"></i></a>
-            <a class="btn btn-ghost" href="dsa-sheet.html"><i class="fa-solid fa-list-check"></i> Open 50 DSA Sheet</a>
+            <a class="btn btn-primary" href="placement-predictor.html"><i class="fa-solid fa-fire"></i> Predict My Package (60s)</a>
+            <a class="btn btn-ghost" href="tools/ctc-inhand-calculator.html"><i class="fa-solid fa-indian-rupee-sign"></i> CTC to In-Hand Calc</a>
           </div>
 
           <div class="hero-metrics">
             <div class="metric-item"><strong id="homeDsaStat">50</strong><span>Interactive DSA</span></div>
-            <div class="metric-item"><strong>6+</strong><span>Company Guides</span></div>
-            <div class="metric-item"><strong>20</strong><span>Cheatsheets</span></div>
-            <div class="metric-item"><strong>69</strong><span>Indexed Pages</span></div>
+            <div class="metric-item"><strong>12</strong><span>Company Guides</span></div>
+            <div class="metric-item"><strong>8</strong><span>Free Viral Tools</span></div>
+            <div class="metric-item"><strong>83</strong><span>Indexed Pages</span></div>
           </div>
         </div>
 
-        <!-- Live Interactive Console Quick-Launcher -->
+        <!-- Live Interactive Console + Instant CTC In-Hand Mini-Widget -->
         <aside class="console-shell" aria-label="Interactive Quick Launch Console">
           <div class="console-inner">
             <div class="console-top">
               <div class="dots"><i></i><i></i><i></i></div>
-              <span class="console-status" id="homeReadyBadge"><span class="live-dot"></span> YOUR DAILY WORKSPACE</span>
+              <span class="console-status" id="homeReadyBadge"><span class="live-dot"></span> LIVE 2026 IN-HAND PREVIEW</span>
             </div>
 
-            <div class="cmd-live-line" aria-live="polite">
-              <span style="color:#64748b;">$</span>
+            <div style="background:rgba(3,7,18,.82);border:1px solid rgba(52,211,153,.32);border-radius:14px;padding:14px 16px;margin-bottom:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:#94a3b8;font-family:var(--font-mono);margin-bottom:6px;">
+                <span>SLIDE TARGET CTC</span>
+                <strong id="miniCtcVal" style="color:#22d3ee;font-size:.9rem;">₹12.0 LPA</strong>
+              </div>
+              <input id="miniCtcSlider" type="range" min="3.5" max="45" step="0.5" value="12" aria-label="Slide target CTC in LPA" style="width:100%;accent-color:#22d3ee;cursor:pointer;margin-bottom:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;">
+                <div>
+                  <span style="font-size:.72rem;color:#6ee7b7;font-family:var(--font-mono);display:block;">EST. MONTHLY IN-HAND (2026 TAX)</span>
+                  <strong id="miniInHand" style="font-family:var(--font-display);font-size:1.5rem;color:#fff;">₹95,100/mo</strong>
+                </div>
+                <a href="tools/ctc-inhand-calculator.html" style="font-size:.8rem;color:#22d3ee;font-weight:700;text-decoration:none;">Full Breakdown &rarr;</a>
+              </div>
+            </div>
+
+            <div class="cmd-live-line" aria-live="polite" style="display:none;">
               <span id="liveCmdText"></span><span class="cmd-cursor"></span>
             </div>
 
             <div class="console-list">
-              <a class="console-item" href="placements.html">
-                <span class="console-item-l"><i class="fa-solid fa-building"></i> Tier-2/3 Big Tech &amp; Startup Placements</span>
-                <span class="pill-tag live">NEW</span>
+              <a class="console-item" href="placement-predictor.html">
+                <span class="console-item-l"><i class="fa-solid fa-fire" style="color:#fb7185;"></i> 60-Sec Package Predictor + PNG Card</span>
+                <span class="pill-tag live">VIRAL</span>
               </a>
-              <a class="console-item" href="workspace.html">
-                <span class="console-item-l"><i class="fa-solid fa-gauge-high"></i> 90-Day Readiness Workspace + Quiz</span>
-                <span class="pill-tag live">START</span>
+              <a class="console-item" href="tools/dsa-visualizer.html">
+                <span class="console-item-l"><i class="fa-solid fa-chart-column" style="color:#a78bfa;"></i> Interactive Live DSA Visualizer</span>
+                <span class="pill-tag ai">NEW</span>
+              </a>
+              <a class="console-item" href="placements.html">
+                <span class="console-item-l"><i class="fa-solid fa-building"></i> 12 Company Placement Guides (TCS→Google)</span>
+                <span class="pill-tag live">12 GUIDES</span>
               </a>
               <a class="console-item" href="dsa-sheet.html">
                 <span class="console-item-l"><i class="fa-solid fa-list-check"></i> Interactive 50 DSA Sheet (Tracker)</span>
                 <span class="pill-tag ai">0/50</span>
               </a>
-              <a class="console-item" href="tools/cold-email-generator.html">
-                <span class="console-item-l"><i class="fa-solid fa-paper-plane"></i> Off-Campus Cold Email &amp; Referral DM</span>
-                <span class="pill-tag ai">VIRAL</span>
-              </a>
-              <a class="console-item" href="leaderboard.html">
-                <span class="console-item-l"><i class="fa-solid fa-trophy"></i> Live Student &amp; College Leaderboard</span>
-                <span class="pill-tag">LIVE</span>
+              <a class="console-item" href="workspace.html">
+                <span class="console-item-l"><i class="fa-solid fa-gauge-high"></i> 90-Day Readiness Workspace + Quiz</span>
+                <span class="pill-tag">START</span>
               </a>
             </div>
           </div>
@@ -311,6 +325,51 @@
         </div>
 
         <div class="tools-grid">
+          <a class="bento-card reveal" href="placement-predictor.html" style="border-color:rgba(251,113,133,.45);">
+            <div>
+              <span class="tool-icon-box"><i class="fa-solid fa-fire"></i></span>
+              <h3>60-Sec Package Predictor</h3>
+              <p>Test your DSA, SQL &amp; projects, predict your 2026 LPA band, and download a shareable neon PNG Score Card.</p>
+            </div>
+            <div class="bento-foot"><span>Predict Score &amp; LPA</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </a>
+
+          <a class="bento-card reveal" href="tools/ctc-inhand-calculator.html" style="border-color:rgba(52,211,153,.45);">
+            <div>
+              <span class="tool-icon-box"><i class="fa-solid fa-indian-rupee-sign"></i></span>
+              <h3>CTC &rarr; In-Hand Calc (2026)</h3>
+              <p>Real monthly take-home pay for TCS, Infosys, Accenture, Razorpay, Flipkart &amp; Amazon under ₹12.75L zero-tax rules.</p>
+            </div>
+            <div class="bento-foot"><span>Calculate Salary</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </a>
+
+          <a class="bento-card reveal" href="tools/dsa-visualizer.html" style="border-color:rgba(167,139,250,.45);">
+            <div>
+              <span class="tool-icon-box"><i class="fa-solid fa-chart-column"></i></span>
+              <h3>Live DSA Visualizer</h3>
+              <p>Watch Binary Search, Sliding Window, Quick Sort &amp; Bubble Sort animate step-by-step with live pointers.</p>
+            </div>
+            <div class="bento-foot"><span>Run Visualizer</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </a>
+
+          <a class="bento-card reveal" href="tools/resume-ats-checker.html">
+            <div>
+              <span class="tool-icon-box"><i class="fa-solid fa-file-circle-check"></i></span>
+              <h3>ATS Resume Checker</h3>
+              <p>Score your resume against MERN, SDE, and AI Engineer hiring keywords + fix missing impact metrics.</p>
+            </div>
+            <div class="bento-foot"><span>Check Score</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </a>
+
+          <a class="bento-card reveal" href="tools/cold-email-generator.html">
+            <div>
+              <span class="tool-icon-box"><i class="fa-solid fa-paper-plane"></i></span>
+              <h3>Cold Email &amp; Referral DM</h3>
+              <p>Generate crisp &lt;90-word cold emails for startup founders and LinkedIn SDE referral requests in 10 seconds.</p>
+            </div>
+            <div class="bento-foot"><span>Generate DM</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </a>
+
           <a class="bento-card reveal" href="tools/ai-prompt-builder.html">
             <div>
               <span class="tool-icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
@@ -318,15 +377,6 @@
               <p>Generate structured XML/JSON system prompts with real-time token &amp; word estimation.</p>
             </div>
             <div class="bento-foot"><span>Launch Tool</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-          </a>
-
-          <a class="bento-card reveal" href="tools/resume-ats-checker.html">
-            <div>
-              <span class="tool-icon-box"><i class="fa-solid fa-file-circle-check"></i></span>
-              <h3>ATS Resume Checker</h3>
-              <p>Score your resume against MERN, SDE, and AI Engineer hiring keywords instantly.</p>
-            </div>
-            <div class="bento-foot"><span>Check Score</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
           </a>
 
           <a class="bento-card reveal" href="tools/json-formatter.html">
@@ -346,6 +396,17 @@
             </div>
             <div class="bento-foot"><span>Inspect JWT</span><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
           </a>
+        </div>
+
+        <div class="reveal" style="margin-top:26px;padding:18px 22px;border-radius:18px;background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(6,182,212,.12));border:1px solid rgba(52,211,153,.32);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;">
+          <div>
+            <strong style="color:#fff;font-family:var(--font-display);font-size:1.05rem;">🚀 Help Your College Placement Group!</strong>
+            <span style="display:block;color:#cbd5e1;font-size:.88rem;margin-top:2px;">Share StackRepo’s free 2026 Package Predictor, CTC In-Hand Calculator &amp; 12 Company Guides in 1 tap.</span>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a target="_blank" rel="noopener" href="https://wa.me/?text=🔥%20Found%20this%20crazy%20free%202026%20Placement%20%26%20AI%20Hub%20for%20BTech%20students%20—%2060-sec%20Package%20Predictor%20(with%20PNG%20score%20card),%20TCS/Amazon%20In-Hand%20Salary%20Calculator,%20Live%20DSA%20Visualizer%20%26%2012%20Company%20Guides:%20https://stackrepo.netlify.app/" class="btn btn-primary" style="background:linear-gradient(135deg,#10b981,#059669);padding:10px 18px;font-size:.88rem;"><i class="fa-brands fa-whatsapp"></i> Share on WhatsApp</a>
+            <a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fstackrepo.netlify.app%2F" class="btn btn-ghost" style="padding:10px 18px;font-size:.88rem;"><i class="fa-brands fa-linkedin"></i> Share on LinkedIn</a>
+          </div>
         </div>
       </div>
     </section>
@@ -459,7 +520,7 @@
           <h4>Explore</h4>
           <ul>
             <li><a href="tools.html">Free AI &amp; Dev Tools</a></li>
-            <li><a href="blog.html">All 23 Engineering Guides</a></li>
+            <li><a href="blog.html">All 25 Engineering Guides</a></li>
             <li><a href="free-projects.html">Free Open-Source Projects</a></li>
             <li><a href="#starter-kit">Free Starter Kit</a></li>
           </ul>
@@ -486,7 +547,8 @@
       <div class="footer-bottom">
         <span>&copy; 2026 STACK.REPO &bull; Futuristic AI &amp; Developer Hub.</span>
         <div>
-          <a href="sitemap.xml" style="margin-right:16px;">Sitemap (72 URLs)</a>
+          <a href="sitemap.xml" style="margin-right:16px;">Sitemap (83 URLs)</a>
+          <a href="rss.xml" style="margin-right:16px;">RSS Feed</a>
           <a href="robots.txt">Robots.txt</a>
         </div>
       </div>
@@ -650,7 +712,31 @@
           .finally(() => { btn.disabled = false; btn.innerHTML = 'Send Message <i class="fa-solid fa-paper-plane"></i>'; });
       });
     }
-    // 8. Sync Live Returning-Student Progress into Hero Console
+    // 8. Live Interactive Hero Mini CTC-to-In-Hand Calculator (2026 New Tax Regime)
+    const miniSlider = document.getElementById('miniCtcSlider');
+    const miniVal = document.getElementById('miniCtcVal');
+    const miniOut = document.getElementById('miniInHand');
+    function updateMiniCtc() {
+      if (!miniSlider || !miniVal || !miniOut) return;
+      const lpa = parseFloat(miniSlider.value) || 12;
+      const baseRatio = lpa <= 12 ? 0.90 : lpa <= 25 ? 0.78 : 0.50;
+      const base = lpa * 100000 * baseRatio;
+      const taxable = Math.max(0, base - 75000);
+      let tax = 0;
+      if (taxable > 1200000) {
+        const slabs = [[400000,0],[800000,0.05],[1200000,0.10],[1600000,0.15],[2000000,0.20],[2400000,0.25],[Infinity,0.30]];
+        let prev = 0;
+        for (const [lim, rt] of slabs) { if (taxable > prev) { tax += (Math.min(taxable, lim) - prev) * rt; prev = lim; } }
+        if (tax > taxable - 1200000) tax = taxable - 1200000;
+        tax = Math.round(tax * 1.04);
+      }
+      const monthly = Math.round((base - 21600 - 2400 - tax) / 12);
+      miniVal.textContent = `₹${lpa.toFixed(1)} LPA`;
+      miniOut.textContent = `₹${monthly.toLocaleString('en-IN')}/mo`;
+    }
+    if (miniSlider) { miniSlider.addEventListener('input', updateMiniCtc); updateMiniCtc(); }
+
+    // 9. Sync Live Returning-Student Progress into Hero Console
     try {
       const dsa = JSON.parse(localStorage.getItem('stackrepo_dsa50_v1') || '{}');
       const solved = Object.values(dsa.solved || {}).filter(Boolean).length;

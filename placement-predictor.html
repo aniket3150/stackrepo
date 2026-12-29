@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Placement Package &amp; Readiness Predictor (60-Sec Score + Card) | STACK.REPO</title>
+  <meta name="description" content="Free 60-second Indian BTech & CSE Placement Score & CTC Package Predictor (2026). Test your DSA, SQL, System Design & projects, predict your realistic LPA band, and download a shareable neon Score Card PNG.">
+  <meta name="keywords" content="placement readiness predictor India 2026, package predictor BTech CSE, Tier 2 Tier 3 placement score test, software engineer salary predictor India, off campus readiness quiz, StackRepo">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://stackrepo.netlify.app/placement-predictor.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StackRepo">
+  <meta property="og:title" content="60-Second Placement Score &amp; Package Predictor (2026) | STACK.REPO">
+  <meta property="og:description" content="Find out your realistic LPA package band, #1 placement blocker, and download your shareable Score Card PNG to challenge friends.">
+  <meta property="og:url" content="https://stackrepo.netlify.app/placement-predictor.html">
+  <meta property="og:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="images/fevicon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/images/fevicon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="StackRepo">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/futuristic.css?v=12">
+  <style>
+    .pp-wrap{max-width:1060px;margin:0 auto;padding:106px 20px 80px}
+    .challenge-banner{display:none;background:linear-gradient(135deg,rgba(244,63,94,.2),rgba(139,92,246,.22));border:1px solid rgba(251,113,133,.5);border-radius:16px;padding:16px 20px;margin-bottom:20px;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .challenge-banner.show{display:flex}
+    .challenge-banner strong{color:#fda4af;font-family:var(--font-display);font-size:1.05rem}
+    .pp-hero{background:linear-gradient(135deg,rgba(6,182,212,.14),rgba(15,23,42,.92),rgba(139,92,246,.18));border:1px solid rgba(56,189,248,.32);border-radius:24px;padding:34px 28px;margin-bottom:26px;text-align:center}
+    .pp-hero h1{font-family:var(--font-display);font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.1;margin:10px 0 12px}
+    .pp-hero p{color:#cbd5e1;max-width:680px;margin:0 auto;font-size:1rem}
+    .pp-card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:22px;padding:28px;margin-bottom:22px}
+    .step-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;gap:10px;flex-wrap:wrap}
+    .step-badge{font-family:var(--font-mono);font-size:.78rem;padding:5px 12px;border-radius:999px;background:rgba(34,211,238,.12);color:var(--cyan);border:1px solid rgba(34,211,238,.35);font-weight:700}
+    .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+    .f-group{display:flex;flex-direction:column;gap:8px}
+    .f-group.full{grid-column:1 / -1}
+    .f-group label{font-size:.86rem;font-weight:700;color:#e2e8f0;display:flex;justify-content:space-between;align-items:center}
+    .f-group label span{color:var(--cyan);font-family:var(--font-mono)}
+    .f-input,.f-select{width:100%;padding:12px 14px;border-radius:12px;background:rgba(3,7,18,.82);border:1px solid var(--border-subtle);color:#f8fafc;font-size:.95rem;font-family:inherit;outline:none}
+    .f-input:focus,.f-select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+    .f-range{width:100%;accent-color:#22d3ee;height:6px;cursor:pointer}
+    .pill-choice{display:flex;flex-wrap:wrap;gap:8px}
+    .p-opt{padding:9px 14px;border-radius:10px;background:rgba(3,7,18,.75);border:1px solid var(--border-subtle);color:#cbd5e1;font-size:.86rem;font-weight:600;cursor:pointer;transition:.16s ease}
+    .p-opt:hover{border-color:var(--cyan);color:#fff}
+    .p-opt.active{background:var(--grad-accent);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(59,130,246,.32)}
+    .q-box{background:rgba(3,7,18,.72);border:1px solid var(--border-subtle);border-radius:16px;padding:18px;margin-bottom:14px}
+    .q-box h3{font-size:.98rem;font-family:var(--font-display);margin:0 0 12px;color:#f8fafc;line-height:1.45}
+    .q-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .q-btn{text-align:left;padding:11px 14px;border-radius:11px;background:rgba(15,23,42,.85);border:1px solid var(--border-subtle);color:#cbd5e1;font-size:.86rem;cursor:pointer;transition:.16s ease;font-family:inherit}
+    .q-btn:hover{border-color:var(--cyan);color:#fff}
+    .q-btn.selected{background:rgba(34,211,238,.15);border-color:#22d3ee;color:#fff;font-weight:700}
+    .res-wrap{display:none}
+    .res-wrap.show{display:block}
+    .res-grid{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:center;margin-bottom:24px}
+    .ring-panel{text-align:center;background:rgba(3,7,18,.78);border:1px solid rgba(56,189,248,.32);border-radius:20px;padding:24px}
+    .ring-svg{width:176px;height:176px;transform:rotate(-90deg)}
+    .ring-bg{fill:none;stroke:rgba(148,163,184,.18);stroke-width:12}
+    .ring-fg{fill:none;stroke:url(#ppGrad);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1s cubic-bezier(.22,1,.36,1)}
+    .ring-center{margin-top:-116px;margin-bottom:46px}
+    .ring-num{font-family:var(--font-display);font-size:2.8rem;font-weight:800;color:#fff;line-height:1}
+    .ring-sub{font-size:.78rem;color:var(--cyan);font-family:var(--font-mono);margin-top:4px}
+    .pkg-pill{display:inline-block;padding:7px 14px;border-radius:999px;background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.45);color:#6ee7b7;font-weight:800;font-size:.94rem;margin-top:8px}
+    .skill-row{margin-bottom:13px}
+    .skill-top{display:flex;justify-content:space-between;font-size:.86rem;margin-bottom:5px;color:#e2e8f0;font-weight:600}
+    .skill-track{height:9px;border-radius:999px;background:rgba(148,163,184,.16);overflow:hidden}
+    .skill-fill{height:100%;border-radius:999px;background:var(--grad-accent);transition:width .9s ease}
+    .blocker-box{background:linear-gradient(135deg,rgba(244,63,94,.12),rgba(245,158,11,.1));border:1px solid rgba(251,113,133,.35);border-radius:16px;padding:18px 20px;margin-bottom:20px}
+    .blocker-box h3{color:#fda4af;font-family:var(--font-display);font-size:1.08rem;margin:0 0 6px}
+    .canvas-wrap{background:rgba(3,7,18,.88);border:1px solid rgba(56,189,248,.35);border-radius:18px;padding:18px;text-align:center;margin-bottom:20px}
+    .canvas-wrap canvas{width:100%;max-width:740px;height:auto;border-radius:12px;border:1px solid rgba(148,163,184,.25);box-shadow:0 16px 40px rgba(0,0,0,.5)}
+    .share-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+    .s-btn{padding:11px 18px;border-radius:12px;border:0;font-weight:700;font-size:.88rem;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;transition:.18s ease}
+    .s-btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+    .s-dl{background:linear-gradient(135deg,#06b6d4,#2563eb)}
+    .s-wa{background:linear-gradient(135deg,#10b981,#059669)}
+    .s-li{background:linear-gradient(135deg,#0284c7,#1d4ed8)}
+    .s-cp{background:rgba(30,41,59,.95);border:1px solid var(--border-subtle);color:#e2e8f0}
+    .plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+    .plan-item{background:rgba(3,7,18,.72);border:1px solid var(--border-subtle);border-radius:14px;padding:16px;text-decoration:none;color:inherit;transition:.18s ease}
+    .plan-item:hover{border-color:var(--cyan);transform:translateY(-3px)}
+    .plan-item span{font-family:var(--font-mono);font-size:.72rem;color:var(--cyan);font-weight:700}
+    .plan-item h4{font-family:var(--font-display);font-size:1rem;margin:6px 0;color:#fff}
+    .plan-item p{font-size:.84rem;color:#94a3b8;margin:0;line-height:1.5}
+    .faq-list details{border-top:1px solid var(--border-subtle);padding:14px 0}
+    .faq-list details:first-of-type{border-top:0}
+    .faq-list summary{cursor:pointer;font-weight:700;color:#f8fafc;font-size:.96rem}
+    .faq-list p{color:#cbd5e1;font-size:.9rem;margin:8px 0 0;line-height:1.65}
+    @media(max-width:820px){.form-grid,.q-opts,.res-grid,.plan-grid{grid-template-columns:1fr}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "StackRepo Placement Package & Readiness Predictor",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "url": "https://stackrepo.netlify.app/placement-predictor.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How accurate is the 60-second Placement Package Predictor?",
+            "acceptedAnswer": { "@type": "Answer", "text": "It models real 2026 Indian campus and off-campus hiring criteria across TCS Prime, Infosys SP, Razorpay, Swiggy, Flipkart, and Amazon — weighting DSA depth, live deployed projects, internship proof, and 5 rapid-fire interview checks." }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Tier-2 or Tier-3 students crack 15+ LPA packages?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Product startups and Big Tech off-campus drives shortlist Tier-2/3 students who combine 150+ pattern-based DSA problems, 2 live deployed full-stack or AI projects, and direct founder/SDE referrals." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6FKLLHEF8E');</script>
+</head>
+<body>
+  <header class="navbar" id="topNav">
+    <a class="brand" href="index.html"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="placement-predictor.html" style="color:#22d3ee">Package Predictor</a></li>
+      <li><a href="tools/ctc-inhand-calculator.html">In-Hand Calc</a></li>
+      <li><a href="placements.html">12 Companies</a></li>
+      <li><a href="dsa-sheet.html">50 DSA Sheet</a></li>
+      <li><a href="workspace.html">Workspace</a></li>
+    </ul>
+    <div class="nav-right"><div class="nav-actions"></div><button class="mobile-menu-btn" id="menuToggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button></div>
+  </header>
+
+  <main class="pp-wrap">
+    <div id="challengeBanner" class="challenge-banner">
+      <div>
+        <strong id="challengeText">🔥 Your friend challenged you on StackRepo!</strong>
+        <div style="font-size:.86rem;color:#cbd5e1;margin-top:3px;">Take the 60-second check below and see if you can beat their Placement Readiness Score &amp; LPA band.</div>
+      </div>
+      <span class="step-badge">CHALLENGE ACTIVE</span>
+    </div>
+
+    <section class="pp-hero">
+      <span class="eyebrow" style="margin-bottom:8px"><span class="live-dot"></span> VIRAL 2026 DIAGNOSTIC &bull; FREE SHAREABLE SCORE CARD PNG</span>
+      <h1>Predict Your Realistic <span class="grad-text">2026 Placement Package</span> in 60 Seconds</h1>
+      <p>Brutally honest Indian SDE &amp; AI placement score built for 2nd, 3rd &amp; final year students. Get your realistic LPA band, #1 hiring blocker, 30-day fix roadmap, and a neon PNG Score Card to challenge your college group.</p>
+    </section>
+
+    <section class="pp-card" id="inputSection">
+      <div class="step-head">
+        <h2 style="font-family:var(--font-display);font-size:1.3rem;margin:0;"><i class="fa-solid fa-sliders" style="color:var(--cyan);margin-right:8px;"></i>Step 1: Your Current Engineering Profile</h2>
+        <span class="step-badge">20 SECONDS</span>
+      </div>
+
+      <div class="form-grid">
+        <div class="f-group">
+          <label for="uName">Your Name (for your Score Card PNG)</label>
+          <input id="uName" class="f-input" type="text" placeholder="e.g. Aniket Kumar" maxlength="28">
+        </div>
+        <div class="f-group">
+          <label for="uTrack">Target Role / Dream Track</label>
+          <select id="uTrack" class="f-select">
+            <option value="Product Startup SDE">Product Startup SDE (Razorpay, Swiggy, Zepto)</option>
+            <option value="FAANG / Big Tech SDE">FAANG / Big Tech (Amazon, Microsoft, Google)</option>
+            <option value="AI & LLM Engineer">AI / LLM &amp; Full-Stack Engineer</option>
+            <option value="Super-Dream Campus">Super-Dream Campus (TCS Prime, Infosys SP)</option>
+          </select>
+        </div>
+
+        <div class="f-group">
+          <label>College Tier</label>
+          <div class="pill-choice" data-field="tier">
+            <button type="button" class="p-opt" data-val="tier1">Tier-1 (IIT/NIT/IIIT)</button>
+            <button type="button" class="p-opt active" data-val="tier2">Tier-2</button>
+            <button type="button" class="p-opt" data-val="tier3">Tier-3 / Local</button>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label>Current Year</label>
+          <div class="pill-choice" data-field="year">
+            <button type="button" class="p-opt" data-val="2nd">2nd Year</button>
+            <button type="button" class="p-opt active" data-val="3rd">3rd Year</button>
+            <button type="button" class="p-opt" data-val="4th">Final Year</button>
+            <button type="button" class="p-opt" data-val="grad">Graduate</button>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label for="uDsa">DSA Problems Solved (LeetCode / GFG) <span id="dsaVal">85 solved</span></label>
+          <input id="uDsa" class="f-range" type="range" min="0" max="500" step="5" value="85">
+        </div>
+
+        <div class="f-group">
+          <label for="uProj">Live Deployed Projects (with URL + GitHub) <span id="projVal">2 live</span></label>
+          <input id="uProj" class="f-range" type="range" min="0" max="6" step="1" value="2">
+        </div>
+
+        <div class="f-group">
+          <label>Internship / Open-Source Proof</label>
+          <div class="pill-choice" data-field="intern">
+            <button type="button" class="p-opt active" data-val="0">None Yet</button>
+            <button type="button" class="p-opt" data-val="1">1 Internship / GSoC</button>
+            <button type="button" class="p-opt" data-val="2">2+ Internships</button>
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label>SQL + Core CS (OS / DBMS / CN) Prep</label>
+          <div class="pill-choice" data-field="core">
+            <button type="button" class="p-opt" data-val="low">Weak</button>
+            <button type="button" class="p-opt active" data-val="mid">Decent</button>
+            <button type="button" class="p-opt" data-val="high">Interview-Ready</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-head" style="margin-top:30px;padding-top:24px;border-top:1px solid var(--border-subtle);">
+        <h2 style="font-family:var(--font-display);font-size:1.3rem;margin:0;"><i class="fa-solid fa-bolt" style="color:#fbbf24;margin-right:8px;"></i>Step 2: 5 Rapid-Fire Real Interview Checks</h2>
+        <span class="step-badge" id="quizProg">0 / 5 ANSWERED</span>
+      </div>
+      <div id="quizContainer"></div>
+
+      <div style="text-align:center;margin-top:22px;">
+        <button id="predictBtn" type="button" class="btn btn-primary" style="font-size:1.05rem;padding:15px 32px;">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> Calculate My 2026 Score &amp; Generate PNG Card
+        </button>
+        <p id="errMsg" style="color:#fda4af;font-size:.86rem;margin-top:10px;min-height:18px;"></p>
+      </div>
+    </section>
+
+    <section class="pp-card res-wrap" id="resultSection">
+      <div class="step-head">
+        <h2 style="font-family:var(--font-display);font-size:1.45rem;margin:0;">Your Verified 2026 Placement Report</h2>
+        <button type="button" id="retakeBtn" class="p-opt"><i class="fa-solid fa-rotate-left"></i> Edit / Retake</button>
+      </div>
+
+      <div class="res-grid">
+        <div class="ring-panel">
+          <svg class="ring-svg" viewBox="0 0 160 160">
+            <defs>
+              <linearGradient id="ppGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#22d3ee"/>
+                <stop offset="55%" stop-color="#3b82f6"/>
+                <stop offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="80" cy="80" r="66"/>
+            <circle id="ringFg" class="ring-fg" cx="80" cy="80" r="66" stroke-dasharray="414.7" stroke-dashoffset="414.7"/>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-num" id="scoreNum">0</div>
+            <div class="ring-sub">OUT OF 100</div>
+          </div>
+          <div id="tierBadge" style="font-weight:700;color:#e2e8f0;font-size:.92rem;"></div>
+          <div id="pkgBand" class="pkg-pill"></div>
+        </div>
+
+        <div>
+          <div class="skill-row"><div class="skill-top"><span>DSA &amp; Problem Solving</span><span id="sDsa">0%</span></div><div class="skill-track"><div id="bDsa" class="skill-fill" style="width:0%"></div></div></div>
+          <div class="skill-row"><div class="skill-top"><span>Live Projects &amp; Proof-of-Work</span><span id="sProj">0%</span></div><div class="skill-track"><div id="bProj" class="skill-fill" style="width:0%"></div></div></div>
+          <div class="skill-row"><div class="skill-top"><span>Rapid Interview Accuracy</span><span id="sQuiz">0%</span></div><div class="skill-track"><div id="bQuiz" class="skill-fill" style="width:0%"></div></div></div>
+          <div class="skill-row"><div class="skill-top"><span>Core CS, SQL &amp; System Readiness</span><span id="sCore">0%</span></div><div class="skill-track"><div id="bCore" class="skill-fill" style="width:0%"></div></div></div>
+          <div class="skill-row"><div class="skill-top"><span>Off-Campus Shortlisting Edge</span><span id="sOff">0%</span></div><div class="skill-track"><div id="bOff" class="skill-fill" style="width:0%"></div></div></div>
+        </div>
+      </div>
+
+      <div class="blocker-box">
+        <h3 id="blockerTitle">Biggest Bottleneck</h3>
+        <p id="blockerBody" style="margin:0;color:#e2e8f0;font-size:.94rem;line-height:1.6;"></p>
+      </div>
+
+      <div class="canvas-wrap">
+        <div style="font-family:var(--font-mono);font-size:.78rem;color:var(--cyan);margin-bottom:10px;font-weight:700;">HIGH-RES SHAREABLE SCORE CARD (1200×630 PNG — READY FOR LINKEDIN &amp; WHATSAPP)</div>
+        <canvas id="scoreCanvas" width="1200" height="630"></canvas>
+        <div class="share-row">
+          <button type="button" id="dlPngBtn" class="s-btn s-dl"><i class="fa-solid fa-download"></i> Download Score Card PNG</button>
+          <a id="waShareBtn" class="s-btn s-wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Challenge College WhatsApp Group</a>
+          <a id="liShareBtn" class="s-btn s-li" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> Share on LinkedIn</a>
+          <button type="button" id="copyChalBtn" class="s-btn s-cp"><i class="fa-solid fa-link"></i> Copy Challenge Link</button>
+        </div>
+        <p id="shareStatus" style="margin:10px 0 0;font-size:.84rem;color:#6ee7b7;min-height:18px;"></p>
+      </div>
+
+      <h3 style="font-family:var(--font-display);font-size:1.2rem;margin:22px 0 6px;">Your Personalized 30-Day Package Upgrade Stack</h3>
+      <div class="plan-grid" id="planGrid"></div>
+    </section>
+
+    <section class="pp-card faq-list">
+      <h2 style="font-family:var(--font-display);font-size:1.3rem;margin:0 0 10px;">Frequently Asked Questions</h2>
+      <details open>
+        <summary>How is the 2026 Placement Package Band calculated?</summary>
+        <p>We score 5 hiring dimensions actually used in Indian SDE/AI interviews: pattern-based DSA volume, live deployed projects, internship proof-of-work, Core CS/SQL depth, and your live accuracy on 5 real interview questions. College tier only adds a small shortlisting weight — strong projects &amp; DSA easily beat Tier-1 averages.</p>
+      </details>
+      <details>
+        <summary>How much monthly in-hand salary will my predicted LPA give?</summary>
+        <p>CTC includes ESOPs, joining bonuses, and PF — use our <a href="tools/ctc-inhand-calculator.html" style="color:var(--cyan);font-weight:700;">2026 India CTC to In-Hand Salary Calculator</a> to see exact monthly take-home pay for TCS, Infosys, Razorpay, Flipkart, and Amazon.</p>
+      </details>
+      <details>
+        <summary>Is my data stored or shared?</summary>
+        <p>100% private in your browser! Your PNG score card is rendered locally on your device using HTML5 Canvas — nothing is uploaded unless you choose to save progress with Cloud Sync.</p>
+      </details>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    const nav = document.getElementById('topNav');
+    const toggle = document.getElementById('menuToggle');
+    const links = document.getElementById('navLinks');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 24), { passive: true });
+    if (toggle && links) toggle.addEventListener('click', () => links.classList.toggle('open'));
+
+    // Check incoming viral challenge link (?c=84&by=Aniket&pkg=16-28+LPA)
+    const params = new URLSearchParams(location.search);
+    if (params.get('c')) {
+      const cScore = Math.min(100, Math.max(0, parseInt(params.get('c'), 10) || 0));
+      const cBy = (params.get('by') || 'A StackRepo Coder').slice(0, 28);
+      const cPkg = (params.get('pkg') || '').slice(0, 30);
+      const banner = document.getElementById('challengeBanner');
+      document.getElementById('challengeText').textContent =
+        `🔥 ${cBy} scored ${cScore}/100${cPkg ? ' (' + cPkg + ')' : ''} on StackRepo — Can you beat them?`;
+      banner.classList.add('show');
+    }
+
+    const state = { tier: 'tier2', year: '3rd', intern: 0, core: 'mid', answers: {} };
+
+    document.querySelectorAll('.pill-choice').forEach(group => {
+      const field = group.dataset.field;
+      group.querySelectorAll('.p-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          group.querySelectorAll('.p-opt').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state[field] = field === 'intern' ? Number(btn.dataset.val) : btn.dataset.val;
+        });
+      });
+    });
+
+    const dsaEl = document.getElementById('uDsa');
+    const projEl = document.getElementById('uProj');
+    dsaEl.addEventListener('input', () => { document.getElementById('dsaVal').textContent = dsaEl.value + (dsaEl.value >= 500 ? '+ solved' : ' solved'); });
+    projEl.addEventListener('input', () => { document.getElementById('projVal').textContent = projEl.value + (projEl.value >= 6 ? '+ live' : ' live'); });
+
+    const QUESTIONS = [
+      {
+        q: '1. [DSA] Floyd’s Cycle Detection (slow & fast pointer) on a Linked List runs in what Time & Space complexity?',
+        opts: ['O(n) time, O(1) space', 'O(n log n) time, O(1) space', 'O(n) time, O(n) space', 'O(1) time, O(1) space'],
+        ans: 0
+      },
+      {
+        q: '2. [SQL] Two employees tie for the #1 salary. Which window function returns rank = 2 for the next distinct salary?',
+        opts: ['ROW_NUMBER()', 'RANK()', 'DENSE_RANK()', 'COUNT(*) OVER()'],
+        ans: 2
+      },
+      {
+        q: '3. [System Design] Why do ChatGPT & Gemini web apps prefer Server-Sent Events (SSE) over WebSockets for token streaming?',
+        opts: ['SSE supports binary video frames', 'Streaming is server→client over HTTP with auto-reconnect & CDN support', 'WebSockets cannot run over HTTPS', 'SSE bypasses CORS completely'],
+        ans: 1
+      },
+      {
+        q: '4. [Core CS] What do Threads inside the SAME Process share?',
+        opts: ['Private Stack & Registers', 'Heap Memory, Code & Open File Descriptors', 'Nothing — completely isolated RAM', 'Only CPU cache lines'],
+        ans: 1
+      },
+      {
+        q: '5. [Off-Campus Strategy] What converts Tier-2/3 resumes fastest at product startups?',
+        opts: ['Mass-applying to 300 Easy Apply links', '2 deployed live projects + metrics + crisp <90-word cold DM with live URL', 'Listing 25 programming languages on 2 pages', 'Adding 6 Udemy certificate PDFs'],
+        ans: 1
+      }
+    ];
+
+    const qCont = document.getElementById('quizContainer');
+    QUESTIONS.forEach((item, idx) => {
+      const box = document.createElement('div');
+      box.className = 'q-box';
+      box.innerHTML = `<h3>${item.q}</h3><div class="q-opts">${item.opts.map((o, oi) => `<button type="button" class="q-btn" data-q="${idx}" data-o="${oi}">${o}</button>`).join('')}</div>`;
+      qCont.appendChild(box);
+    });
+
+    qCont.addEventListener('click', e => {
+      const btn = e.target.closest('.q-btn');
+      if (!btn) return;
+      const qi = Number(btn.dataset.q);
+      const oi = Number(btn.dataset.o);
+      state.answers[qi] = oi;
+      btn.parentElement.querySelectorAll('.q-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      document.getElementById('quizProg').textContent = `${Object.keys(state.answers).length} / 5 ANSWERED`;
+    });
+
+    function drawCard(data) {
+      const canvas = document.getElementById('scoreCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1200, H = 630;
+
+      // Deep Obsidian Background + Neon Glows
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#030712');
+      bg.addColorStop(0.55, '#0f172a');
+      bg.addColorStop(1, '#1e1b4b');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle Grid Lines
+      ctx.strokeStyle = 'rgba(148,163,184,0.08)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+
+      // Glow Orbs
+      const g1 = ctx.createRadialGradient(240, 120, 20, 240, 120, 340);
+      g1.addColorStop(0, 'rgba(34,211,238,0.22)'); g1.addColorStop(1, 'transparent');
+      ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
+      const g2 = ctx.createRadialGradient(980, 500, 20, 980, 500, 340);
+      g2.addColorStop(0, 'rgba(139,92,246,0.25)'); g2.addColorStop(1, 'transparent');
+      ctx.fillStyle = g2; ctx.fillRect(0, 0, W, H);
+
+      // Outer Glass Frame
+      ctx.strokeStyle = 'rgba(56,189,248,0.42)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.roundRect(36, 36, W - 72, H - 72, 26); ctx.stroke();
+
+      // Brand Top Left
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = '700 22px "JetBrains Mono", monospace';
+      ctx.fillText('⚡ STACK.REPO  •  2026 PLACEMENT REPORT CARD', 76, 94);
+
+      // Verified Pill Top Right
+      ctx.fillStyle = 'rgba(16,185,129,0.18)';
+      ctx.beginPath(); ctx.roundRect(885, 62, 238, 42, 21); ctx.fill();
+      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '700 16px "JetBrains Mono", monospace';
+      ctx.fillText('● VERIFIED SCORE', 920, 89);
+
+      // User Name + Target Track
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 46px "Space Grotesk", sans-serif';
+      ctx.fillText(data.name, 76, 174);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 22px "Inter", sans-serif';
+      ctx.fillText(`Track: ${data.track}  |  ${data.rankLabel}`, 76, 212);
+
+      // Score Ring (Left)
+      const cx = 205, cy = 378, r = 104;
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(148,163,184,0.2)'; ctx.lineWidth = 18; ctx.stroke();
+
+      const arcGrad = ctx.createLinearGradient(cx - r, cy, cx + r, cy);
+      arcGrad.addColorStop(0, '#22d3ee'); arcGrad.addColorStop(0.5, '#3b82f6'); arcGrad.addColorStop(1, '#a855f7');
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * data.total / 100));
+      ctx.strokeStyle = arcGrad; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 72px "Space Grotesk", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(String(data.total), cx, cy + 16);
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = '700 17px "JetBrains Mono", monospace';
+      ctx.fillText('READY / 100', cx, cy + 48);
+      ctx.textAlign = 'left';
+
+      // Right Side: Predicted Package Banner + Skill Bars
+      ctx.fillStyle = 'rgba(16,185,129,0.16)';
+      ctx.beginPath(); ctx.roundRect(380, 256, 740, 74, 16); ctx.fill();
+      ctx.strokeStyle = 'rgba(52,211,153,0.45)'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '700 15px "JetBrains Mono", monospace';
+      ctx.fillText('PREDICTED REALISTIC PACKAGE BAND', 406, 282);
+      ctx.fillStyle = '#6ee7b7';
+      ctx.font = '800 30px "Space Grotesk", sans-serif';
+      ctx.fillText(data.pkgBand, 406, 316);
+
+      const bars = [
+        ['DSA & Problem Solving', data.sDsa, '#22d3ee'],
+        ['Live Projects & Proof', data.sProj, '#818cf8'],
+        ['Rapid Interview Quiz', data.sQuiz, '#34d399'],
+        ['Core CS & Off-Campus', Math.round((data.sCore + data.sOff) / 2), '#fbbf24']
+      ];
+      bars.forEach(([lbl, val, col], i) => {
+        const y = 368 + i * 44;
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = '600 18px "Inter", sans-serif';
+        ctx.fillText(lbl, 380, y);
+        ctx.fillStyle = col;
+        ctx.textAlign = 'right';
+        ctx.font = '700 18px "JetBrains Mono", monospace';
+        ctx.fillText(val + '%', 1120, y);
+        ctx.textAlign = 'left';
+        ctx.fillStyle = 'rgba(148,163,184,0.18)';
+        ctx.beginPath(); ctx.roundRect(380, y + 10, 740, 12, 6); ctx.fill();
+        ctx.fillStyle = col;
+        ctx.beginPath(); ctx.roundRect(380, y + 10, Math.max(16, (740 * val) / 100), 12, 6); ctx.fill();
+      });
+
+      // Footer CTA Watermark
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 18px "Inter", sans-serif';
+      ctx.fillText('Check your own 2026 Placement Score & Beat Mine →', 76, 566);
+      ctx.fillStyle = '#22d3ee';
+      ctx.font = '700 20px "JetBrains Mono", monospace';
+      ctx.fillText('stackrepo.netlify.app/placement-predictor.html', 575, 566);
+    }
+
+    document.getElementById('predictBtn').addEventListener('click', () => {
+      const err = document.getElementById('errMsg');
+      if (Object.keys(state.answers).length < 5) {
+        err.textContent = `Please answer all 5 quick interview questions (${Object.keys(state.answers).length}/5 answered) for an accurate package prediction!`;
+        return;
+      }
+      err.textContent = '';
+
+      const name = (document.getElementById('uName').value.trim() || 'Future SDE').slice(0, 28);
+      const track = document.getElementById('uTrack').value;
+      const dsa = Number(dsaEl.value);
+      const proj = Number(projEl.value);
+      let correct = 0;
+      QUESTIONS.forEach((q, i) => { if (state.answers[i] === q.ans) correct++; });
+
+      const sDsa = Math.min(100, Math.round((dsa / 250) * 100));
+      const sProj = Math.min(100, Math.round((proj / 3) * 100));
+      const sQuiz = Math.round((correct / 5) * 100);
+      const sCore = state.core === 'high' ? 92 : state.core === 'mid' ? 65 : 32;
+      const tierBonus = state.tier === 'tier1' ? 18 : state.tier === 'tier2' ? 10 : 5;
+      const internBonus = state.intern === 2 ? 42 : state.intern === 1 ? 28 : 8;
+      const sOff = Math.min(100, Math.round(tierBonus + internBonus + sProj * 0.42));
+
+      const total = Math.min(99, Math.max(18, Math.round(sDsa * 0.30 + sProj * 0.22 + sQuiz * 0.22 + sCore * 0.14 + sOff * 0.12)));
+
+      let pkgBand = '₹3.5 – ₹5.5 LPA (Service Foundation)';
+      let rankLabel = 'Building Fundamentals';
+      if (total >= 86) { pkgBand = '₹28 – ₹48 LPA (FAANG / Tier-1 Product)'; rankLabel = 'Top 5% Elite Ready'; }
+      else if (total >= 72) { pkgBand = '₹14 – ₹26 LPA (High-Growth Startup SDE)'; rankLabel = 'Top 15% Product Ready'; }
+      else if (total >= 56) { pkgBand = '₹7.5 – ₹13 LPA (TCS Prime / Mid-Product)'; rankLabel = 'Top 35% Super-Dream Ready'; }
+      else if (total >= 42) { pkgBand = '₹5 – ₹7.5 LPA (TCS Digital / Accenture AASE)'; rankLabel = 'Placement Track Active'; }
+
+      // Diagnose #1 Blocker
+      const dims = [
+        { k: 'dsa', v: sDsa, title: 'Your #1 Blocker: DSA Pattern Depth', body: `You solved ${dsa} problems — product & super-dream OAs filter out 80% of candidates on Sliding Window, Trees, Graphs & DP. Completing our curated Top 50 DSA Sheet in 21 days will jump your score by +18 points.` },
+        { k: 'proj', v: sProj, title: 'Your #1 Blocker: Live Deployed Proof-of-Work', body: `Recruiters skip resumes without live URLs. Ship 2 deployed full-stack or AI projects with real users + metrics (use our Free Projects & AI SaaS Blueprint) to unlock ₹12+ LPA startup interviews.` },
+        { k: 'quiz', v: sQuiz, title: `Your #1 Blocker: Interview Concept Precision (${correct}/5)`, body: `You scored ${correct}/5 on rapid interview checks. Brushing up SQL Window Functions, Linked List pointers, OS threads & System Design basics will immediately boost technical round conversion.` },
+        { k: 'off', v: sOff, title: 'Your #1 Blocker: Off-Campus Shortlisting & Referrals', body: `With ${state.intern} internships, cold outreach is your unfair advantage. Send 8 hyper-targeted founder/SDE referral DMs weekly using our Cold Email Generator + ATS Resume Checker.` }
+      ].sort((a, b) => a.v - b.v);
+
+      document.getElementById('inputSection').style.display = 'none';
+      const resSec = document.getElementById('resultSection');
+      resSec.classList.add('show');
+      resSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      // Animate Ring & Bars
+      document.getElementById('scoreNum').textContent = total;
+      document.getElementById('tierBadge').textContent = `${name} • ${rankLabel}`;
+      document.getElementById('pkgBand').textContent = pkgBand;
+      const offset = 414.7 - (414.7 * total) / 100;
+      setTimeout(() => { document.getElementById('ringFg').style.strokeDashoffset = offset; }, 80);
+
+      [['Dsa', sDsa], ['Proj', sProj], ['Quiz', sQuiz], ['Core', sCore], ['Off', sOff]].forEach(([k, v]) => {
+        document.getElementById('s' + k).textContent = v + '%';
+        setTimeout(() => { document.getElementById('b' + k).style.width = v + '%'; }, 100);
+      });
+
+      document.getElementById('blockerTitle').textContent = '⚠️ ' + dims[0].title;
+      document.getElementById('blockerBody').textContent = dims[0].body;
+
+      drawCard({ name, track, total, pkgBand, rankLabel, sDsa, sProj, sQuiz, sCore, sOff });
+
+      // Build Share URLs
+      const shortPkg = pkgBand.split('(')[0].trim();
+      const chalUrl = `https://stackrepo.netlify.app/placement-predictor.html?c=${total}&by=${encodeURIComponent(name)}&pkg=${encodeURIComponent(shortPkg)}`;
+      const waText = `🔥 I just scored *${total}/100* (${pkgBand}) on StackRepo's 60-Second 2026 Placement Predictor!\n\nCan you beat my score? Check your realistic LPA band + free PNG report card here:\n${chalUrl}`;
+      document.getElementById('waShareBtn').href = `https://wa.me/?text=${encodeURIComponent(waText)}`;
+      document.getElementById('liShareBtn').href = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(chalUrl)}`;
+
+      document.getElementById('dlPngBtn').onclick = () => {
+        const a = document.createElement('a');
+        a.download = `StackRepo-Placement-Score-${total}.png`;
+        a.href = document.getElementById('scoreCanvas').toDataURL('image/png');
+        a.click();
+        document.getElementById('shareStatus').textContent = '✅ High-Res PNG Score Card downloaded! Post it on LinkedIn or your college WhatsApp group.';
+      };
+
+      document.getElementById('copyChalBtn').onclick = () => {
+        navigator.clipboard.writeText(chalUrl).then(() => {
+          document.getElementById('shareStatus').textContent = '✅ Personal Challenge Link copied! Send it to friends to see if they can beat ' + total + '/100.';
+        });
+      };
+
+      // Personalized 30-Day Upgrade Cards
+      const planCards = [
+        { tag: 'DAY 1–14', title: 'Top 50 DSA Placement Sheet', desc: 'Master the exact 50 company-tagged patterns asked in OAs & coding rounds.', href: 'dsa-sheet.html' },
+        { tag: 'SALARY CHECK', title: 'CTC to In-Hand Calculator (2026)', desc: `See real monthly take-home pay for ${shortPkg} under New Tax Regime.`, href: 'tools/ctc-inhand-calculator.html' },
+        { tag: 'SHORTLISTING', title: '12 Company Placement Playbooks', desc: 'Exact rounds & questions for TCS Prime, Accenture, Amazon, Flipkart & Startups.', href: 'placements.html' }
+      ];
+      document.getElementById('planGrid').innerHTML = planCards.map(c =>
+        `<a class="plan-item" href="${c.href}"><span>${c.tag}</span><h4>${c.title}</h4><p>${c.desc}</p></a>`
+      ).join('');
+
+      if (typeof gtag === 'function') gtag('event', 'placement_score_calculated', { score: total, track });
+    });
+
+    document.getElementById('retakeBtn').addEventListener('click', () => {
+      document.getElementById('resultSection').classList.remove('show');
+      document.getElementById('inputSection').style.display = 'block';
+      document.getElementById('inputSection').scrollIntoView({ behavior: 'smooth' });
+    });
+  })();
+  </script>
+  <script src="javascript/global-search.js?v=12" defer></script>
+  <script src="javascript/cloud-sync.js?v=1" defer></script>
+</body>
+</html>

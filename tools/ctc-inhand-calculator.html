@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>India CTC to In-Hand Salary Calculator (2026 New Tax Regime) — TCS, Amazon, Startups | STACK.REPO</title>
+  <meta name="description" content="Calculate your exact monthly in-hand salary from CTC in India (2026 New Tax Regime — ₹12.75L zero-tax limit). Includes 1-click presets for TCS Ninja/Digital/Prime, Infosys SP, Accenture, Razorpay, Flipkart & Amazon SDE-1.">
+  <meta name="keywords" content="CTC to in hand salary calculator India 2026, 12 LPA in hand salary 2026, TCS Prime 9 LPA in hand salary, Amazon 45 LPA in hand salary India, Infosys SP 9.5 LPA monthly salary, new tax regime calculator 2026, StackRepo">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://stackrepo.netlify.app/tools/ctc-inhand-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="StackRepo">
+  <meta property="og:title" content="India CTC to In-Hand Salary Calculator (2026 New Tax Regime) | STACK.REPO">
+  <meta property="og:description" content="Real monthly in-hand pay for TCS, Infosys, Accenture, Razorpay, Flipkart & Amazon offers with 2026 New Tax Regime (₹0 tax up to ₹12.75L base).">
+  <meta property="og:url" content="https://stackrepo.netlify.app/tools/ctc-inhand-calculator.html">
+  <meta property="og:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../images/fevicon.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="../images/fevicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../css/futuristic.css?v=12">
+  <style>
+    .sal-wrap{max-width:1120px;margin:0 auto;padding:106px 20px 80px}
+    .sal-hero{background:linear-gradient(135deg,rgba(16,185,129,.14),rgba(15,23,42,.92),rgba(59,130,246,.16));border:1px solid rgba(52,211,153,.32);border-radius:24px;padding:32px 28px;margin-bottom:24px}
+    .sal-hero h1{font-family:var(--font-display);font-size:clamp(1.85rem,3.8vw,2.9rem);line-height:1.12;margin:10px 0 10px}
+    .sal-hero p{color:#cbd5e1;max-width:740px;margin:0 0 18px}
+    .presets{display:flex;flex-wrap:wrap;gap:8px}
+    .pre-btn{padding:8px 13px;border-radius:10px;background:rgba(3,7,18,.78);border:1px solid var(--border-subtle);color:#e2e8f0;font-size:.82rem;font-weight:700;cursor:pointer;transition:.16s ease}
+    .pre-btn:hover,.pre-btn.active{background:var(--grad-accent);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(59,130,246,.32)}
+    .sal-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:start}
+    .sal-card{background:var(--bg-card);border:1px solid var(--border-subtle);border-radius:20px;padding:24px;margin-bottom:20px}
+    .inp-row{margin-bottom:18px}
+    .inp-row label{display:flex;justify-content:space-between;font-size:.88rem;font-weight:700;color:#e2e8f0;margin-bottom:8px}
+    .inp-row label span{color:var(--cyan);font-family:var(--font-mono)}
+    .inp-num{width:100%;padding:11px 14px;border-radius:11px;background:rgba(3,7,18,.84);border:1px solid var(--border-subtle);color:#fff;font-size:1rem;font-family:var(--font-mono);outline:none;margin-bottom:6px}
+    .inp-num:focus{border-color:var(--cyan)}
+    .inp-rng{width:100%;accent-color:#22d3ee;cursor:pointer}
+    .toggle-row{display:flex;gap:8px;flex-wrap:wrap}
+    .t-opt{padding:8px 12px;border-radius:9px;background:rgba(3,7,18,.78);border:1px solid var(--border-subtle);color:#cbd5e1;font-size:.82rem;font-weight:600;cursor:pointer}
+    .t-opt.active{background:rgba(34,211,238,.16);border-color:#22d3ee;color:#fff}
+    .big-inhand{background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(6,182,212,.12));border:1px solid rgba(52,211,153,.4);border-radius:18px;padding:24px;text-align:center;margin-bottom:18px}
+    .big-inhand .lbl{font-family:var(--font-mono);font-size:.76rem;color:#6ee7b7;letter-spacing:.08em;font-weight:700}
+    .big-inhand .amt{font-family:var(--font-display);font-size:clamp(2.3rem,4.5vw,3.3rem);font-weight:800;color:#fff;margin:6px 0}
+    .big-inhand .sub{color:#cbd5e1;font-size:.88rem}
+    .stack-bar{display:flex;height:14px;border-radius:999px;overflow:hidden;background:rgba(148,163,184,.16);margin:14px 0 18px}
+    .sb-in{background:#10b981}.sb-pf{background:#38bdf8}.sb-tx{background:#f43f5e}.sb-st{background:#a855f7}
+    .bk-table{width:100%;border-collapse:collapse;font-size:.9rem}
+    .bk-table td{padding:10px 4px;border-bottom:1px solid rgba(148,163,184,.12);color:#cbd5e1}
+    .bk-table td:last-child{text-align:right;font-family:var(--font-mono);font-weight:700;color:#f8fafc}
+    .bk-table tr.hi td{color:#6ee7b7;font-weight:700}
+    .bk-table tr.neg td:last-child{color:#fda4af}
+    .cheat-tbl{width:100%;border-collapse:collapse;font-size:.88rem;margin-top:12px}
+    .cheat-tbl th,.cheat-tbl td{padding:11px 12px;text-align:left;border-bottom:1px solid rgba(148,163,184,.14)}
+    .cheat-tbl th{color:var(--cyan);font-family:var(--font-mono);font-size:.76rem;text-transform:uppercase;background:rgba(3,7,18,.6)}
+    .cheat-tbl td{color:#e2e8f0}
+    .faq-box details{border-top:1px solid var(--border-subtle);padding:14px 0}
+    .faq-box details:first-of-type{border-top:0}
+    .faq-box summary{cursor:pointer;font-weight:700;color:#f8fafc}
+    .faq-box p{color:#cbd5e1;font-size:.9rem;margin:8px 0 0;line-height:1.65}
+    @media(max-width:860px){.sal-grid{grid-template-columns:1fr}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "India CTC to In-Hand Salary Calculator 2026",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+        "url": "https://stackrepo.netlify.app/tools/ctc-inhand-calculator.html"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          { "@type": "Question", "name": "How much is 12 LPA in-hand salary per month in India (2026)?", "acceptedAnswer": { "@type": "Answer", "text": "Under the 2026 New Tax Regime (zero income tax up to ₹12.75 Lakh salaried base after ₹75,000 standard deduction and Section 87A rebate), a ₹12 LPA fixed CTC gives roughly ₹94,000 to ₹96,200 monthly in-hand depending on PF caps." } },
+          { "@type": "Question", "name": "How much is TCS Prime 9 LPA monthly in-hand salary?", "acceptedAnswer": { "@type": "Answer", "text": "TCS Prime (₹9 LPA CTC) typically includes ~₹8.1L fixed base and ₹0.9L variable/bonus, yielding roughly ₹63,500 to ₹66,500 monthly in-hand with ₹0 income tax under the 2026 New Tax Regime." } },
+          { "@type": "Question", "name": "How much is Amazon SDE-1 45 LPA real monthly in-hand?", "acceptedAnswer": { "@type": "Answer", "text": "Amazon India's ~₹45 LPA SDE-1 offer typically splits into ~₹19.17 LPA Base + ₹6.5L Year-1 Joining Bonus + ~₹19L 4-year backloaded RSUs (5% in Year 1). Regular monthly fixed in-hand is around ₹1.32–₹1.38 Lakh/month plus bonus payouts." } }
+        ]
+      }
+    ]
+  }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6FKLLHEF8E');</script>
+</head>
+<body>
+  <header class="navbar" id="topNav">
+    <a class="brand" href="../index.html"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../placement-predictor.html">Package Predictor</a></li>
+      <li><a href="ctc-inhand-calculator.html" style="color:#22d3ee">In-Hand Calc</a></li>
+      <li><a href="../placements.html">12 Companies</a></li>
+      <li><a href="../dsa-sheet.html">50 DSA Sheet</a></li>
+      <li><a href="../tools.html">All Tools</a></li>
+    </ul>
+    <div class="nav-right"><div class="nav-actions"></div><button class="mobile-menu-btn" id="menuToggle" aria-label="Menu"><i class="fa-solid fa-bars"></i></button></div>
+  </header>
+
+  <main class="sal-wrap">
+    <section class="sal-hero">
+      <span class="eyebrow" style="margin-bottom:8px"><span class="live-dot"></span> UPDATED FOR INDIA 2026 NEW TAX REGIME (₹0 TAX UP TO ₹12.75L BASE)</span>
+      <h1>India <span class="grad-text">CTC to In-Hand Salary</span> Calculator</h1>
+      <p>Don’t get fooled by inflated 4-year RSU CTC headlines. Pick any Indian company preset or enter your offer to see your <strong>exact monthly bank credit</strong>, PF, and income tax instantly.</p>
+      <div class="presets" id="presetBar">
+        <button type="button" class="pre-btn" data-p="tcs_ninja">TCS Ninja (3.36L)</button>
+        <button type="button" class="pre-btn" data-p="acc_aase">Accenture AASE (6.5L)</button>
+        <button type="button" class="pre-btn" data-p="tcs_digital">TCS Digital (7L)</button>
+        <button type="button" class="pre-btn active" data-p="tcs_prime">TCS Prime (9L)</button>
+        <button type="button" class="pre-btn" data-p="infy_sp">Infosys SP (9.5L)</button>
+        <button type="button" class="pre-btn" data-p="razorpay">Razorpay SDE-1 (24L)</button>
+        <button type="button" class="pre-btn" data-p="flipkart">Flipkart SDE-1 (32L)</button>
+        <button type="button" class="pre-btn" data-p="amazon">Amazon SDE-1 (45L)</button>
+      </div>
+    </section>
+
+    <div class="sal-grid">
+      <section class="sal-card">
+        <h2 style="font-family:var(--font-display);font-size:1.25rem;margin:0 0 18px;"><i class="fa-solid fa-sliders" style="color:var(--cyan);margin-right:8px;"></i>Customize Your Offer Breakdown</h2>
+
+        <div class="inp-row">
+          <label for="ctcIn">Total Offer CTC (₹ Lakhs / Year) <span id="ctcLbl">₹9.00 LPA</span></label>
+          <input id="ctcIn" class="inp-num" type="number" min="1.5" max="150" step="0.1" value="9">
+          <input id="ctcRng" class="inp-rng" type="range" min="2" max="60" step="0.5" value="9">
+        </div>
+
+        <div class="inp-row">
+          <label for="basePct">Fixed Base Salary % of CTC <span id="baseLbl">88%</span></label>
+          <input id="baseRng" class="inp-rng" type="range" min="35" max="100" step="1" value="88">
+        </div>
+
+        <div class="inp-row">
+          <label for="bonusIn">Annual Variable / Joining Bonus (₹ Lakhs) <span id="bonusLbl">₹0.80 L</span></label>
+          <input id="bonusIn" class="inp-num" type="number" min="0" max="40" step="0.1" value="0.8">
+        </div>
+
+        <div class="inp-row">
+          <label>Provident Fund (EPF) Deduction Mode</label>
+          <div class="toggle-row" id="pfToggle">
+            <button type="button" class="t-opt active" data-pf="capped">Standard Cap (₹1,800/mo each)</button>
+            <button type="button" class="t-opt" data-pf="full">12% of Basic (Higher PF)</button>
+          </div>
+        </div>
+
+        <div style="background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.25);border-radius:12px;padding:12px 14px;font-size:.84rem;color:#cbd5e1;line-height:1.6;">
+          <strong style="color:var(--cyan);">2026 New Tax Regime Active:</strong> ₹75,000 Standard Deduction + Section 87A 100% Rebate makes taxable income up to <strong>₹12,00,000 (₹12.75L gross salaried)</strong> completely <strong>₹0 Income Tax</strong>!
+        </div>
+      </section>
+
+      <section class="sal-card">
+        <div class="big-inhand">
+          <div class="lbl">ESTIMATED MONTHLY IN-HAND (FIXED)</div>
+          <div class="amt" id="monthlyOut">₹63,800</div>
+          <div class="sub" id="monthlySub">Plus ~₹6,667/mo avg from variable/bonus</div>
+        </div>
+
+        <div class="stack-bar" title="In-Hand (Green) | PF (Blue) | Tax (Red) | Stocks/Bonus (Purple)">
+          <div id="sbIn" class="sb-in" style="width:78%"></div>
+          <div id="sbPf" class="sb-pf" style="width:6%"></div>
+          <div id="sbTx" class="sb-tx" style="width:0%"></div>
+          <div id="sbSt" class="sb-st" style="width:16%"></div>
+        </div>
+
+        <table class="bk-table">
+          <tr><td>Total Offer CTC (Annual)</td><td id="tCtc">₹9,00,000</td></tr>
+          <tr><td>Fixed Annual Base</td><td id="tBase">₹7,92,000</td></tr>
+          <tr><td>RSUs / ESOPs / Non-Fixed</td><td id="tRsu">₹28,000</td></tr>
+          <tr class="neg"><td>Employee + Employer PF (Annual)</td><td id="tPf">-₹43,200</td></tr>
+          <tr class="neg"><td>Professional Tax (Annual)</td><td>-₹2,400</td></tr>
+          <tr class="neg"><td>Income Tax + 4% Cess (2026 New Regime)</td><td id="tTax">₹0</td></tr>
+          <tr class="hi"><td>Net Annual Fixed In-Hand</td><td id="tAnnual">₹7,65,600</td></tr>
+        </table>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;">
+          <a id="waSalBtn" target="_blank" rel="noopener" class="btn btn-primary" style="flex:1;justify-content:center;background:linear-gradient(135deg,#10b981,#059669);"><i class="fa-brands fa-whatsapp"></i> Share Breakdown on WhatsApp</a>
+          <a href="../placement-predictor.html" class="btn btn-secondary" style="flex:1;justify-content:center;">Predict My LPA Band &rarr;</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="sal-card">
+      <h2 style="font-family:var(--font-display);font-size:1.3rem;margin:0 0 6px;">Quick Reference: Popular Indian Tech Offers (2026 Real Monthly In-Hand)</h2>
+      <p style="color:#94a3b8;font-size:.9rem;margin:0 0 12px;">Click any row above or compare standard Indian fresher &amp; SDE-1 packages under the 2026 New Tax Regime:</p>
+      <div style="overflow-x:auto;">
+        <table class="cheat-tbl">
+          <thead><tr><th>Company &amp; Role</th><th>Headline CTC</th><th>Fixed Base</th><th>Approx. Monthly In-Hand</th><th>Guide</th></tr></thead>
+          <tbody>
+            <tr><td><strong>TCS Ninja</strong></td><td>₹3.36 LPA</td><td>₹3.10 LPA</td><td><strong>₹23,200 – ₹24,500</strong></td><td><a href="../placements/tcs-nqt-digital-prime-guide.html" style="color:var(--cyan);">TCS Guide &rarr;</a></td></tr>
+            <tr><td><strong>Accenture AASE</strong></td><td>₹6.50 LPA</td><td>₹5.65 LPA</td><td><strong>₹44,000 – ₹46,500</strong></td><td><a href="../placements/accenture-ase-aase-placement-guide.html" style="color:var(--cyan);">Accenture Guide &rarr;</a></td></tr>
+            <tr><td><strong>TCS Digital</strong></td><td>₹7.00 LPA</td><td>₹6.30 LPA</td><td><strong>₹49,500 – ₹52,000</strong></td><td><a href="../placements/tcs-nqt-digital-prime-guide.html" style="color:var(--cyan);">TCS Guide &rarr;</a></td></tr>
+            <tr><td><strong>TCS Prime</strong></td><td>₹9.00 LPA</td><td>₹8.00 LPA</td><td><strong>₹63,500 – ₹66,500</strong></td><td><a href="../placements/tcs-nqt-digital-prime-guide.html" style="color:var(--cyan);">TCS Guide &rarr;</a></td></tr>
+            <tr><td><strong>Infosys SP</strong></td><td>₹9.50 LPA</td><td>₹8.60 LPA</td><td><strong>₹68,500 – ₹71,000</strong></td><td><a href="../placements/infosys-sp-dse-placement-guide.html" style="color:var(--cyan);">Infosys SP Guide &rarr;</a></td></tr>
+            <tr><td><strong>12 LPA Fixed Startup</strong></td><td>₹12.00 LPA</td><td>₹12.00 LPA</td><td><strong>₹94,500 – ₹96,200 (₹0 Tax)</strong></td><td><a href="../placements/tier3-offcampus-startup-playbook.html" style="color:var(--cyan);">Startup Playbook &rarr;</a></td></tr>
+            <tr><td><strong>Razorpay SDE-1</strong></td><td>₹24.00 LPA</td><td>₹18.00 LPA</td><td><strong>₹1,28,000 – ₹1,33,000</strong></td><td><a href="../placements/razorpay-startup-machine-coding-guide.html" style="color:var(--cyan);">Razorpay Guide &rarr;</a></td></tr>
+            <tr><td><strong>Amazon SDE-1</strong></td><td>₹45.00 LPA</td><td>₹19.17 LPA</td><td><strong>₹1,33,000 – ₹1,39,000 (+Bonus)</strong></td><td><a href="../placements/amazon-sde-1-offcampus-guide.html" style="color:var(--cyan);">Amazon Guide &rarr;</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sal-card faq-box">
+      <h2 style="font-family:var(--font-display);font-size:1.3rem;margin:0 0 10px;">Salary &amp; Tax FAQs (India 2026)</h2>
+      <details open><summary>Why is Amazon’s 45 LPA monthly in-hand around ₹1.35 Lakh instead of ₹3.75 Lakh?</summary><p>Big Tech CTC includes 4-year vested RSUs (Amazon vests 5% Year 1, 15% Year 2, 40% Year 3, 40% Year 4) plus Year-1/Year-2 joining bonuses. Monthly recurring salary comes primarily from your Base (~₹19.17 LPA) minus income tax and PF.</p></details>
+      <details><summary>Is income up to ₹12.75 Lakh really zero tax in 2026?</summary><p>Yes! Under India’s updated New Tax Regime (FY 2025–26 onwards), salaried employees get a ₹75,000 Standard Deduction plus full Section 87A rebate up to ₹12,00,000 taxable income — making ₹12.75 LPA gross salaried income effectively tax-free.</p></details>
+    </section>
+  </main>
+
+  <script>
+  (function () {
+    const nav = document.getElementById('topNav');
+    const toggle = document.getElementById('menuToggle');
+    const links = document.getElementById('navLinks');
+    window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 24), { passive: true });
+    if (toggle && links) toggle.addEventListener('click', () => links.classList.toggle('open'));
+
+    const PRESETS = {
+      tcs_ninja:   { ctc: 3.36, base: 90, bonus: 0.25, name: 'TCS Ninja (3.36 LPA)' },
+      acc_aase:    { ctc: 6.5,  base: 87, bonus: 0.65, name: 'Accenture AASE (6.5 LPA)' },
+      tcs_digital: { ctc: 7.0,  base: 89, bonus: 0.60, name: 'TCS Digital (7 LPA)' },
+      tcs_prime:   { ctc: 9.0,  base: 88, bonus: 0.80, name: 'TCS Prime (9 LPA)' },
+      infy_sp:     { ctc: 9.5,  base: 90, bonus: 0.70, name: 'Infosys SP (9.5 LPA)' },
+      razorpay:    { ctc: 24.0, base: 75, bonus: 2.0,  name: 'Razorpay SDE-1 (24 LPA)' },
+      flipkart:    { ctc: 32.0, base: 58, bonus: 3.0,  name: 'Flipkart SDE-1 (32 LPA)' },
+      amazon:      { ctc: 45.0, base: 43, bonus: 6.5,  name: 'Amazon SDE-1 (45 LPA)' }
+    };
+
+    const fmt = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+    let pfMode = 'capped';
+    let curPreset = 'TCS Prime (9 LPA)';
+
+    const ctcIn = document.getElementById('ctcIn');
+    const ctcRng = document.getElementById('ctcRng');
+    const baseRng = document.getElementById('baseRng');
+    const bonusIn = document.getElementById('bonusIn');
+
+    function calcNewTax2026(grossSalary) {
+      const taxable = Math.max(0, grossSalary - 75000);
+      if (taxable <= 1200000) return 0; // Section 87A 100% Rebate
+      let tax = 0;
+      const slabs = [
+        [400000, 0], [800000, 0.05], [1200000, 0.10],
+        [1600000, 0.15], [2000000, 0.20], [2400000, 0.25], [Infinity, 0.30]
+      ];
+      let prev = 0;
+      for (const [limit, rate] of slabs) {
+        if (taxable > prev) {
+          tax += (Math.min(taxable, limit) - prev) * rate;
+          prev = limit;
+        }
+      }
+      // Marginal relief just above 12L
+      if (taxable > 1200000 && tax > (taxable - 1200000)) {
+        tax = taxable - 1200000;
+      }
+      return Math.round(tax * 1.04); // 4% Health & Education Cess
+    }
+
+    function update() {
+      const ctcL = Math.max(1, parseFloat(ctcIn.value) || 9);
+      const basePct = Number(baseRng.value);
+      const bonusL = Math.max(0, parseFloat(bonusIn.value) || 0);
+
+      const ctc = ctcL * 100000;
+      const base = Math.round(ctc * (basePct / 100));
+      const bonus = Math.min(ctc - base, Math.round(bonusL * 100000));
+      const rsu = Math.max(0, ctc - base - bonus);
+
+      const empPf = pfMode === 'capped' ? 21600 : Math.round((base * 0.45) * 0.12);
+      const totalPf = empPf * 2;
+      const profTax = 2400;
+      const tax = calcNewTax2026(base);
+      const annualInHand = Math.max(0, base - empPf - profTax - tax);
+      const monthlyInHand = Math.round(annualInHand / 12);
+
+      document.getElementById('ctcLbl').textContent = `₹${ctcL.toFixed(2)} LPA`;
+      document.getElementById('baseLbl').textContent = `${basePct}% (${fmt(base)})`;
+      document.getElementById('bonusLbl').textContent = `₹${bonusL.toFixed(2)} L`;
+      document.getElementById('monthlyOut').textContent = fmt(monthlyInHand);
+      document.getElementById('monthlySub').textContent = bonus > 0
+        ? `Plus ~${fmt(bonus / 12)}/mo avg before tax from ₹${bonusL.toFixed(1)}L bonus`
+        : '100% fixed monthly take-home estimate (2026 New Tax Regime)';
+
+      document.getElementById('tCtc').textContent = fmt(ctc);
+      document.getElementById('tBase').textContent = fmt(base);
+      document.getElementById('tRsu').textContent = fmt(rsu + bonus);
+      document.getElementById('tPf').textContent = '-' + fmt(totalPf);
+      document.getElementById('tTax').textContent = tax > 0 ? '-' + fmt(tax) : '₹0 (Tax-Free!)';
+      document.getElementById('tAnnual').textContent = fmt(annualInHand);
+
+      const pIn = Math.round((annualInHand / ctc) * 100);
+      const pPf = Math.round((totalPf / ctc) * 100);
+      const pTx = Math.round((tax / ctc) * 100);
+      const pSt = Math.max(0, 100 - pIn - pPf - pTx);
+      document.getElementById('sbIn').style.width = pIn + '%';
+      document.getElementById('sbPf').style.width = pPf + '%';
+      document.getElementById('sbTx').style.width = pTx + '%';
+      document.getElementById('sbSt').style.width = pSt + '%';
+
+      const waMsg = `💰 Checked *${curPreset || '₹' + ctcL + ' LPA'}* real in-hand salary under 2026 New Tax Regime:\n• Fixed Monthly In-Hand: *${fmt(monthlyInHand)}/month*\n• Annual Income Tax: *${tax > 0 ? fmt(tax) : '₹0'}*\n\nCheck your target company CTC breakdown here:\nhttps://stackrepo.netlify.app/tools/ctc-inhand-calculator.html`;
+      document.getElementById('waSalBtn').href = `https://wa.me/?text=${encodeURIComponent(waMsg)}`;
+    }
+
+    document.getElementById('presetBar').addEventListener('click', e => {
+      const b = e.target.closest('.pre-btn');
+      if (!b) return;
+      document.querySelectorAll('.pre-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      const p = PRESETS[b.dataset.p];
+      curPreset = p.name;
+      ctcIn.value = p.ctc; ctcRng.value = Math.min(60, p.ctc);
+      baseRng.value = p.base; bonusIn.value = p.bonus;
+      update();
+    });
+
+    ctcIn.addEventListener('input', () => { curPreset = ''; ctcRng.value = Math.min(60, parseFloat(ctcIn.value) || 2); update(); });
+    ctcRng.addEventListener('input', () => { curPreset = ''; ctcIn.value = ctcRng.value; update(); });
+    baseRng.addEventListener('input', update);
+    bonusIn.addEventListener('input', update);
+
+    document.getElementById('pfToggle').addEventListener('click', e => {
+      const b = e.target.closest('.t-opt');
+      if (!b) return;
+      document.querySelectorAll('#pfToggle .t-opt').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      pfMode = b.dataset.pf;
+      update();
+    });
+
+    update();
+  })();
+  </script>
+  <script src="../javascript/global-search.js?v=12" defer></script>
+  <script src="../javascript/cloud-sync.js?v=1" defer></script>
+</body>
+</html>

@@ -555,10 +555,11 @@ ${renderNav('../')}
     <h2><i class="fa-solid fa-shield-halved"></i> Tier-2 &amp; Tier-3 Shortlisting Strategy (Insider Tips)</h2>
     <ul>${tipsHtml}</ul>
     <div class="action-strip">
-      <a class="act-btn primary" href="../dsa-sheet.html">Practice 50 DSA Sheet &rarr;</a>
-      <a class="act-btn" href="../tools/cold-email-generator.html">Cold Email &amp; Referral Generator &rarr;</a>
-      <a class="act-btn" href="../tools/resume-ats-checker.html">Check ATS Resume Score &rarr;</a>
-      <a class="act-btn" href="../workspace.html">Start 90-Day Tracker &rarr;</a>
+      <a class="act-btn primary" href="../placement-predictor.html">🔥 Predict My Package &amp; Score &rarr;</a>
+      <a class="act-btn" href="../tools/ctc-inhand-calculator.html">💰 CTC to In-Hand Calc &rarr;</a>
+      <a class="act-btn" href="../dsa-sheet.html">Practice 50 DSA Sheet &rarr;</a>
+      <a class="act-btn" href="../tools/cold-email-generator.html">Cold Email Generator &rarr;</a>
+      <a class="act-btn" href="../tools/resume-ats-checker.html">ATS Resume Score &rarr;</a>
     </div>
   </section>
 
@@ -581,11 +582,12 @@ ${COMMON_SCRIPT}
 function rebuildSitemap() {
   const urls = [
     { loc: '/', prio: '1.00' },
+    { loc: '/placement-predictor.html', prio: '0.99' },
     { loc: '/placements.html', prio: '0.98' },
     { loc: '/workspace.html', prio: '0.96' },
     { loc: '/dsa-sheet.html', prio: '0.95' },
     { loc: '/leaderboard.html', prio: '0.94' },
-    { loc: '/tools.html', prio: '0.92' },
+    { loc: '/tools.html', prio: '0.93' },
     { loc: '/free-projects.html', prio: '0.90' },
     { loc: '/blog.html', prio: '0.88' }
   ];
@@ -610,8 +612,30 @@ function rebuildSitemap() {
   return urls.length;
 }
 
+function rebuildRss(blogList, coList) {
+  const items = [
+    ...blogList.slice().reverse().map(a => ({
+      title: a.title,
+      link: `${SITE_URL}/blog/${a.slug}.html`,
+      desc: a.description,
+      pubDate: new Date(a.date || TODAY).toUTCString()
+    })),
+    ...coList.map(c => ({
+      title: c.title,
+      link: `${SITE_URL}/placements/${c.slug}.html`,
+      desc: c.description,
+      pubDate: new Date(TODAY).toUTCString()
+    }))
+  ].slice(0, 40);
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n  <title>StackRepo — AI Prompts, Placements &amp; SDE Guides</title>\n  <link>${SITE_URL}/</link>\n  <description>Free Indian placement playbooks, 2026 CTC salary calculators, DSA sheets, and AI engineering guides.</description>\n  <language>en-us</language>\n  <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml"/>\n` +
+    items.map(it => `  <item>\n    <title>${esc(it.title)}</title>\n    <link>${it.link}</link>\n    <guid>${it.link}</guid>\n    <description>${esc(it.desc)}</description>\n    <pubDate>${it.pubDate}</pubDate>\n  </item>`).join('\n') +
+    `\n</channel>\n</rss>\n`;
+  fs.writeFileSync(path.join(ROOT, 'rss.xml'), rss, 'utf8');
+}
+
 const csList = buildCheatsheets();
 const blogList = buildBlogPages();
 const coList = buildCompanyPages();
 const totalUrls = rebuildSitemap();
-console.log(`Built ${csList.length} cheatsheets, ${blogList.length} SEO articles, ${coList.length} placement guides, and sitemap.xml (${totalUrls} URLs).`);
+rebuildRss(blogList, coList);
+console.log(`Built ${csList.length} cheatsheets, ${blogList.length} SEO articles, ${coList.length} placement guides, rss.xml, and sitemap.xml (${totalUrls} URLs).`);

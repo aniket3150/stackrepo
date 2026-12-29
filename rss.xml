@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>StackRepo — AI Prompts, Placements &amp; SDE Guides</title>
+  <link>https://stackrepo.netlify.app/</link>
+  <description>Free Indian placement playbooks, 2026 CTC salary calculators, DSA sheets, and AI engineering guides.</description>
+  <language>en-us</language>
+  <atom:link href="https://stackrepo.netlify.app/rss.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>How to Crack Paid Off-Campus Internships in 2nd &amp; 3rd Year (Tier-2/3 Roadmap)</title>
+    <link>https://stackrepo.netlify.app/blog/how-to-crack-offcampus-internships-2nd-3rd-year-2026.html</link>
+    <guid>https://stackrepo.netlify.app/blog/how-to-crack-offcampus-internships-2nd-3rd-year-2026.html</guid>
+    <description>Step-by-step off-campus internship strategy for Indian college students: cold emailing founders, proof-of-work GitHub projects, Wellfound, and referral templates.</description>
+    <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Top 30 System Design Interview Questions for Freshers &amp; SDE-1 (2026)</title>
+    <link>https://stackrepo.netlify.app/blog/top-30-system-design-questions-freshers-sde1-2026.html</link>
+    <guid>https://stackrepo.netlify.app/blog/top-30-system-design-questions-freshers-sde1-2026.html</guid>
+    <description>High-frequency LLD &amp; HLD system design questions asked at Amazon, Flipkart, Razorpay &amp; startups for 3rd/final year students with clean diagrams and answers.</description>
+    <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>How to Build &amp; Launch an AI SaaS App with Next.js, Node &amp; Gemini API (2026)</title>
+    <link>https://stackrepo.netlify.app/blog/build-ai-saas-mern-nextjs-2026.html</link>
+    <guid>https://stackrepo.netlify.app/blog/build-ai-saas-mern-nextjs-2026.html</guid>
+    <description>Complete blueprint for shipping a monetizable AI SaaS: auth, streaming responses, token rate limiting, Stripe/Razorpay billing, and SEO growth.</description>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Top 25 SQL Interview Queries &amp; Window Functions (2026 Placement Guide)</title>
+    <link>https://stackrepo.netlify.app/blog/top-sql-interview-queries-2026.html</link>
+    <guid>https://stackrepo.netlify.app/blog/top-sql-interview-queries-2026.html</guid>
+    <description>Practice the exact SQL queries asked in SDE &amp; Data Analyst interviews: 2nd highest salary, running totals, deduplication, CTEs, and RANK vs DENSE_RANK.</description>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Vector Databases Explained (2026): pgvector vs Pinecone vs Qdrant for RAG</title>
+    <link>https://stackrepo.netlify.app/blog/vector-databases-explained-pgvector-vs-pinecone.html</link>
+    <guid>https://stackrepo.netlify.app/blog/vector-databases-explained-pgvector-vs-pinecone.html</guid>
+    <description>Compare pgvector, Pinecone, and Qdrant for production RAG applications: latency, HNSW indexing, cost, filtering, and copy-paste SQL/JS queries.</description>
+    <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Python for AI Engineering Complete Guide (2026): FastAPI, Pydantic v2, AsyncIO &amp; RAG</title>
+    <link>https://stackrepo.netlify.app/blog/python-for-ai-engineering-complete-guide-2026.html</link>
+    <guid>https://stackrepo.netlify.app/blog/python-for-ai-engineering-complete-guide-2026.html</guid>
+    <description>End-to-end 2026 Python guide for AI Engineers: uv setup, FastAPI streaming endpoints, Pydantic v2 structured LLM outputs, AsyncIO concurrency, pgvector RAG, and production guardrails.</description>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Top 30 SQL Interview Queries &amp; Window Functions (2026 SDE &amp; Data Analyst Guide)</title>
+    <link>https://stackrepo.netlify.app/blog/top-30-sql-interview-queries-2026.html</link>
+    <guid>https://stackrepo.netlify.app/blog/top-30-sql-interview-queries-2026.html</guid>
+    <description>Master all 30 most-asked SQL interview queries: Nth highest salary, RANK vs DENSE_RANK, deduplication, running totals, 7-day rolling averages, cohorts, and query tuning.</description>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Top 50 DSA Interview Questions &amp; Pattern Map (2026 Placement Sheet with Templates)</title>
+    <link>https://stackrepo.netlify.app/blog/top-50-dsa-interview-questions-2026.html</link>
+    <guid>https://stackrepo.netlify.app/blog/top-50-dsa-interview-questions-2026.html</guid>
+    <description>Complete 2026 Top 50 DSA interview sheet grouped by 6 core patterns (Arrays, Sliding Window, Binary Search, Stacks/Trees, Graphs, DP) with complexity table and code templates.</description>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>AI Automation Workflows (2026): Build Auto-Posting &amp; Agent Pipelines with n8n &amp; Node.js</title>
+    <link>https://stackrepo.netlify.app/blog/n8n-ai-automation-workflows-guide.html</link>
+    <guid>https://stackrepo.netlify.app/blog/n8n-ai-automation-workflows-guide.html</guid>
+    <description>Learn how to automate SEO content publishing, lead capture, and AI summaries using scheduled GitHub Actions, n8n workflows, webhooks, and the Gemini API.</description>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>AI Coding Workflow (2026): How Developers Ship 5x Faster with AI Agents &amp; IDEs</title>
+    <link>https://stackrepo.netlify.app/blog/cursor-claude-code-ai-coding-workflow.html</link>
+    <guid>https://stackrepo.netlify.app/blog/cursor-claude-code-ai-coding-workflow.html</guid>
+    <description>Step-by-step modern AI coding workflow: spec-first prompting, small diffs, automated verification, and avoiding AI slop in production repos.</description>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>25 Best Free AI Tools for Students &amp; Developers in 2026 (Coding, Study, Design &amp; Interviews)</title>
+    <link>https://stackrepo.netlify.app/blog/free-ai-tools-for-students-developers-2026.html</link>
+    <guid>https://stackrepo.netlify.app/blog/free-ai-tools-for-students-developers-2026.html</guid>
+    <description>Verified 2026 directory of all 25 best free AI tools for coding, PDF study, cited research, UI design, automation, and ATS resume prep — with free-tier limits and daily workflows.</description>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>50 Best AI Prompts for Coding, Debugging &amp; Resume Building (ChatGPT, Gemini &amp; Claude)</title>
+    <link>https://stackrepo.netlify.app/blog/best-ai-prompts-coding-students-2026.html</link>
+    <guid>https://stackrepo.netlify.app/blog/best-ai-prompts-coding-students-2026.html</guid>
+    <description>Copy-paste all 50 high-performing 2026 AI prompts for debugging, MERN/Next.js architecture, DSA interviews, ATS resumes, and faster college exam prep.</description>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Top Node.js &amp; Express Interview Questions (2026): Event Loop, Streams &amp; Security</title>
+    <link>https://stackrepo.netlify.app/blog/nodejs-express-interview-questions-2026.html</link>
+    <guid>https://stackrepo.netlify.app/blog/nodejs-express-interview-questions-2026.html</guid>
+    <description>Master the most asked Node.js and Express backend interview questions: Event Loop phases, microtasks vs macrotasks, Streams, clustering, error middleware, and rate limiting.</description>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Next.js vs React + Vite in 2026: SEO, Performance &amp; Architecture Comparison</title>
+    <link>https://stackrepo.netlify.app/blog/nextjs-vs-react-vite-2026.html</link>
+    <guid>https://stackrepo.netlify.app/blog/nextjs-vs-react-vite-2026.html</guid>
+    <description>Should you build your next project with Next.js App Router or React + Vite? Compare SEO, Core Web Vitals, SSR vs SPA, deployment cost, and ideal use cases.</description>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Top React JS Interview Questions &amp; Answers (2026): Hooks, Fiber &amp; Performance</title>
+    <link>https://stackrepo.netlify.app/blog/top-react-interview-questions-2026.html</link>
+    <guid>https://stackrepo.netlify.app/blog/top-react-interview-questions-2026.html</guid>
+    <description>Crack frontend &amp; MERN interviews with the most asked React JS questions in 2026: Virtual DOM &amp; Fiber, useEffect pitfalls, useMemo vs useCallback, Server Components, and custom hooks.</description>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Model Context Protocol (MCP) Server Tutorial: Build Your First MCP Tool in TypeScript</title>
+    <link>https://stackrepo.netlify.app/blog/mcp-server-tutorial-2026.html</link>
+    <guid>https://stackrepo.netlify.app/blog/mcp-server-tutorial-2026.html</guid>
+    <description>Learn how Model Context Protocol (MCP) connects AI agents to databases, APIs, and local tools. Step-by-step TypeScript MCP server tutorial with stdio and Zod schemas.</description>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>LangGraph vs CrewAI (2026): Which AI Agent Framework Should You Choose?</title>
+    <link>https://stackrepo.netlify.app/blog/langgraph-vs-crewai-2026.html</link>
+    <guid>https://stackrepo.netlify.app/blog/langgraph-vs-crewai-2026.html</guid>
+    <description>In-depth 2026 comparison of LangGraph vs CrewAI for multi-agent workflows: state machines, human-in-the-loop, latency, debugging, and production code examples.</description>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>System Design Interview Playbook for SDEs: Scaling from 1K to 10M Users</title>
+    <link>https://stackrepo.netlify.app/blog/system-design-interview-playbook.html</link>
+    <guid>https://stackrepo.netlify.app/blog/system-design-interview-playbook.html</guid>
+    <description>Complete SDE System Design guide: exact scaling ladder from 1K to 10M users, capacity estimation math, Redis cache-aside, read replicas, Kafka queues, sharding &amp; trade-offs.</description>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>How to Build AI Agents from Scratch: Tool Calling, Memory &amp; Multi-Agent Patterns</title>
+    <link>https://stackrepo.netlify.app/blog/ai-agents-roadmap-guide.html</link>
+    <guid>https://stackrepo.netlify.app/blog/ai-agents-roadmap-guide.html</guid>
+    <description>Step-by-step engineering guide to building autonomous AI agents with ReAct loops, typed tool calling, short/long-term memory, and production safety guardrails.</description>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>RAG Architecture Explained (2026): Build Production AI Apps with Vector Databases &amp; LLMs</title>
+    <link>https://stackrepo.netlify.app/blog/rag-architecture-guide-2026.html</link>
+    <guid>https://stackrepo.netlify.app/blog/rag-architecture-guide-2026.html</guid>
+    <description>Deep engineering blueprint for production RAG in 2026: chunking benchmarks, hybrid BM25 + vector search (RRF), cross-encoder reranking, evaluation metrics, and working code.</description>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>JavaScript Debounce vs Throttle Explained with Production Code</title>
+    <link>https://stackrepo.netlify.app/blog/javascript-debounce-throttle-guide.html</link>
+    <guid>https://stackrepo.netlify.app/blog/javascript-debounce-throttle-guide.html</guid>
+    <description>Master debounce and throttle in JavaScript — the most asked frontend machine coding question — with clean implementations and real-world use cases.</description>
+    <pubDate>Thu, 05 Feb 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>JWT Authentication in MERN Stack: Security Best Practices &amp; Auth Middleware</title>
+    <link>https://stackrepo.netlify.app/blog/jwt-authentication-security-guide.html</link>
+    <guid>https://stackrepo.netlify.app/blog/jwt-authentication-security-guide.html</guid>
+    <description>Learn how to implement JWT authentication securely in Node.js, Express, and React using HttpOnly cookies, short-lived access tokens, and Express middleware.</description>
+    <pubDate>Tue, 03 Feb 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Build a Tiny Redux-Style State Manager in 15 Lines of Vanilla JavaScript</title>
+    <link>https://stackrepo.netlify.app/blog/custom-state-manager-vanilla-js.html</link>
+    <guid>https://stackrepo.netlify.app/blog/custom-state-manager-vanilla-js.html</guid>
+    <description>Understand how Redux and Zustand work under the hood by building a reactive pub-sub store in pure JavaScript.</description>
+    <pubDate>Mon, 02 Feb 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Infinite Scroll &amp; Lazy Loading with IntersectionObserver in JavaScript</title>
+    <link>https://stackrepo.netlify.app/blog/infinite-scroll-intersection-observer.html</link>
+    <guid>https://stackrepo.netlify.app/blog/infinite-scroll-intersection-observer.html</guid>
+    <description>Replace sluggish scroll event listeners with IntersectionObserver to build smooth infinite scroll and boost Core Web Vitals (LCP).</description>
+    <pubDate>Sun, 01 Feb 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>How to Connect an HTML Form to Google Sheets Using Apps Script (Zero Backend)</title>
+    <link>https://stackrepo.netlify.app/blog/html-form-to-google-sheets.html</link>
+    <guid>https://stackrepo.netlify.app/blog/html-form-to-google-sheets.html</guid>
+    <description>Step-by-step guide to connect any HTML contact or lead form to Google Sheets with instant email notifications using Google Apps Script.</description>
+    <pubDate>Sat, 31 Jan 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>TCS NQT, Digital &amp; Prime Placement Process &amp; Interview Guide (2026)</title>
+    <link>https://stackrepo.netlify.app/placements/tcs-nqt-digital-prime-guide.html</link>
+    <guid>https://stackrepo.netlify.app/placements/tcs-nqt-digital-prime-guide.html</guid>
+    <description>Complete 2026 TCS NQT guide for Tier-2 &amp; Tier-3 students: Ninja vs Digital vs Prime syllabus, coding cutoff, real TR/MR/HR interview questions, and preparation roadmap.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Infosys SP &amp; DSE (HackWithInfy) Placement Process &amp; Coding Guide (2026)</title>
+    <link>https://stackrepo.netlify.app/placements/infosys-sp-dse-placement-guide.html</link>
+    <guid>https://stackrepo.netlify.app/placements/infosys-sp-dse-placement-guide.html</guid>
+    <description>Complete guide to cracking Infosys Specialist Programmer (₹9.5 LPA) and Digital Specialist Engineer (₹6.25 LPA) from Tier-2/3 colleges: coding OA pattern, DP/Graph topics, and interview questions.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Amazon SDE-1 Off-Campus Placement Process &amp; Interview Guide for Tier-2/3 (2026)</title>
+    <link>https://stackrepo.netlify.app/placements/amazon-sde-1-offcampus-guide.html</link>
+    <guid>https://stackrepo.netlify.app/placements/amazon-sde-1-offcampus-guide.html</guid>
+    <description>How Tier-2 &amp; Tier-3 students get shortlisted and crack Amazon SDE-1 &amp; Internships: OA pattern, top DSA topics, Leadership Principles (STAR), LLD, and referral strategy.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Flipkart GRiD &amp; SDE-1 Placement Process, Machine Coding &amp; DSA Guide (2026)</title>
+    <link>https://stackrepo.netlify.app/placements/flipkart-grid-sde-guide.html</link>
+    <guid>https://stackrepo.netlify.app/placements/flipkart-grid-sde-guide.html</guid>
+    <description>Complete Flipkart GRiD &amp; SDE-1 interview roadmap for Tier-2/3 students: 90-minute Machine Coding round tips, clean OOP code structure, PS/DS round questions, and HM prep.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Razorpay &amp; High-Growth Startups Hiring Process &amp; Machine Coding Guide (2026)</title>
+    <link>https://stackrepo.netlify.app/placements/razorpay-startup-machine-coding-guide.html</link>
+    <guid>https://stackrepo.netlify.app/placements/razorpay-startup-machine-coding-guide.html</guid>
+    <description>How Tier-2 &amp; Tier-3 students crack ₹10–24 LPA Indian startups (Razorpay, Swiggy, Zepto, YC Startups): Frontend/Backend machine coding, take-home assignments, and founder interviews.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Tier-2 &amp; Tier-3 Off-Campus Placement Playbook (2026 Complete Blueprint)</title>
+    <link>https://stackrepo.netlify.app/placements/tier3-offcampus-startup-playbook.html</link>
+    <guid>https://stackrepo.netlify.app/placements/tier3-offcampus-startup-playbook.html</guid>
+    <description>The honest, step-by-step off-campus placement &amp; internship system for Tier-2/3 college students in India: 3rd year vs Final year plan, ATS resume rules, portals, hackathons &amp; cold outreach.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Accenture ASE &amp; AASE Placement Process, Syllabus &amp; Coding Guide (2026)</title>
+    <link>https://stackrepo.netlify.app/placements/accenture-ase-aase-placement-guide.html</link>
+    <guid>https://stackrepo.netlify.app/placements/accenture-ase-aase-placement-guide.html</guid>
+    <description>Complete 2026 Accenture placement guide for Tier-2/3 students: Cognitive &amp; Technical assessment, Pseudocode, 2 Coding questions for ₹6.5 LPA AASE, Communication round &amp; interview Q&amp;A.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Cognizant GenC, GenC Pro &amp; GenC Next Placement Process &amp; Syllabus (2026)</title>
+    <link>https://stackrepo.netlify.app/placements/cognizant-genc-next-placement-guide.html</link>
+    <guid>https://stackrepo.netlify.app/placements/cognizant-genc-next-placement-guide.html</guid>
+    <description>2026 Cognizant GenC &amp; GenC Next placement guide: Java/Python/SQL cluster test pattern, Web UI HTML/CSS/JS questions, Superset registration tips, and real interview Q&amp;A.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Wipro Elite NLTH &amp; Turbo Placement Process, Coding &amp; Essay Guide (2026)</title>
+    <link>https://stackrepo.netlify.app/placements/wipro-elite-turbo-placement-guide.html</link>
+    <guid>https://stackrepo.netlify.app/placements/wipro-elite-turbo-placement-guide.html</guid>
+    <description>Complete 2026 Wipro Elite NLTH (₹3.5 LPA) and Wipro Turbo (₹5.5–6.5 LPA) guide: aptitude sections, 2 coding patterns, written essay rules, and interview Q&amp;A.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Microsoft SDE Intern &amp; SDE-1 Off-Campus Placement Guide India (2026)</title>
+    <link>https://stackrepo.netlify.app/placements/microsoft-sde-offcampus-guide.html</link>
+    <guid>https://stackrepo.netlify.app/placements/microsoft-sde-offcampus-guide.html</guid>
+    <description>How Tier-2/3 students crack Microsoft India SDE Intern &amp; SDE-1 (₹45–51 LPA): Codility OA tips, Trees/Graphs/LLD rounds, As Appropriate (AA) round, and referral strategy.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Google India STEP, SWE Intern &amp; L3 SDE Interview Roadmap (2026)</title>
+    <link>https://stackrepo.netlify.app/placements/google-step-swe-india-guide.html</link>
+    <guid>https://stackrepo.netlify.app/placements/google-step-swe-india-guide.html</guid>
+    <description>Complete 2026 Google India interview preparation guide: Google Docs coding etiquette, Graphs/DP/Trees focus areas, Googleyness round, and Tier-2/3 resume shortlisting.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>Swiggy, Zomato &amp; Zepto SDE-1 Interview Process &amp; Machine Coding Guide (2026)</title>
+    <link>https://stackrepo.netlify.app/placements/swiggy-zomato-zepto-sde-guide.html</link>
+    <guid>https://stackrepo.netlify.app/placements/swiggy-zomato-zepto-sde-guide.html</guid>
+    <description>Crack India’s top hyper-growth consumer startups (Swiggy, Zomato, Zepto) for ₹18–32 LPA SDE-1 roles: 90-min Machine Coding, LLD class design, DSA, and off-campus cold outreach.</description>
+    <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+</channel>
+</rss>

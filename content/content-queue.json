@@ -147,5 +147,149 @@
         "href": "../Cheatsheets/ai-llm-vault.html"
       }
     ]
+  },
+  {
+    "slug": "tcs-prime-9-lpa-vs-infosys-sp-95-lpa-salary-comparison-2026",
+    "tag": "Salary & Career",
+    "title": "TCS Prime (9 LPA) vs Infosys SP (9.5 LPA): Real In-Hand Salary & Growth (2026)",
+    "description": "Exact 2026 comparison of TCS Prime vs Infosys Specialist Programmer: monthly in-hand under New Tax Regime, work quality, hike cycles, and switching to FAANG.",
+    "keywords": "TCS Prime vs Infosys SP 2026, TCS Prime 9 LPA in hand salary, Infosys SP 9.5 LPA monthly in hand, super dream comparison India, StackRepo",
+    "readTime": "7 min read",
+    "takeaways": [
+      "Under the 2026 New Tax Regime (₹0 tax up to ₹12.75L), both TCS Prime (~₹65k/mo) and Infosys SP (~₹70k/mo) pay zero income tax.",
+      "Infosys SP generally offers slightly more pure coding/backend projects early on, while TCS Prime gives strong brand stability and flexible switching."
+    ],
+    "faqs": [
+      {
+        "q": "Which has higher monthly in-hand: TCS Prime or Infosys SP?",
+        "a": "Infosys SP (₹9.5 LPA) pays roughly ₹4,000–₹5,500 more per month in-hand than TCS Prime (₹9 LPA) due to higher fixed base."
+      }
+    ],
+    "intro": "Confused between preparing for TCS NQT Prime or Infosys HackWithInfy SP? Here is the transparent 2026 breakdown of monthly bank credit, coding difficulty, and career growth.",
+    "sections": [
+      {
+        "heading": "1. Monthly In-Hand Breakdown (2026 New Tax Regime)",
+        "body": "Verify any custom offer immediately with StackRepo’s free CTC to In-Hand Calculator:",
+        "code": "TCS Prime (9.0 LPA)  -> Base ~₹8.0L  | Tax: ₹0 | Monthly In-Hand: ~₹64,500\nInfosys SP (9.5 LPA) -> Base ~₹8.6L  | Tax: ₹0 | Monthly In-Hand: ~₹69,500"
+      }
+    ],
+    "related": [
+      {
+        "label": "2026 CTC to In-Hand Calculator",
+        "href": "../tools/ctc-inhand-calculator.html"
+      },
+      {
+        "label": "TCS NQT Prime Guide",
+        "href": "../placements/tcs-nqt-digital-prime-guide.html"
+      }
+    ]
+  },
+  {
+    "slug": "top-50-os-dbms-cn-interview-questions-placements-2026",
+    "tag": "Core CS",
+    "title": "Top 50 OS, DBMS & Computer Networks Interview Questions (2026 Rapid Revision)",
+    "description": "Last-night revision sheet for Indian college placements: Deadlock, Paging, ACID, Normalization, Indexing, TCP vs UDP, HTTP/3, and DNS resolution.",
+    "keywords": "OS DBMS CN interview questions 2026, ACID properties DBMS, TCP vs UDP interview, deadlock Coffman conditions, BTech placement core CS, StackRepo",
+    "readTime": "10 min read",
+    "takeaways": [
+      "Core CS accounts for 30% of technical interviews at TCS Prime, Amazon, Microsoft, and Accenture.",
+      "Explain concepts with real system examples (e.g. B+ Tree index in PostgreSQL, TCP 3-way handshake)."
+    ],
+    "faqs": [
+      {
+        "q": "Which Core CS subject is asked most in SDE interviews?",
+        "a": "DBMS (SQL joins, indexing, transactions/ACID, normalization) is #1, followed closely by OS (threads vs processes, deadlocks, virtual memory) and CN (HTTP/HTTPS, DNS, TCP)."
+      }
+    ],
+    "intro": "Don’t lose an offer after acing DSA because you blanked on Virtual Memory or B+ Trees. Revise these 50 high-frequency Core CS questions in 20 minutes.",
+    "sections": [
+      {
+        "heading": "1. DBMS Indexing & ACID Cheatsheet",
+        "body": "Know how B+ Trees keep disk reads O(log n) and why isolation levels prevent dirty reads:",
+        "code": "-- Composite index left-most prefix rule:\nCREATE INDEX idx_orders_user_date ON orders(user_id, created_at DESC);\n-- Uses index: WHERE user_id = 42 AND created_at > NOW() - INTERVAL 7 DAY"
+      }
+    ],
+    "related": [
+      {
+        "label": "60-Sec Placement Predictor",
+        "href": "../placement-predictor.html"
+      },
+      {
+        "label": "Top 30 SQL Queries",
+        "href": "top-30-sql-interview-queries-2026.html"
+      }
+    ]
+  },
+  {
+    "slug": "12-lpa-in-hand-salary-india-2026-new-tax-regime",
+    "tag": "Salary & Career",
+    "title": "12 LPA In-Hand Salary in India (2026 New Tax Regime): Exact Monthly Breakdown",
+    "description": "See exact monthly in-hand pay for a ₹12 LPA CTC offer in India in 2026 with ₹0 income tax (₹12.75L rebate), PF options, and startup vs MNC comparison.",
+    "keywords": "12 LPA in hand salary 2026, 12 lakh package per month India, zero tax up to 12.75 lakh, software engineer 12 LPA salary, StackRepo",
+    "readTime": "6 min read",
+    "takeaways": [
+      "Under the 2026 New Tax Regime, ₹12 LPA fixed salaried income pays ₹0 income tax thanks to the ₹75,000 standard deduction and Section 87A rebate.",
+      "With capped ₹1,800/mo PF, monthly in-hand reaches ~₹96,200/month!"
+    ],
+    "faqs": [
+      {
+        "q": "How much tax do I pay on 12 LPA in India in 2026?",
+        "a": "₹0 income tax under the New Tax Regime, since taxable income (₹12L - ₹75k standard deduction = ₹11.25L) is below the ₹12L Section 87A rebate threshold."
+      }
+    ],
+    "intro": "Landing a ₹12 LPA offer in 2026 feels like landing ₹14 LPA two years ago — because income tax drops all the way to ₹0 under the new regime.",
+    "sections": [
+      {
+        "heading": "1. Exact ₹12 LPA Monthly Salary Formula",
+        "body": "Compare standard PF cap vs full 12% Basic PF:",
+        "code": "Gross Monthly Base: ₹1,00,000\n- Employee PF (Cap): ₹1,800\n- Professional Tax:  ₹200\n- Income Tax (2026): ₹0\n= Monthly In-Hand:   ₹98,000 (or ~₹94,500 if Employer PF is inside CTC)"
+      }
+    ],
+    "related": [
+      {
+        "label": "Interactive CTC Calculator",
+        "href": "../tools/ctc-inhand-calculator.html"
+      },
+      {
+        "label": "Tier-3 Off-Campus Playbook",
+        "href": "../placements/tier3-offcampus-startup-playbook.html"
+      }
+    ]
+  },
+  {
+    "slug": "best-final-year-ai-mern-projects-resume-2026",
+    "tag": "Projects & Resume",
+    "title": "10 High-Impact Final Year AI & Full-Stack Projects That Actually Get Shortlisted (2026)",
+    "description": "Stop putting Netflix clones on your resume. Build these 10 deployed AI, RAG, SaaS & distributed backend projects that impress startup CTOs & FAANG recruiters.",
+    "keywords": "best final year CSE projects 2026, AI engineering portfolio projects, MERN resume projects Tier 3, projects that get off campus interviews, StackRepo",
+    "readTime": "8 min read",
+    "takeaways": [
+      "Every resume project needs 3 proofs: a live HTTPS URL, 1 measurable metric (latency/users/accuracy), and a clean architecture diagram in README.md.",
+      "Combining MERN/Next.js + Gemini API/pgvector immediately differentiates you from 95% of applicants."
+    ],
+    "faqs": [
+      {
+        "q": "How many projects should a fresher put on a 1-page resume?",
+        "a": "Put 2–3 deep, deployed projects with real GitHub repos and live links rather than 6 shallow tutorial clones."
+      }
+    ],
+    "intro": "Recruiters spend 7 seconds scanning your resume. Replacing a generic Weather/Todo clone with one production-grade AI or distributed backend app doubles your callback rate.",
+    "sections": [
+      {
+        "heading": "1. High-Signal Project Architecture Pattern",
+        "body": "Pick problems with real technical depth (auth, caching, streaming, background jobs):",
+        "code": "1. Hybrid RAG Docs Copilot (Next.js + Postgres pgvector + SSE Streaming)\n2. Distributed URL Shortener + Real-Time Analytics (Node + Redis Token Bucket)\n3. AI Mock Interviewer with Speech + Rubric Scoring (Web Speech API + Gemini)"
+      }
+    ],
+    "related": [
+      {
+        "label": "ATS Resume Checker",
+        "href": "../tools/resume-ats-checker.html"
+      },
+      {
+        "label": "60-Sec Package Predictor",
+        "href": "../placement-predictor.html"
+      }
+    ]
   }
 ]

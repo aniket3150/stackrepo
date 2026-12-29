@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Swiggy, Zomato &amp; Zepto SDE-1 Interview Process &amp; Machine Coding Guide (2026) | STACK.REPO</title>
+  <meta name="description" content="Crack India’s top hyper-growth consumer startups (Swiggy, Zomato, Zepto) for ₹18–32 LPA SDE-1 roles: 90-min Machine Coding, LLD class design, DSA, and off-campus cold outreach.">
+  <meta name="keywords" content="Swiggy SDE 1 interview questions 2026, Zomato off campus placement, Zepto SDE interview process, startup machine coding round India, StackRepo">
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+  <link rel="canonical" href="https://stackrepo.netlify.app/placements/swiggy-zomato-zepto-sde-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="StackRepo">
+  <meta property="og:title" content="Swiggy, Zomato &amp; Zepto SDE-1 Interview Process &amp; Machine Coding Guide (2026)">
+  <meta property="og:description" content="Crack India’s top hyper-growth consumer startups (Swiggy, Zomato, Zepto) for ₹18–32 LPA SDE-1 roles: 90-min Machine Coding, LLD class design, DSA, and off-campus cold outreach.">
+  <meta property="og:url" content="https://stackrepo.netlify.app/placements/swiggy-zomato-zepto-sde-guide.html">
+  <meta property="og:image" content="https://stackrepo.netlify.app/images/project-1-1.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="../images/fevicon.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    
+  :root{--bg:#030712;--surface:rgba(15,23,42,.72);--card:#0b1224;--border:rgba(148,163,184,.15);--cyan:#22d3ee;--blue:#3b82f6;--violet:#8b5cf6;--emerald:#10b981;--ink:#f8fafc;--muted:#94a3b8;--grad:linear-gradient(135deg,#22d3ee 0%,#3b82f6 52%,#8b5cf6 100%);--font-d:'Space Grotesk',system-ui,sans-serif;--font-b:'Inter',system-ui,sans-serif;--font-m:'JetBrains Mono',ui-monospace,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;background:var(--bg);color-scheme:dark}
+  body{font-family:var(--font-b);background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(56,189,248,.13),transparent 65%),var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  code,pre{font-family:var(--font-m)}
+  .read-bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:2000;transition:width .08s linear}
+  .navbar{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:min(1140px,calc(100% - 24px));height:60px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;z-index:1000;border-radius:15px;background:rgba(7,13,27,.84);backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:0 12px 36px rgba(0,0,0,.45)}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-d);font-weight:700;font-size:1.08rem}
+  .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--grad);display:inline-flex;align-items:center;justify-content:center;color:#030712;font-size:.9rem}
+  .brand .accent{background:linear-gradient(110deg,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;align-items:center;gap:4px;list-style:none}
+  .nav-links a{padding:7px 12px;border-radius:8px;font-size:.86rem;font-weight:500;color:#cbd5e1;transition:.16s ease}
+  .nav-links a:hover{color:#fff;background:rgba(255,255,255,.07)}
+  .nav-right{display:flex;align-items:center;gap:8px}
+  .mobile-menu-btn{display:none;width:36px;height:36px;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.05);color:#f8fafc;align-items:center;justify-content:center;cursor:pointer}
+  .sr-cmd-trigger{display:inline-flex!important;align-items:center;gap:7px;padding:6px 11px!important;border-radius:9px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(148,163,184,.22)!important;color:#e2e8f0!important;font-size:.78rem!important;font-weight:600!important;cursor:pointer}
+  .sr-cmd-trigger:hover{border-color:var(--cyan)!important;color:#fff!important}
+  .sr-cmd-kbd{background:#030712!important;color:#94a3b8!important;border:1px solid var(--border);padding:1px 5px!important;border-radius:5px!important;font-size:.66rem!important}
+  .site-footer{margin-top:64px;background:#02050d;border-top:1px solid var(--border);padding:46px 24px 28px}
+  .f-wrap{max-width:1120px;margin:0 auto}
+  .f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px}
+  .f-grid h4{font-family:var(--font-d);font-size:.92rem;color:#f8fafc;margin-bottom:10px}
+  .f-grid ul{list-style:none;display:grid;gap:8px}
+  .f-grid a{font-size:.86rem;color:var(--muted)}
+  .f-grid a:hover{color:var(--cyan)}
+  .f-bot{margin-top:28px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.8rem;color:#64748b}
+  @media(max-width:780px){
+    .nav-links{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;align-items:stretch;padding:12px;border-radius:14px;background:rgba(7,13,27,.97);border:1px solid var(--border)}
+    .nav-links.open{display:flex}
+    .mobile-menu-btn{display:inline-flex}
+    .f-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:520px){.f-grid{grid-template-columns:1fr}}
+
+    .p-wrap{max-width:960px;margin:0 auto;padding:106px 20px 56px}
+    .crumb{font-size:.84rem;color:var(--muted);margin-bottom:14px}
+    .crumb a{color:var(--cyan);font-weight:600}
+    .p-hero{background:linear-gradient(135deg,rgba(6,182,212,.14),rgba(15,23,42,.9),rgba(139,92,246,.14));border:1px solid rgba(56,189,248,.3);border-radius:20px;padding:30px;margin-bottom:24px}
+    .p-badge{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(139,92,246,.2);border:1px solid rgba(139,92,246,.35);color:#c4b5fd;font-size:.76rem;font-weight:700;margin-bottom:10px}
+    .p-hero h1{font-family:var(--font-d);font-size:clamp(1.75rem,3.4vw,2.5rem);line-height:1.18;margin-bottom:12px}
+    .p-hero p{color:#cbd5e1;font-size:.98rem;margin-bottom:20px}
+    .snap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .snap-box{background:rgba(3,7,18,.78);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+    .snap-box span{display:block;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:#64748b;font-family:var(--font-m)}
+    .snap-box strong{display:block;font-size:.9rem;color:#f8fafc;margin-top:4px}
+    .p-sec{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:26px;margin-bottom:20px}
+    .p-sec h2{font-family:var(--font-d);font-size:1.35rem;margin-bottom:16px;color:#f8fafc}
+    .round-card{display:grid;grid-template-columns:48px 1fr;gap:14px;padding:16px;border-radius:14px;background:rgba(3,7,18,.68);border:1px solid var(--border);margin-bottom:12px}
+    .round-num{width:44px;height:44px;border-radius:12px;background:var(--grad);color:#030712;font-family:var(--font-m);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:1rem}
+    .round-body h3{font-family:var(--font-d);font-size:1.06rem;margin-bottom:4px}
+    .round-fmt{font-size:.8rem;color:#67e8f9;font-family:var(--font-m);margin-bottom:8px}
+    .round-body p{color:#cbd5e1;font-size:.92rem;margin-bottom:10px}
+    .round-tip{font-size:.86rem;color:#fde68a;background:rgba(245,158,11,.1);border-left:3px solid #f59e0b;padding:9px 12px;border-radius:0 8px 8px 0}
+    .qa-card{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-bottom:10px;background:rgba(3,7,18,.62)}
+    .qa-card summary{cursor:pointer;font-weight:700;color:#f8fafc;font-size:.95rem}
+    .qa-num{color:var(--cyan);font-family:var(--font-m);margin-right:8px}
+    .qa-card p{margin:10px 0 0;color:#cbd5e1;font-size:.92rem;line-height:1.65}
+    .tier-box{background:linear-gradient(135deg,rgba(16,185,129,.12),rgba(6,182,212,.08));border:1px solid rgba(16,185,129,.35);border-radius:16px;padding:22px;margin-bottom:20px}
+    .tier-box h2{font-family:var(--font-d);font-size:1.25rem;color:#6ee7b7;margin-bottom:12px}
+    .tier-box ul{margin-left:18px;color:#e2e8f0;display:grid;gap:8px;font-size:.94rem}
+    .action-strip{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+    .act-btn{padding:10px 16px;border-radius:10px;font-weight:700;font-size:.86rem;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.32);color:#7dd3fc}
+    .act-btn.primary{background:var(--grad);border:0;color:#fff}
+    .faq-box details{border-top:1px solid var(--border);padding:12px 0}
+    .faq-box details:first-of-type{border-top:0}
+    .faq-box summary{font-weight:700;cursor:pointer;color:#f8fafc}
+    .faq-box p{color:#cbd5e1;margin-top:8px;font-size:.92rem}
+    @media(max-width:760px){.snap-grid{grid-template-columns:1fr 1fr}.round-card{grid-template-columns:1fr}}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[
+    {"@type":"TechArticle","headline":"Swiggy, Zomato &amp; Zepto SDE-1 Interview Process &amp; Machine Coding Guide (2026)","description":"Crack India’s top hyper-growth consumer startups (Swiggy, Zomato, Zepto) for ₹18–32 LPA SDE-1 roles: 90-min Machine Coding, LLD class design, DSA, and off-campus cold outreach.","datePublished":"2026-12-29","dateModified":"2026-12-29","author":{"@type":"Person","name":"Aniket Kumar"},"publisher":{"@type":"Organization","name":"StackRepo","url":"https://stackrepo.netlify.app"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://stackrepo.netlify.app/placements/swiggy-zomato-zepto-sde-guide.html"}},
+    {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://stackrepo.netlify.app/"},{"@type":"ListItem","position":2,"name":"Placement Hub","item":"https://stackrepo.netlify.app/placements.html"},{"@type":"ListItem","position":3,"name":"Swiggy, Zomato &amp; Zepto (Startup SDE)","item":"https://stackrepo.netlify.app/placements/swiggy-zomato-zepto-sde-guide.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do Swiggy, Zomato, or Zepto have CGPA cutoffs off-campus?","acceptedAnswer":{"@type":"Answer","text":"Almost never for off-campus! Strong GitHub projects, internship experience, and passing Machine Coding + DSA outweigh CGPA."}}]}
+  ]}
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-6FKLLHEF8E');</script>
+</head>
+<body>
+<div class="read-bar" id="readBar"></div>
+<header class="navbar">
+  <a class="brand" href="../index.html"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../index.html#explore">AI &amp; Guides</a></li>
+    <li><a href="../tools.html">Free Tools</a></li>
+    <li><a href="../index.html#vaults">Cheatsheets</a></li>
+    <li><a href="../index.html#roadmaps">Roadmaps</a></li>
+    <li><a href="../free-projects.html">Projects</a></li>
+    <li><a href="../blog.html">All Articles</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-actions"></div>
+    <button class="mobile-menu-btn" id="menuToggle" aria-label="Toggle Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</header>
+<main class="p-wrap">
+  <div class="crumb"><a href="../index.html">Home</a> / <a href="../placements.html">Tier-2 &amp; Tier-3 Placement Hub</a> / Swiggy, Zomato &amp; Zepto (Startup SDE)</div>
+  <section class="p-hero">
+    <span class="p-badge">High-Growth Startups &bull; High Base + Fast Hiring</span>
+    <h1>Swiggy, Zomato &amp; Zepto SDE-1 Interview Process &amp; Machine Coding Guide (2026)</h1>
+    <p>Consumer unicorns like Swiggy, Zomato, and Zepto pay ₹18–32 LPA with high fixed base salaries and care far more about shipping clean working code in a 90-minute Machine Coding round than your college brand.</p>
+    <div class="snap-grid">
+      <div class="snap-box"><span>Package Range</span><strong>₹18 – ₹32 LPA</strong></div>
+      <div class="snap-box"><span>Hiring Route</span><strong>Off-Campus Referrals, Hackathons &amp; Cold DMs</strong></div>
+      <div class="snap-box"><span>Difficulty</span><strong>Medium-Hard (Machine Coding + LLD + DSA)</strong></div>
+      <div class="snap-box"><span>Rounds</span><strong>4 Rounds (Machine Coding + DSA + LLD/HLD + HM)</strong></div>
+    </div>
+  </section>
+
+  <section class="p-sec">
+    <h2><i class="fa-solid fa-route" style="color:var(--cyan)"></i> Step-by-Step Selection Process</h2>
+    
+      <div class="round-card">
+        <div class="round-num">01</div>
+        <div class="round-body">
+          <h3>Round 1: 90-Minute Machine Coding / LLD Round</h3>
+          <div class="round-fmt"><i class="fa-solid fa-layer-group"></i> Build a Working Extensible App Locally (CLI or API/UI)</div>
+          <p>Design Parking Lot, Food Delivery Order Matcher, Splitwise, or Ride-Sharing Dispatch with clean SOLID classes &amp; In-Memory Repo.</p>
+          <div class="round-tip"><strong><i class="fa-solid fa-lightbulb"></i> Insider Tip:</strong> Always make it RUN end-to-end with demo test cases first — an unrunnable &quot;perfect architecture&quot; fails immediately.</div>
+        </div>
+      </div>
+
+      <div class="round-card">
+        <div class="round-num">02</div>
+        <div class="round-body">
+          <h3>Round 2: Problem Solving &amp; DSA (60 mins)</h3>
+          <div class="round-fmt"><i class="fa-solid fa-layer-group"></i> 2 LeetCode Medium-Hard Problems</div>
+          <p>Heaps/Priority Queues, Graphs, Sliding Window, Binary Search on Answer, and DP.</p>
+          <div class="round-tip"><strong><i class="fa-solid fa-lightbulb"></i> Insider Tip:</strong> Think in terms of real delivery/inventory problems (top-k restaurants, nearest rider matching).</div>
+        </div>
+      </div>
+
+      <div class="round-card">
+        <div class="round-num">03</div>
+        <div class="round-body">
+          <h3>Round 3: System Design / Backend Deep Dive (60 mins)</h3>
+          <div class="round-fmt"><i class="fa-solid fa-layer-group"></i> Database Schema + Caching + Concurrency</div>
+          <p>Preventing double-booking/race conditions (optimistic/pessimistic locks, Redis distributed locks), SQL indexing, and idempotent payment APIs.</p>
+          <div class="round-tip"><strong><i class="fa-solid fa-lightbulb"></i> Insider Tip:</strong> Know how Redis caching, message queues (Kafka/SQS), and DB transactions handle sudden traffic spikes.</div>
+        </div>
+      </div>
+
+      <div class="round-card">
+        <div class="round-num">04</div>
+        <div class="round-body">
+          <h3>Round 4: Engineering Manager / Culture Fit (45 mins)</h3>
+          <div class="round-fmt"><i class="fa-solid fa-layer-group"></i> Ownership, Speed &amp; Project Deep Dive</div>
+          <p>Can you take ambiguous features to production fast and debug incidents calmly?</p>
+          <div class="round-tip"><strong><i class="fa-solid fa-lightbulb"></i> Insider Tip:</strong> Show live deployed URLs, GitHub commit consistency, and user impact metrics.</div>
+        </div>
+      </div>
+  </section>
+
+  <section class="p-sec">
+    <h2><i class="fa-solid fa-circle-question" style="color:var(--cyan)"></i> Top Real Interview Questions &amp; Ideal Answers</h2>
+    
+      <details class="qa-card" open>
+        <summary><span class="qa-num">Q1</span> Startup Classic: How do you prevent two users from buying the last item in Zepto/Swiggy Instamart at the exact same millisecond?</summary>
+        <p>Use an atomic conditional DB update (UPDATE inventory SET qty = qty - 1 WHERE id = ? AND qty &gt; 0) inside a transaction, or Redis Lua atomic decrement + idempotency keys.</p>
+      </details>
+
+      <details class="qa-card" >
+        <summary><span class="qa-num">Q2</span> Machine Coding Favorite: Design an Extensible Food Delivery / Order Assignment System.</summary>
+        <p>Separate Models (User, Restaurant, Order), Repositories (InMemoryStore), Strategy Interface (LowestCostStrategy vs HighestRatingStrategy), and Service Layer — cleanly extensible in 5 lines.</p>
+      </details>
+  </section>
+
+  <section class="tier-box">
+    <h2><i class="fa-solid fa-shield-halved"></i> Tier-2 &amp; Tier-3 Shortlisting Strategy (Insider Tips)</h2>
+    <ul><li>Startups reply fast on LinkedIn &amp; X/Twitter when Engineering Managers post &quot;Hiring SDE-1&quot; — use StackRepo’s Cold Email &amp; Referral DM Generator with a live project link.</li><li>Practice building 3 complete Machine Coding apps (Splitwise, Parking Lot, Rate Limiter) under a strict 90-minute timer.</li></ul>
+    <div class="action-strip">
+      <a class="act-btn primary" href="../placement-predictor.html">🔥 Predict My Package &amp; Score &rarr;</a>
+      <a class="act-btn" href="../tools/ctc-inhand-calculator.html">💰 CTC to In-Hand Calc &rarr;</a>
+      <a class="act-btn" href="../dsa-sheet.html">Practice 50 DSA Sheet &rarr;</a>
+      <a class="act-btn" href="../tools/cold-email-generator.html">Cold Email Generator &rarr;</a>
+      <a class="act-btn" href="../tools/resume-ats-checker.html">ATS Resume Score &rarr;</a>
+    </div>
+  </section>
+
+  <section class="p-sec faq-box">
+    <h2>Frequently Asked Questions</h2>
+    <details><summary>Do Swiggy, Zomato, or Zepto have CGPA cutoffs off-campus?</summary><p>Almost never for off-campus! Strong GitHub projects, internship experience, and passing Machine Coding + DSA outweigh CGPA.</p></details>
+  </section>
+</main>
+<footer class="site-footer"><div class="f-wrap"><div class="f-grid">
+    <div><a class="brand" href="../index.html" style="margin-bottom:10px;display:inline-flex"><span class="brand-mark"><i class="fa-solid fa-bolt"></i></span><span>STACK<span class="accent">.REPO</span></span></a><p style="color:#94a3b8;font-size:.86rem;line-height:1.6">High-depth AI prompts, 20 coding cheatsheets, 4 free browser dev tools, and 10 interactive roadmaps.</p></div>
+    <div><h4>Top AI Guides</h4><ul>
+      <li><a href="../blog/best-ai-prompts-coding-students-2026.html">50 Best AI Prompts (2026)</a></li>
+      <li><a href="../blog/free-ai-tools-for-students-developers-2026.html">25 Free AI Tools (2026)</a></li>
+      <li><a href="../blog/rag-architecture-guide-2026.html">RAG Architecture Playbook</a></li>
+      <li><a href="../blog/mcp-server-tutorial-2026.html">MCP Server Tutorial</a></li>
+    </ul></div>
+    <div><h4>Top Cheatsheets</h4><ul>
+      <li><a href="../Cheatsheets/prompt-engineering-vault.html">Prompt Engineering</a></li>
+      <li><a href="../Cheatsheets/ai-llm-vault.html">AI &amp; LLM Vault</a></li>
+      <li><a href="../Cheatsheets/dsa-vault.html">DSA Patterns</a></li>
+      <li><a href="../Cheatsheets/system-design-vault.html">System Design</a></li>
+    </ul></div>
+    <div><h4>Free Live Tools</h4><ul>
+      <li><a href="../tools/ai-prompt-builder.html">AI Prompt Builder</a></li>
+      <li><a href="../tools/resume-ats-checker.html">ATS Resume Checker</a></li>
+      <li><a href="../tools/json-formatter.html">JSON &rarr; TypeScript</a></li>
+      <li><a href="../tools/jwt-decoder.html">JWT Decoder</a></li>
+    </ul></div>
+  </div><div class="f-bot"><span>&copy; 2026 STACK.REPO &bull; Built for Developers &amp; AI Engineers.</span><div><a href="../sitemap.xml" style="margin-right:14px">Sitemap</a><a href="../robots.txt">Robots</a></div></div></div></footer>
+<script>
+(function(){
+  const t=document.getElementById('menuToggle'),l=document.getElementById('navLinks');
+  if(t&&l){t.addEventListener('click',()=>l.classList.toggle('open'));l.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>l.classList.remove('open')));}
+  const bar=document.getElementById('readBar');
+  if(bar){window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(h>0?(window.scrollY/h)*100:0)+'%';},{passive:true});}
+})();
+function copyBlock(btn){
+  const box=btn.closest('.code-box,.snippet-card,.prompt-item');
+  const el=box&&box.querySelector('code,pre,.prompt-body');
+  if(!el)return;
+  navigator.clipboard.writeText(el.innerText).then(()=>{
+    const old=btn.innerHTML;btn.innerHTML='<i class="fa-solid fa-check"></i> Copied';btn.classList.add('ok');
+    setTimeout(()=>{btn.innerHTML=old;btn.classList.remove('ok');},1500);
+  });
+}
+</script>
+<script src="../javascript/global-search.js?v=11" defer></script>
+<script src="../javascript/cloud-sync.js?v=1" defer></script>
+</body>
+</html>

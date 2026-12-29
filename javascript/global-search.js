@@ -8,6 +8,16 @@
   const prefix = inSubdir ? '../' : '';
 
   const CATALOG = [
+    // Viral Tools & Calculators (Top Priority)
+    { title: '60-Sec Placement Package Predictor + PNG Card', type: 'Viral Tool', keywords: 'package predictor lpa score placement test tier 2 tier 3 share card png', url: prefix + 'placement-predictor.html', icon: 'fa-solid fa-fire' },
+    { title: 'India CTC to In-Hand Salary Calculator (2026)', type: 'Salary Tool', keywords: 'ctc in hand salary calculator 2026 new tax regime tcs amazon 12 lpa monthly', url: prefix + 'tools/ctc-inhand-calculator.html', icon: 'fa-solid fa-indian-rupee-sign' },
+    { title: 'Interactive Live DSA Algorithm Visualizer', type: 'DSA Tool', keywords: 'dsa visualizer sorting binary search sliding window quick sort bubble sort animation', url: prefix + 'tools/dsa-visualizer.html', icon: 'fa-solid fa-chart-column' },
+    { title: 'Accenture (ASE & AASE 6.5L) Placement Guide', type: 'Company', keywords: 'accenture ase aase 6.5 lpa syllabus pseudocode coding communication 2026', url: prefix + 'placements/accenture-ase-aase-placement-guide.html', icon: 'fa-solid fa-building' },
+    { title: 'Cognizant (GenC / Pro / Next 6.75L) Guide', type: 'Company', keywords: 'cognizant genc pro next 6.75 lpa superset sql java python interview', url: prefix + 'placements/cognizant-genc-next-placement-guide.html', icon: 'fa-solid fa-building' },
+    { title: 'Wipro (Elite NLTH & Turbo 6.5L) Guide', type: 'Company', keywords: 'wipro elite nlth turbo 6.5 lpa coding essay placement guide', url: prefix + 'placements/wipro-elite-turbo-placement-guide.html', icon: 'fa-solid fa-building' },
+    { title: 'Microsoft India (SDE Intern & SDE-1) Guide', type: 'Company', keywords: 'microsoft sde 1 intern off campus codility lru cache aa round 45 lpa', url: prefix + 'placements/microsoft-sde-offcampus-guide.html', icon: 'fa-solid fa-building' },
+    { title: 'Google India (STEP / SWE / L3) Roadmap', type: 'Company', keywords: 'google india step swe intern l3 interview dsa graphs dp googleyness', url: prefix + 'placements/google-step-swe-india-guide.html', icon: 'fa-solid fa-building' },
+    { title: 'Swiggy, Zomato & Zepto Startup SDE Guide', type: 'Startups', keywords: 'swiggy zomato zepto unicorn startup sde machine coding lld 25 lpa', url: prefix + 'placements/swiggy-zomato-zepto-sde-guide.html', icon: 'fa-solid fa-rocket' },
     // Cheatsheets
     { title: 'HTML5 Cheatsheet', type: 'Cheatsheet', keywords: 'html semantic tags forms accessibility seo', url: prefix + 'Cheatsheets/html-vault.html', icon: 'fa-brands fa-html5' },
     { title: 'CSS3 Cheatsheet', type: 'Cheatsheet', keywords: 'css flexbox grid animations responsive tailwind', url: prefix + 'Cheatsheets/css-vault.html', icon: 'fa-brands fa-css3-alt' },
