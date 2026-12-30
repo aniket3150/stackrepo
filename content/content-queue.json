@@ -1,46 +1,5 @@
 [
   {
-    "slug": "top-40-javascript-typescript-output-interview-questions-2026",
-    "tag": "Interview Prep",
-    "title": "Top 40 JavaScript & TypeScript Output-Based Interview Questions (2026)",
-    "description": "Ace frontend & MERN machine-coding rounds with tricky JS event loop, closures, hoisting, promises, this binding, and TypeScript generics output questions.",
-    "keywords": "JavaScript output interview questions 2026, event loop promise setTimeout order, JS closure tricky questions, TypeScript generics interview, StackRepo",
-    "readTime": "9 min read",
-    "takeaways": [
-      "Microtasks (Promise.then, queueMicrotask) always drain completely before the next Macrotask (setTimeout, setInterval).",
-      "In TypeScript interviews, expect Utility Types (Pick, Omit, Partial, Record) and discriminated unions."
-    ],
-    "faqs": [
-      {
-        "q": "Why does Promise.resolve().then() run before setTimeout(fn, 0)?",
-        "a": "Promise callbacks enter the Microtask Queue, which the JavaScript event loop completely flushes before picking the next task from the Macrotask Queue."
-      }
-    ],
-    "intro": "Almost every frontend and MERN interview starts with 15 minutes of 'Predict the Output' JavaScript puzzles. Master the underlying engine rules once so no variation surprises you.",
-    "sections": [
-      {
-        "heading": "1. Event Loop: Sync vs Microtask vs Macrotask",
-        "body": "Trace the exact console output before checking the answer:",
-        "code": "console.log('1');\nsetTimeout(() => console.log('2'), 0);\nPromise.resolve().then(() => console.log('3')).then(() => console.log('4'));\nconsole.log('5');\n// Output: 1, 5, 3, 4, 2"
-      },
-      {
-        "heading": "2. Implement Promise.all Polyfill (Frequently Asked)",
-        "body": "Interviewers love testing whether you preserve input result order even when promises resolve out of order:",
-        "code": "function myPromiseAll(promises) {\n  return new Promise((resolve, reject) => {\n    const results = []; let completed = 0;\n    if (!promises.length) return resolve([]);\n    promises.forEach((p, idx) => {\n      Promise.resolve(p).then(val => {\n        results[idx] = val;\n        if (++completed === promises.length) resolve(results);\n      }, reject);\n    });\n  });\n}"
-      }
-    ],
-    "related": [
-      {
-        "label": "TypeScript Vault",
-        "href": "../Cheatsheets/typescript-vault.html"
-      },
-      {
-        "label": "Top React Interview Questions",
-        "href": "top-react-interview-questions-2026.html"
-      }
-    ]
-  },
-  {
     "slug": "docker-kubernetes-placement-cheatsheet-2026",
     "tag": "DevOps & Cloud",
     "title": "Docker & Kubernetes Interview Guide for Developers & Freshers (2026)",
