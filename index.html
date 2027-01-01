@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="images/fevicon.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/futuristic.css?v=12">
+  <link rel="stylesheet" href="css/futuristic.css?v=14">
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-6FKLLHEF8E"></script>
   <script>
@@ -69,8 +69,10 @@
   <meta name="apple-mobile-web-app-title" content="StackRepo">
 </head>
 <body>
+  <!-- GSAP Scrubbed Scroll Progress Hairline -->
+  <div class="scroll-progress" aria-hidden="true"><div class="scroll-progress-bar" id="scrollProgressBar"></div></div>
 
-  <!-- Floating Glass Navbar -->
+  <!-- Floating 8pt Glass Navbar -->
   <header class="navbar" id="topNav">
     <a class="brand" href="index.html">
       <span class="brand-mark"><i class="fa-solid fa-bolt"></i></span>
@@ -92,27 +94,27 @@
   </header>
 
   <main>
-    <!-- 1. Futuristic Hero with Lightweight GPU Neural Canvas + Live AI Console -->
+    <!-- 1. Three.js 3D Interactive Hero (8pt Grid + 60-30-10 + Type Scale) -->
     <section class="hero" id="Home">
-      <canvas id="neuralCanvas" aria-hidden="true"></canvas>
+      <canvas id="threeHeroCanvas" aria-hidden="true"></canvas>
       <div class="hero-grid-overlay" aria-hidden="true"></div>
 
       <div class="container hero-layout">
         <div>
-          <span class="eyebrow"><span class="live-dot"></span> INDIA’S FREE VIRAL PLACEMENT, SALARY &amp; AI WORKSPACE &bull; 2026</span>
-          <h1>Predict Your <span class="grad-text">2026 Package</span> &amp; Go Job-Ready in 90 Days</h1>
-          <p class="hero-desc">Stop guessing your placement odds. Test your realistic LPA band in 60 seconds, calculate exact 2026 in-hand salary for TCS/Amazon/Startups, visualize DSA live, and crack 12 top Indian hiring companies — 100% free.</p>
+          <span class="eyebrow"><span class="live-dot"></span> INDIA’S FREE VIRAL PLACEMENT, SALARY &amp; AI WORKSPACE &bull; 2027</span>
+          <h1>Predict Your <span class="grad-text">2027 Package</span> &amp; Go Job-Ready in 90 Days</h1>
+          <p class="hero-desc">Stop guessing your placement odds. Test your realistic LPA band in 60 seconds, calculate exact in-hand salary for TCS/Amazon/Startups, visualize DSA live, and crack 12 top Indian hiring companies — 100% free.</p>
 
           <div class="btn-row">
-            <a class="btn btn-primary" href="placement-predictor.html"><i class="fa-solid fa-fire"></i> Predict My Package (60s)</a>
-            <a class="btn btn-ghost" href="tools/ctc-inhand-calculator.html"><i class="fa-solid fa-indian-rupee-sign"></i> CTC to In-Hand Calc</a>
+            <a class="btn btn-primary btn-magnetic" href="placement-predictor.html"><i class="fa-solid fa-fire"></i> Predict My Package (60s)</a>
+            <a class="btn btn-ghost btn-magnetic" href="tools/ctc-inhand-calculator.html"><i class="fa-solid fa-indian-rupee-sign"></i> CTC to In-Hand Calc</a>
           </div>
 
           <div class="hero-metrics">
-            <div class="metric-item"><strong id="homeDsaStat">50</strong><span>Interactive DSA</span></div>
-            <div class="metric-item"><strong>12</strong><span>Company Guides</span></div>
-            <div class="metric-item"><strong>8</strong><span>Free Viral Tools</span></div>
-            <div class="metric-item"><strong>83</strong><span>Indexed Pages</span></div>
+            <div class="metric-item"><strong id="homeDsaStat" data-count="50">50</strong><span>Interactive DSA</span></div>
+            <div class="metric-item"><strong data-count="12">12</strong><span>Company Guides</span></div>
+            <div class="metric-item"><strong data-count="8">8</strong><span>Free Viral Tools</span></div>
+            <div class="metric-item"><strong data-count="85">85</strong><span>Indexed Pages</span></div>
           </div>
         </div>
 
@@ -520,7 +522,7 @@
           <h4>Explore</h4>
           <ul>
             <li><a href="tools.html">Free AI &amp; Dev Tools</a></li>
-            <li><a href="blog.html">All 25 Engineering Guides</a></li>
+            <li><a href="blog.html">All 27 Engineering Guides</a></li>
             <li><a href="free-projects.html">Free Open-Source Projects</a></li>
             <li><a href="#starter-kit">Free Starter Kit</a></li>
           </ul>
@@ -545,9 +547,9 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 STACK.REPO &bull; Futuristic AI &amp; Developer Hub.</span>
+        <span>&copy; 2027 STACK.REPO &bull; 8pt Design System &bull; Three.js &bull; GSAP.</span>
         <div>
-          <a href="sitemap.xml" style="margin-right:16px;">Sitemap (83 URLs)</a>
+          <a href="sitemap.xml" style="margin-right:16px;">Sitemap (85 URLs)</a>
           <a href="rss.xml" style="margin-right:16px;">RSS Feed</a>
           <a href="robots.txt">Robots.txt</a>
         </div>
@@ -579,97 +581,7 @@
       });
     });
 
-    // 3. GPU Cursor Spotlight on Cards (desktop only, passive)
-    if (window.matchMedia('(pointer: fine)').matches) {
-      document.querySelectorAll('.bento-card').forEach(card => {
-        card.addEventListener('mousemove', e => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-        }, { passive: true });
-      });
-    }
-
-    // 4. Smooth Scroll Reveal
-    const revObs = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); } });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
-
-    // 5. Live Typing AI Command Console
-    const cmdEl = document.getElementById('liveCmdText');
-    const cmds = [
-      'stackrepo prompt --framework CO-STAR --model gemini',
-      'stackrepo ats-check --role ai-engineer --score 94%',
-      'stackrepo vault --open dsa-patterns --copy',
-      'stackrepo rag --chunk 700 --hybrid-rrf --deploy'
-    ];
-    let ci = 0, ch = 0, del = false;
-    function tickCmd() {
-      if (!cmdEl) return;
-      const cur = cmds[ci];
-      cmdEl.textContent = cur.slice(0, ch);
-      if (!del && ch < cur.length) { ch++; setTimeout(tickCmd, 42); }
-      else if (!del) { del = true; setTimeout(tickCmd, 1800); }
-      else if (ch > 0) { ch--; setTimeout(tickCmd, 22); }
-      else { del = false; ci = (ci + 1) % cmds.length; setTimeout(tickCmd, 320); }
-    }
-    tickCmd();
-
-    // 6. Lightweight 60fps Neural Constellation Canvas (Auto-pauses offscreen)
-    const canvas = document.getElementById('neuralCanvas');
-    if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const ctx = canvas.getContext('2d');
-      let w = 0, h = 0, running = true, raf = null;
-      const count = window.innerWidth < 720 ? 22 : 38;
-      const nodes = [];
-      function resize() {
-        w = canvas.width = canvas.offsetWidth;
-        h = canvas.height = canvas.offsetHeight;
-      }
-      resize();
-      window.addEventListener('resize', resize, { passive: true });
-      for (let i = 0; i < count; i++) {
-        nodes.push({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.38, vy: (Math.random() - 0.5) * 0.38 });
-      }
-      function draw() {
-        if (!running) return;
-        ctx.clearRect(0, 0, w, h);
-        for (let i = 0; i < nodes.length; i++) {
-          const a = nodes[i];
-          a.x += a.vx; a.y += a.vy;
-          if (a.x < 0 || a.x > w) a.vx *= -1;
-          if (a.y < 0 || a.y > h) a.vy *= -1;
-          ctx.beginPath();
-          ctx.arc(a.x, a.y, 1.7, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(56, 189, 248, 0.75)';
-          ctx.fill();
-          for (let j = i + 1; j < nodes.length; j++) {
-            const b = nodes[j];
-            const dx = a.x - b.x, dy = a.y - b.y;
-            const d2 = dx * dx + dy * dy;
-            if (d2 < 19000) {
-              ctx.beginPath();
-              ctx.moveTo(a.x, a.y);
-              ctx.lineTo(b.x, b.y);
-              ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - d2 / 19000) * 0.28})`;
-              ctx.lineWidth = 1;
-              ctx.stroke();
-            }
-          }
-        }
-        raf = requestAnimationFrame(draw);
-      }
-      const heroObs = new IntersectionObserver(([entry]) => {
-        running = entry.isIntersecting;
-        if (running && !raf) draw();
-        if (!running && raf) { cancelAnimationFrame(raf); raf = null; }
-      }, { threshold: 0.05 });
-      heroObs.observe(canvas);
-      draw();
-    }
-
-    // 7. Unified Master Lead & Google Sheet Relay (/api/leads -> Netlify Blobs + Google Sheet)
+    // 3. Unified Master Lead & Google Sheet Relay (/api/leads -> Netlify Blobs + Google Sheet)
     const MASTER_SHEET_URL = '/api/leads';
     const todayDate = () => { const d = new Date(); return `${d.getMonth()+1}/${d.getDate()}/${d.getFullYear()}`; };
 
@@ -752,7 +664,12 @@
     } catch {}
   })();
   </script>
-  <script src="javascript/global-search.js?v=11" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="javascript/three-hero.js?v=1" defer></script>
+  <script src="javascript/motion-engine.js?v=1" defer></script>
+  <script src="javascript/global-search.js?v=13" defer></script>
   <script src="javascript/cloud-sync.js?v=1" defer></script>
 </body>
 </html>
