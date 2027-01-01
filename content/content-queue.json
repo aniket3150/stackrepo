@@ -1,41 +1,5 @@
 [
   {
-    "slug": "docker-kubernetes-placement-cheatsheet-2026",
-    "tag": "DevOps & Cloud",
-    "title": "Docker & Kubernetes Interview Guide for Developers & Freshers (2026)",
-    "description": "Learn multi-stage Dockerfiles, Docker Compose, Kubernetes Pods, Deployments, Services, and top DevOps interview questions with copy-paste YAML.",
-    "keywords": "Docker interview questions 2026, multi-stage Dockerfile Node.js, Kubernetes Pods vs Deployments, DevOps placement guide, StackRepo",
-    "readTime": "8 min read",
-    "takeaways": [
-      "Multi-stage Docker builds shrink Node/Next.js images from 1.2 GB down to ~120 MB and eliminate build tools from production.",
-      "Never run containers as root in production — add a dedicated non-root USER in your Dockerfile."
-    ],
-    "faqs": [
-      {
-        "q": "What is the difference between a Docker Image and a Container?",
-        "a": "An Image is an immutable read-only blueprint (layers + code + runtime), while a Container is a live, runnable process instance created from that image."
-      }
-    ],
-    "intro": "Knowing how to containerize your MERN or Python AI app immediately puts you ahead of 90% of campus applicants. Here is the clean production workflow.",
-    "sections": [
-      {
-        "heading": "1. Production Multi-Stage Node.js Dockerfile",
-        "body": "Fast cached installs, tiny Alpine runtime, and secure non-root execution:",
-        "code": "FROM node:22-alpine AS builder\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM node:22-alpine\nWORKDIR /app\nUSER node\nCOPY --from=builder /app/dist ./dist\nCOPY --from=builder /app/node_modules ./node_modules\nEXPOSE 3000\nCMD [\"node\", \"dist/server.js\"]"
-      }
-    ],
-    "related": [
-      {
-        "label": "Docker & Containers Vault",
-        "href": "../Cheatsheets/docker-vault.html"
-      },
-      {
-        "label": "DevOps Career Roadmap",
-        "href": "../Roadmap/devops.html"
-      }
-    ]
-  },
-  {
     "slug": "rest-vs-graphql-vs-grpc-vs-websockets-2026",
     "tag": "Backend Engineering",
     "title": "REST vs GraphQL vs gRPC vs WebSockets: Complete API Architecture Guide (2026)",
